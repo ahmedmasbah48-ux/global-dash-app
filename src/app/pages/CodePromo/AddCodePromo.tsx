@@ -1,0 +1,223 @@
+import { useState } from 'react'
+import { useFormik } from 'formik'
+import { postNotify, frCustomeErrorNotify, errorNotify } from '@mbs-dev/react-helpers'
+import { apiUrl } from '../../helpers/Helpers'
+import { initCodePromo } from '../../helpers/validation/FormikHelper'
+import { codePromoSchema } from '../../helpers/validation/YupSchema'
+import CardHeader from '../../components/CardHeader'
+import SubmitButton from '../../components/SubmitButton/SubmitButton'
+import useApiRequest from '@mbs-dev/api-request'
+
+const AddCodePromo = () => {
+  const [status, setStatus] = useState(1)
+  const [codePromo, setCodePromo] = useState('')
+  const { apiRequest } = useApiRequest()
+  const [isloading, setIsLoading] = useState(false)
+
+  const formik = useFormik({
+    initialValues: initCodePromo,
+    validationSchema: codePromoSchema,
+    onSubmit: async (values) => {
+
+      setIsLoading(true)
+      const data = { ...values, status: status }
+
+      // const formData = new FormData()
+      // formData.append('name', data.name)
+      // formData.append('discount', data.discount)
+      // formData.append('status', String(data.status))
+      // formData.append('dateDebut', data.dateDebut)
+      // formData.append('dateFin', data.dateFin)
+
+      try {
+
+        const response = await apiRequest({
+          route: `${apiUrl}/code_promos`,
+          method: 'POST',
+          data: data
+          // data: formData
+        })
+
+        if (response.status === 201) {
+          postNotify('Code Promo')
+          setIsLoading(false)
+        }
+
+        setIsLoading(false)
+
+      } catch {
+        codePromo === 'Found' ? errorNotify('Code promo déjà exist') : frCustomeErrorNotify()
+        setIsLoading(false)
+      }
+
+    },
+  })
+
+  const {
+    touched,
+    errors,
+    values,
+    handleChange,
+    handleBlur,
+    handleSubmit,
+  } = formik
+
+  const handleCodePromoChange = async (code: string) => {
+    try {
+      const response = await apiRequest({
+        route: `${apiUrl}/code_promos?name=${code}`,
+        method: 'GET',
+      })
+
+      setCodePromo(response.data)
+    } catch {
+    }
+  }
+
+
+  return (
+    <div className='card mb-5 mb-xl-10'>
+      <CardHeader target='code-promo' label='Ajouter Un Code Promo' />
+
+      <div id='code-promo' className='collapse show'>
+        <form onSubmit={handleSubmit} noValidate className='form'>
+          <div className='card-body border-top p-9'>
+            <div className='row mb-6'>
+              <div className='col-lg-4 col-md-4 fv-row'>
+                <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
+                  Code Promo
+                </label>
+                <input
+                  type='text'
+                  name='name'
+                  className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
+                  placeholder='Code Promo'
+                  onBlur={(event) => {
+                    handleBlur(event)
+                    handleCodePromoChange(values.name)
+                  }}
+                  onChange={handleChange}
+                  value={values.name}
+                />
+                {touched.name && errors.name && (
+                  <div className='fv-plugins-message-container'>
+                    <div className='fv-help-block'>{errors.name}</div>
+                  </div>
+                )}
+                <div className="invalid-feedback d-block">{codePromo.length > 0 ? 'code promo déjà exist' : ''}</div>
+              </div>
+
+              <div className='col-lg-4 col-md-4 fv-row'>
+                <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
+                  Code Discount
+                </label>
+                <input
+                  type='number'
+                  name='discount'
+                  className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
+                  placeholder='Code Discount'
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  value={values.discount}
+                />
+                {touched.discount && errors.discount && (
+                  <div className='fv-plugins-message-container'>
+                    <div className='fv-help-block'>{errors.discount}</div>
+                  </div>
+                )}
+              </div>
+
+              <div className='col-lg-4 col-md-4 fv-row'>
+                <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
+                  Code Status
+                </label>
+                <div className='form-check form-check-custom form-check-solid form-check-info'>
+                  <input
+                    type='radio'
+                    name='status'
+                    id='active'
+                    className='form-check-input form-check-disponibilite'
+                    checked={status === 1}
+                    onChange={() => setStatus(1)}
+                    onBlur={handleBlur}
+                    value={1}
+                  />
+                  <label htmlFor='active' className='ms-2 col-form-label fs-5 fw-bold'>
+                    Active
+                  </label>
+
+                  <input
+                    type='radio'
+                    name='status'
+                    id='desactive'
+                    className='form-check-input form-check-deactive ms-4 form-check-disponibilite'
+                    checked={status === 0}
+                    onChange={() => setStatus(0)}
+                    onBlur={handleBlur}
+                    value={0}
+                  />
+                  <label htmlFor='desactive' className='ms-2 col-form-label fs-5 fw-bold'>
+                    Desactive
+                  </label>
+
+                </div>
+              </div>
+            </div>
+
+            <div className='row mb-6'>
+              <div className='col-lg-4 col-md-4 fv-row'>
+                <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
+                  Date de debut de promo
+                </label>
+                <input
+                  type='date'
+                  name='dateDebut'
+                  className='form-control form-control-lg form-control-solid'
+                  placeholder='Date de debut de promo'
+                  min={new Date().toISOString().split('T')[0]}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  value={values.dateDebut}
+                />
+                {touched.dateDebut && errors.dateDebut && (
+                  <div className='fv-plugins-message-container'>
+                    <div className='fv-help-block'>{errors.dateDebut}</div>
+                  </div>
+                )}
+              </div>
+
+              <div className='col-lg-4 col-md-4 fv-row'>
+                <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
+                  Date de fin de promo
+                </label>
+                <input
+                  type='date'
+                  name='dateFin'
+                  className='form-control form-control-lg form-control-solid'
+                  placeholder='Date de fin de promo'
+                  min={values.dateDebut}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  value={values.dateFin}
+                  disabled={!values.dateDebut}
+
+                />
+                {touched.dateFin && errors.dateFin && (
+                  <div className='fv-plugins-message-container'>
+                    <div className='fv-help-block'>{errors.dateFin}</div>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div className='card-footer d-flex justify-content-end py-6 px-9'>
+            <SubmitButton isLoading={isloading} buttonLabel='Enregistrer les modifications' />
+          </div>
+        </form>
+      </div>
+    </div>
+  )
+}
+
+export default AddCodePromo
