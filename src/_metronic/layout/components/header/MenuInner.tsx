@@ -71,7 +71,7 @@ export function MenuInner() {
         </MenuInnerWithSub>
 
          {/* Marque */}
-         {/* <MenuInnerWithSub
+         <MenuInnerWithSub
           title='Marques'
           to='/marques'
           fontIcon='bi-person'
@@ -81,7 +81,7 @@ export function MenuInner() {
         >
           <MenuItem to='/marque/AjouterMarque' title='Ajouter Marque' hasBullet={true} />
           <MenuItem to='/marque/ListDesMarque' title='Liste Des Marques' hasBullet={true} />
-        </MenuInnerWithSub> */}
+        </MenuInnerWithSub>
 
         {/* Categorie */}
         <MenuInnerWithSub

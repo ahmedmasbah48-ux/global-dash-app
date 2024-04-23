@@ -62,7 +62,7 @@ const CategorieList: React.FC = () => {
           <table className='table align-middle gs-0 gy-4'>
             <thead>
               <tr className='fw-bold text-muted bg-light'>
-                <th className='ps-4 min-w-300px rounded-start'>Image</th>
+                {/* <th className='ps-4 min-w-300px rounded-start'>Image</th> */}
                 <th className='ps-4 min-w-200px'>Nom de categorie</th>
                 <th className='min-w-200px'>Description</th>
                 <th className='min-w-100px text-end rounded-end pe-5'>Action</th>
@@ -72,7 +72,7 @@ const CategorieList: React.FC = () => {
               {categories.map((item) => {
                 return (
                   <tr key={item.id}>
-                    <td>
+                    {/* <td>
                       <div className='d-flex align-items-center'>
                         <div className='symbol symbol-70px'>
                           <img
@@ -82,7 +82,7 @@ const CategorieList: React.FC = () => {
                           />
                         </div>
                       </div>
-                    </td>
+                    </td> */}
 
                     <td>
                       <span className='text-dark fw-bold d-block mb-1 fs-6'>
