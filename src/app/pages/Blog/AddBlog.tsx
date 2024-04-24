@@ -63,10 +63,10 @@ const AddBlog: FC = () => {
       setIsPost(true)
 
       formData.append('title', values.title)
-      formData.append('postedBy', values.postedBy)
+      // formData.append('postedBy', values.postedBy)
       formData.append('slug', slug)
       formData.append('description', encodeHtmlTags(description))
-      formData.append('videoUrl', values.videoUrl)
+      // formData.append('videoUrl', values.videoUrl)
 
       try {
         const response = await apiRequest({
@@ -121,7 +121,7 @@ const AddBlog: FC = () => {
                 )}
               </div>
 
-              <div className='col-lg-6 col-md-6 fv-row'>
+              {/* <div className='col-lg-6 col-md-6 fv-row'>
                 <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>Posté par</label>
 
                 <input
@@ -135,7 +135,7 @@ const AddBlog: FC = () => {
                     <div className='fv-help-block'>{formik.errors.postedBy}</div>
                   </div>
                 )}
-              </div>
+              </div> */}
             </div>
 
             <div className="row mb-6">
@@ -170,7 +170,7 @@ const AddBlog: FC = () => {
                   </div>
                 )}
               </div>
-              <div className='col-lg-4 col-md-4 fv-row'>
+              {/* <div className='col-lg-4 col-md-4 fv-row'>
                 <label className='col-lg-10 col-md-10 col-form-label fw-bold fs-6'>Autre Images</label>
 
                 <input
@@ -187,9 +187,9 @@ const AddBlog: FC = () => {
                   className='form-control form-control-lg form-control-solid'
                   multiple
                 />
-              </div>
+              </div> */}
 
-              <div className='col-lg-4 col-md-4 fv-row d-non'>
+              {/* <div className='col-lg-4 col-md-4 fv-row d-non'>
                 <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Lien de Video</label>
 
                 <input
@@ -203,7 +203,7 @@ const AddBlog: FC = () => {
                     <div className='fv-help-block'>{formik.errors.videoUrl}</div>
                   </div>
                 )}
-              </div>
+              </div> */}
             </div>
 
           </div>

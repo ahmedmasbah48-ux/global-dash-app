@@ -27,8 +27,8 @@ export const initVariant = {
 export const initBlog = {
     title: "",
     image: "",
-    videoUrl: "",
-    postedBy: "",
+    // videoUrl: "",
+    // postedBy: "",
 }
 
 
@@ -36,7 +36,6 @@ export const initCategory = {
     title: "",
     description: "",
     parent: "",
-    image: "",
 }
 
 export const initSubcategory = {

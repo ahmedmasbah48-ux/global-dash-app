@@ -42,7 +42,7 @@ const UpdateCategorie: React.FC = () => {
         title: response.data.title,
         description: response.data.description !== null ? response.data.description : '',
         parent: response.data.parent,
-        image: response.data.image
+        // image: response.data.image
       })
 
     } catch {
@@ -68,9 +68,9 @@ const UpdateCategorie: React.FC = () => {
         const slug = slugGenerator(values.title)
         formData.append('slug', slug)
 
-        if (newImage) {
-          await compressAndAppendImage(newImage as File, formData, 'imageFile', 0.4)
-        }
+        // if (newImage) {
+        //   await compressAndAppendImage(newImage as File, formData, 'imageFile', 0.4)
+        // }
 
         const response = await apiRequest({
           route: `${apiUrl}/update-categorie/${id}`,
@@ -282,7 +282,7 @@ const UpdateCategorie: React.FC = () => {
                       )}
                     </div>
 
-                    <div className='col-lg-6 col-md-6 fv-row'>
+                    {/* <div className='col-lg-6 col-md-6 fv-row'>
                       <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Ancienne image</label>
 
                       <div className='d-flex align-items-center'>
@@ -295,7 +295,7 @@ const UpdateCategorie: React.FC = () => {
                         </div>
                       </div>
 
-                    </div>
+                    </div> */}
                   </div>
                 </div>
               </div>
@@ -316,7 +316,7 @@ const UpdateCategorie: React.FC = () => {
                   ></textarea>
                 </div>
 
-                <div className='col-lg-6 col-md-6 fv-row'>
+                {/* <div className='col-lg-6 col-md-6 fv-row'>
                   <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Nouveau Image</label>
                   <input
                     type="file"
@@ -335,7 +335,7 @@ const UpdateCategorie: React.FC = () => {
                     ''
                   )}
 
-                </div>
+                </div> */}
               </div>
 
             </div>
@@ -428,7 +428,7 @@ const UpdateCategorie: React.FC = () => {
                         </div>
                       )}
                     </div>
-
+{/* 
                     <div className='col-lg-6 col-md-6 fv-row'>
                       <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>Image</label>
 
@@ -448,7 +448,7 @@ const UpdateCategorie: React.FC = () => {
                         </div>
                       )}
 
-                    </div>
+                    </div> */}
 
                   </div>
                 </div>
