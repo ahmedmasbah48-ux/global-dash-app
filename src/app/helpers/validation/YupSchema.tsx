@@ -1,5 +1,5 @@
 import * as Yup from 'yup'
-import { CategorieProps, MarqueProps } from '../Props'
+import { CategorieProps, CategoryWeightProps } from '../Props'
 
 export const VariantSchema = Yup.object().shape({
     label: Yup.string().required('Ce champ est obligatoire'),
@@ -28,8 +28,10 @@ export const VariantSchema = Yup.object().shape({
     icon: Yup.string().required('Ce champ est obligatoire'),
 })
 
-export const ProductSchema = (categories: CategorieProps[], subCategories: CategorieProps[], marques: MarqueProps[]) => Yup.object().shape({
+export const ProductSchema = (categories: CategorieProps[], subCategories: CategorieProps[]) => Yup.object().shape({
     title: Yup.string().required('Ce champ est obligatoire'),
+    subtitle: Yup.string().required('Ce champ est obligatoire'),
+    subdescription: Yup.string().required('Ce champ est obligatoire'),
     reference: Yup.string()
         .matches(/^[a-zA-Z0-9]+$/, 'Ce champ doit contenir uniquement des lettres et des chiffres'),
     barcode: Yup.string()
@@ -49,12 +51,12 @@ export const ProductSchema = (categories: CategorieProps[], subCategories: Categ
             subCategories.map((subCategory) => subCategory.id.toString()),
             'Sélectionnez une sous-catégorie valide'
         ),
-    marque: Yup.string()
-        .required('Ce champ est obligatoire')
-        .oneOf(
-            marques.map((marque) => marque.id.toString()),
-            'Sélectionnez une marque valide'
-        ),
+    // marque: Yup.string()
+    //     .required('Ce champ est obligatoire')
+    //     .oneOf(
+    //         marques.map((marque) => marque.id.toString()),
+    //         'Sélectionnez une marque valide'
+    //     ),
     sellingPrice: Yup.number()
         .required('Ce champ est obligatoire')
         .typeError('Ce champ doit être un nombre')
@@ -87,19 +89,12 @@ export const promotionSchema = Yup.object().shape({
     dateFin: Yup.date().required('Ce champ est obligatoire'),
 })
 
-export const marqueSchema = (isUpdate: boolean = false) => {
+export const categoryWeightSchema = (isUpdate: boolean = false) => {
     let schema = Yup.object().shape({
-        title: Yup.string().required('Le lastName de marque est obligatoire'),
-        description: Yup.string(),
+        title: Yup.string().required('Le nome de category poids est obligatoire'),
+        priceweight: Yup.number().required('Le nome de category poids est obligatoire')
+           
     });
-
-    if (!isUpdate) {
-        schema = schema.shape({
-            logo: Yup.string().required("L'logo de marque est obligatoire"),
-            image: Yup.string().required("L'image de marque est obligatoire"),
-        });
-    }
-
     return schema;
 };
 

@@ -80,7 +80,7 @@ export function MenuInner() {
           menuTrigger={`{default:'click', lg: 'hover'}`}
         >
           <MenuItem to='/marque/AjouterMarque' title='Ajouter Marque' hasBullet={true} />
-          <MenuItem to='/marque/ListDesMarque' title='Liste Des Marques' hasBullet={true} />
+          <MenuItem to='/marque/ListDesMarque' title='Liste poid des produits' hasBullet={true} />
         </MenuInnerWithSub>
 
         {/* Categorie */}

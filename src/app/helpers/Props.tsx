@@ -12,14 +12,10 @@ export interface CategoriyProps {
     slug: string,
 }
 
-export interface MarqueProps {
+export interface CategoryWeightProps {
     id: number,
     title: string,
-    description: string,
-    logo?: string,
-    image: string,
-    parent_id: string,
-    slug: string,
+    priceweight: number,
 }
 
 export interface VariantProps {
@@ -66,7 +62,8 @@ export interface ProductProps {
     purchasePriceHT: number,
     purchasePriceTTC: number,
     video_url: string,
-    marque: MarqueProps,
+    // marque: MarqueProps,
+    categoryweight: CategoryWeightProps,
     productImages: Array<MultiImagesProps>,
     variant: Array<VariantProps> | null,
     categorie: Array<CategoriyProps>
@@ -173,12 +170,12 @@ export interface OrderProps {
     orderItems: OrderItemsProps[]
 }
 
-export interface MarqueProps {
-    id: number,
-    title: string,
-    description: string,
-    image: string,
-}
+// export interface MarqueProps {
+//     id: number,
+//     title: string,
+//     description: string,
+//     image: string,
+// }
 
 export interface SubCategorieProps {
     id: number,

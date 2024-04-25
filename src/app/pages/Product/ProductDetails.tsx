@@ -276,7 +276,7 @@ const ProductDetails: React.FC = () => {
 
                     <div className='row mb-6'>
 
-                      <div className='col-lg-4 col-md-4 fv-row'>
+                      {/* <div className='col-lg-4 col-md-4 fv-row'>
                         <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Marque</label>
                         <input
                           disabled
@@ -286,7 +286,7 @@ const ProductDetails: React.FC = () => {
                           name='purchasePriceTTC'
                           value={product?.marque.title}
                         />
-                      </div>
+                      </div> */}
 
                       <div className='col-lg-4 col-md-4 fv-row'>
                         <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Categorie</label>

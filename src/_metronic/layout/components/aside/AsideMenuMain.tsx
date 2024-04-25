@@ -42,14 +42,14 @@ export function AsideMenuMain() {
       {/*----------- Offline End */}
 
       {/*----------- Marque Start */}
-      {/* <AsideMenuItemWithSub
-        to='/pages/Marque'
-        title='Marques'
+      <AsideMenuItemWithSub
+        to='/pages/Poid-produit'
+        title='Poids Produits'
         reactIcon={<BiCategory className='react-icon' />}
       >
-        <AsideMenuItem to='/marque/add-marque' title='Ajouter Marque' hasBullet={true} />
-        <AsideMenuItem to='/marque/marque-list' title='Liste Des Marques' hasBullet={true} />
-      </AsideMenuItemWithSub> */}
+        <AsideMenuItem to='/poid-produit/add-poid-produit' title='Ajouter Poid Produit' hasBullet={true} />
+        <AsideMenuItem to='/poid-produit/poids-produits-list' title='Liste Des poids Produits' hasBullet={true} />
+      </AsideMenuItemWithSub>
       {/*----------- Marque End */}
 
       {/*----------- Categorie Start */}

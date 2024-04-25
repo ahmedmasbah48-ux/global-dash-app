@@ -8,7 +8,7 @@ import { useParams } from 'react-router-dom'
 import { Loading } from '../../components/Loading/Loading'
 import { ProductSchema } from '../../helpers/validation/YupSchema'
 import { initProduct } from '../../helpers/validation/FormikHelper'
-import { useMarquesContext } from '../../context/MarquesContext'
+import { useCategoryWeightContext } from '../../context/MarquesContext'
 import CardHeader from '../../components/CardHeader'
 import LoadingScreen from '../../components/Loading/LoadingScreen'
 import SubmitButton from '../../components/SubmitButton/SubmitButton'
@@ -42,7 +42,7 @@ const UpdateProduct: React.FC = () => {
   const newFileInputRef = useRef<HTMLInputElement>(null)
   const [description, setDescription] = useState('')
   const { apiRequest } = useApiRequest()
-  const { marques } = useMarquesContext()
+  const { CategoryWeight } = useCategoryWeightContext()
 
   const fetchProductData = async () => {
     try {
@@ -56,6 +56,8 @@ const UpdateProduct: React.FC = () => {
         setValues({
           image: response.data.image,
           title: response.data.title,
+          subtitle: response.data.subtitle,
+          subdescription: response.data.subdescription,
           reference: response.data.reference,
           barcode: response.data.barcode,
           categorie: response.data.categorie[0].id,
@@ -115,7 +117,7 @@ const UpdateProduct: React.FC = () => {
 
   const formik = useFormik({
     initialValues: initProduct,
-    validationSchema: ProductSchema(categories, subCategories, marques),
+    validationSchema: ProductSchema(categories, subCategories),
     onSubmit: async (values) => {
 
       const formData = new FormData()
@@ -125,80 +127,80 @@ const UpdateProduct: React.FC = () => {
       const idP = products?.id
       const idC = products?.categorie[0].id
 
-      const selectedMarque = marques.find((c) => c.id === Number(values.marque))
-      const marqueTitle = getFirstWord(selectedMarque?.title as string)
+      // const selectedMarque = marques.find((c) => c.id === Number(values.marque))
+      // const marqueTitle = getFirstWord(selectedMarque?.title as string)
 
       const selectedCategorie = categories.find((c) => c.id === Number(values.categorie))
       const categorieTitle = getFirstWord(selectedCategorie?.title as string)
 
       const slugWithTitle = `${slugGenerator(values.title)}`
       const slugWithRef = `${slugGenerator(values.title)}-${values.reference}`
-      const slugWithMarque = `${slugGenerator(values.title)}-${slugGenerator(marqueTitle as string)}`
-      const slugWithMarqueCategorie = `${slugGenerator(values.title)}-${slugGenerator(marqueTitle as string)}-${slugGenerator(categorieTitle as string)}`
+      // const slugWithMarque = `${slugGenerator(values.title)}-${slugGenerator(marqueTitle as string)}`
+      // const slugWithMarqueCategorie = `${slugGenerator(values.title)}-${slugGenerator(marqueTitle as string)}-${slugGenerator(categorieTitle as string)}`
 
-      const checkSlug = async () => {
+      // const checkSlug = async () => {
 
-        const checkBySlugResponse = await apiRequest({
-          route: `${apiUrl}/check-product-by-sid/${idP}/${slugWithTitle}`,
-          method: 'GET',
-        })
+      //   const checkBySlugResponse = await apiRequest({
+      //     route: `${apiUrl}/check-product-by-sid/${idP}/${slugWithTitle}`,
+      //     method: 'GET',
+      //   })
 
-        if (checkBySlugResponse.status === 200) {
-          if (checkBySlugResponse.data.message === 'Found') {
-            const checkBySlugMarqueResponse = await apiRequest({
-              route: `${apiUrl}/check-product-by-smid/${idP}/${slugWithMarque}/${selectedMarque?.id}`,
-              method: 'GET',
-            })
+      //   if (checkBySlugResponse.status === 200) {
+      //     if (checkBySlugResponse.data.message === 'Found') {
+      //       const checkBySlugMarqueResponse = await apiRequest({
+      //         route: `${apiUrl}/check-product-by-smid/${idP}/${slugWithMarque}/${selectedMarque?.id}`,
+      //         method: 'GET',
+      //       })
 
-            if (checkBySlugMarqueResponse.status === 200) {
-              if (checkBySlugMarqueResponse.data.message === 'Found') {
-                const checkBySlugMarqueCatResponse = await apiRequest({
-                  route: `${apiUrl}/check-product-by-smcid/${idP}/${slugWithMarqueCategorie}/${selectedMarque?.id}/${selectedCategorie?.id}`,
-                  method: 'GET',
-                })
+      //       if (checkBySlugMarqueResponse.status === 200) {
+      //         if (checkBySlugMarqueResponse.data.message === 'Found') {
+      //           const checkBySlugMarqueCatResponse = await apiRequest({
+      //             route: `${apiUrl}/check-product-by-smcid/${idP}/${slugWithMarqueCategorie}/${selectedMarque?.id}/${selectedCategorie?.id}`,
+      //             method: 'GET',
+      //           })
 
-                if (checkBySlugMarqueCatResponse.status === 200) {
-                  if (checkBySlugMarqueCatResponse.data.message === 'Found') {
-                    formData.append('slug', slugWithRef)
+      //           if (checkBySlugMarqueCatResponse.status === 200) {
+      //             if (checkBySlugMarqueCatResponse.data.message === 'Found') {
+      //               formData.append('slug', slugWithRef)
 
-                  } else {
-                    formData.append('slug', slugWithMarqueCategorie)
-                  }
+      //             } else {
+      //               formData.append('slug', slugWithMarqueCategorie)
+      //             }
 
-                } else {
-                  notify.frCustomeErrorNotify()
-                  setIsLoading(false)
-                  return
-                }
+      //           } else {
+      //             notify.frCustomeErrorNotify()
+      //             setIsLoading(false)
+      //             return
+      //           }
 
-              } else {
-                formData.append('slug', slugWithMarque)
-              }
+      //         } else {
+      //           formData.append('slug', slugWithMarque)
+      //         }
 
-            } else {
-              notify.frCustomeErrorNotify()
-              setIsLoading(false)
-              return
-            }
+      //       } else {
+      //         notify.frCustomeErrorNotify()
+      //         setIsLoading(false)
+      //         return
+      //       }
 
-          } else {
-            formData.append('slug', slugWithTitle)
-          }
+      //     } else {
+      //       formData.append('slug', slugWithTitle)
+      //     }
 
-        } else {
-          notify.frCustomeErrorNotify()
-          setIsLoading(false)
-          return
-        }
+      //   } else {
+      //     notify.frCustomeErrorNotify()
+      //     setIsLoading(false)
+      //     return
+      //   }
 
-      }
+      // }
 
-      if (products?.title !== values.title || products?.marque.id !== selectedMarque?.id) {
-        checkSlug()
-        if (idC !== selectedCategorie) {
-          checkSlug()
-        }
-      }
+      // if (products?.title !== values.title || products?.marque.id !== selectedMarque?.id) {
+      //   checkSlug()
+      //   if (idC !== selectedCategorie) {
+      //     checkSlug()
+      //   }
+      // }
       // ------- End check Product Slug
 
 
@@ -665,13 +667,13 @@ const UpdateProduct: React.FC = () => {
                           value={values.marque}
                         >
                           <option value="" disabled>Marque</option>
-                          {marques.map((marque: any, index) => {
+                          {/* {marques.map((marque: any, index) => {
                             return (
                               <option key={index} value={marque.id}>
                                 {marque.title}
                               </option>
                             )
-                          })}
+                          })} */}
                         </select>
 
                         {touched.marque && errors.marque && (

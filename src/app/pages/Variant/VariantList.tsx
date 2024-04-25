@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { KTSVG } from '../../../_metronic/helpers'
 import { Link } from 'react-router-dom'
 import { notify, TruncateText } from '@mbs-dev/react-helpers'
-import { MarqueProps, VariantProps, VariantUrlParamsProps } from '../../helpers/Props'
+import { VariantProps, VariantUrlParamsProps } from '../../helpers/Props'
 import { Loading } from '../../components/Loading/Loading'
 import { useCategoriesContext } from '../../context/CategoriesContext'
 import { HiOutlineRefresh } from 'react-icons/hi'
@@ -19,7 +19,7 @@ const VariantList: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false)
   const [isLoadingData, setIsLoadingData] = useState(false)
   const { categories } = useCategoriesContext()
-  const [marques, setMarques] = useState<MarqueProps[]>([])
+  // const [marques, setMarques] = useState<MarqueProps[]>([])
   const storedUrl = localStorage.getItem('lastVarResponseUrl')
   const storedParams = localStorage.getItem('varParams')
   let urlParams: VariantUrlParamsProps
@@ -63,7 +63,7 @@ const VariantList: React.FC = () => {
         method: 'GET',
       })
 
-      setMarques(response.data)
+      // setMarques(response.data)
     } catch {
       notify.frCustomeErrorNotify()
     }
@@ -380,13 +380,13 @@ const VariantList: React.FC = () => {
                     onChange={(e) => setVariantMarque(e.target.value)}
                   >
                     <option value="">Marque</option>
-                    {marques.map((marque: any, index) => {
+                    {/* {marques.map((marque: any, index) => {
                       return (
                         <option key={index} value={marque.id}>
                           {marque.title}
                         </option>
                       )
-                    })}
+                    })} */}
                   </select>
                 </div>
 

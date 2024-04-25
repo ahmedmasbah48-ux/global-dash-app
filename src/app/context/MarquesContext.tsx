@@ -1,30 +1,30 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import useApiRequest from '@mbs-dev/api-request'
-import { MarqueProps } from '../helpers/Props';
+import { CategoryWeightProps } from '../helpers/Props';
 import { apiUrl } from '../helpers/Helpers';
 
-interface MarquesContextProps {
-  marques: MarqueProps[];
+interface CategoryWeightContextProps {
+  CategoryWeight: CategoryWeightProps[];
 }
 
-const MarquesContext = createContext<MarquesContextProps>({
-  marques: [],
+const CategoryWeightContext = createContext<CategoryWeightContextProps>({
+  CategoryWeight: [],
 });
 
-export const useMarquesContext = (): MarquesContextProps => useContext(MarquesContext);
+export const useCategoryWeightContext = (): CategoryWeightContextProps => useContext(CategoryWeightContext);
 
 export const MarquesProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [marques, setMarques] = useState<MarqueProps[]>([]);
+  const [CategoryWeight, setCategoryWeight] = useState<CategoryWeightProps[]>([]);
   const { apiRequest } = useApiRequest()
 
   const fetchData = async () => {
     try {
       const response = await apiRequest({
-        route: `${apiUrl}/marques.json`,
+        route: `${apiUrl}/category_weights.json`,
         method: 'GET',
       });
 
-      setMarques(response.data)
+      setCategoryWeight(response.data)
     } catch (error) {
       console.error(error);
     }
@@ -35,9 +35,9 @@ export const MarquesProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   return (
     <>
-      <MarquesContext.Provider value={{ marques }}>
+      <CategoryWeightContext.Provider value={{ CategoryWeight }}>
         {children}
-      </MarquesContext.Provider>
+      </CategoryWeightContext.Provider>
     </>
   );
 };

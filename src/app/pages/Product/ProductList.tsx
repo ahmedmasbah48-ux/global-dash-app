@@ -9,7 +9,7 @@ import { HiOutlineRefresh } from 'react-icons/hi'
 import { apiUrl, productImgUrl } from '../../helpers/Helpers'
 import { Pagination } from '@mui/material'
 import { FaFilter } from 'react-icons/fa'
-import { useMarquesContext } from '../../context/MarquesContext'
+import { useCategoryWeightContext } from '../../context/MarquesContext'
 import axios, { AxiosRequestConfig, AxiosResponse } from 'axios'
 import LoadingScreen from '../../components/Loading/LoadingScreen'
 import useApiRequest from '@mbs-dev/api-request'
@@ -22,7 +22,7 @@ const ProductList: React.FC = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const [isLoadingData, setIsLoadingData] = useState(false)
   const { categories } = useCategoriesContext()
-  const { marques } = useMarquesContext()
+  const { CategoryWeight } = useCategoryWeightContext()
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const storedUrl = localStorage.getItem('lastProdResponseUrl')
@@ -382,7 +382,7 @@ const ProductList: React.FC = () => {
                   onChange={(e) => setProductMarque(e.target.value)}
                 >
                   <option value="">Marque</option>
-                  {marques.map((marque: any, index) => {
+                  {CategoryWeight.map((marque: any, index) => {
                     return (
                       <option key={index} value={marque.id}>
                         {marque.title}
@@ -636,7 +636,7 @@ const ProductList: React.FC = () => {
 
                           <td>
                             <span className='text-dark  text-primary d-block mb-1 fs-6'>
-                              {item.marque.title}
+                              remove marque
                             </span>
                           </td>
 
