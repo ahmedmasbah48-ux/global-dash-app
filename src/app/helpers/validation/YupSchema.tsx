@@ -74,9 +74,9 @@ export const ProductSchema = (categories: CategorieProps[], subCategories: Categ
 
 export const BlogSchema = Yup.object().shape({
     title: Yup.string().required('Ce champ est obligatoire'),
-    postedBy: Yup.string().required('Ce champ est obligatoire'),
+    // postedBy: Yup.string().required('Ce champ est obligatoire'),
     image: Yup.string().required('Ce champ est obligatoire'),
-    videoUrl: Yup.string(),
+    // videoUrl: Yup.string(),
 })
 
 export const promotionSchema = Yup.object().shape({
@@ -110,11 +110,11 @@ export const categorySchema = (categories: CategorieProps[], isUpdate: boolean =
         ),
     });
 
-    if (!isUpdate) {
-        schema = schema.shape({
-            image: Yup.string().required("L'image de la catégorie est obligatoire")
-        });
-    }
+    // if (!isUpdate) {
+    //     schema = schema.shape({
+    //         image: Yup.string().required("L'image de la catégorie est obligatoire")
+    //     });
+    // }
 
     return schema;
 };
@@ -183,12 +183,12 @@ export const codePromoSchema = Yup.object().shape({
 export const packSchema = (isUpdate: boolean = false) => {
     let schema = Yup.object().shape({
         title: Yup.string().required('Ce champ est obligatoire'),
-        sellingPrice: Yup.number()
-            .required('Ce champ est obligatoire')
-            .typeError('Ce champ doit être un nombre')
-            .positive('Ce champ doit être un nombre positif'),
-        dateDebut: Yup.date().required('Ce champ est obligatoire'),
-        dateFin: Yup.date().required('Ce champ est obligatoire'),
+        // sellingPrice: Yup.number()
+        //     .required('Ce champ est obligatoire')
+        //     .typeError('Ce champ doit être un nombre')
+        //     .positive('Ce champ doit être un nombre positif'),
+        // dateDebut: Yup.date().required('Ce champ est obligatoire'),
+        // dateFin: Yup.date().required('Ce champ est obligatoire'),
     });
 
     if (!isUpdate) {

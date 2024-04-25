@@ -69,7 +69,7 @@ const BlogList: FC = () => {
       const response = await axios.get(`${apiUrl}/blogs.jsonld`, {
         params: {
           title: blogTitle || '',
-          postedBy: blogTitle || '',
+          // postedBy: blogTitle || '',
           page: filterCurrentPage,
           itemsPerPage: 10
         },
@@ -129,15 +129,15 @@ const BlogList: FC = () => {
   }, [filterCurrentPage])
 
   useEffect(() => {
-    if (blogTitle !== '' || postedBy !== '') {
+    if (blogTitle !== '') {
       setInputFilter(true)
     }
-  }, [blogTitle, postedBy])
+  }, [blogTitle])
 
 
   const resetFilter = () => {
     setBlogTitle('')
-    setPostedBy('')
+    // setPostedBy('')
     setIsFilter(false)
     setInputFilter(false)
     setCurrentPage(1)
@@ -155,7 +155,7 @@ const BlogList: FC = () => {
           <div className="container">
             <div className="row justify-content-start align-items-center">
 
-              <div className="col-md-6 col-lg-6 col-xl-2 col-12">
+              {/* <div className="col-md-6 col-lg-6 col-xl-2 col-12">
                 <label className='col-lg-8 col-md-8 col-form-label fw-bold fs-6'>
                   Auteur
                 </label>
@@ -167,7 +167,7 @@ const BlogList: FC = () => {
                   value={postedBy}
                   onChange={(e) => setPostedBy(e.target.value)} />
 
-              </div>
+              </div> */}
 
               <div className="col-md-6 col-lg-6 col-xl-3 col-12">
                 <label className='col-lg-8 col-md-8 col-form-label fw-bold fs-6'>
@@ -218,12 +218,12 @@ const BlogList: FC = () => {
       <div className={`card`}>
         <div className='card-header border-0 pt-5'>
           <h3 className='card-title align-items-start flex-column'>
-            <span className='card-label fw-bold fs-3 mb-1'>Liste Des blogs</span>
+            <span className='card-label fw-bold fs-3 mb-1'>Liste Des Actus</span>
           </h3>
           <div className='card-toolbar'>
             <Link to='/blog/add-blog' className='btn btn-sm btn-light-primary'>
               <KTSVG path='/media/icons/duotune/arrows/arr075.svg' className='svg-icon-2' />
-              Nouveau blog
+              Nouveau Actus
             </Link>
           </div>
         </div>
@@ -233,7 +233,7 @@ const BlogList: FC = () => {
               <thead>
                 <tr className='fw-bold text-muted bg-light'>
                   <th className='ps-4 min-w-150px rounded-start'>Image</th>
-                  <th className='min-w-100px'>Auteur</th>
+                  {/* <th className='min-w-100px'>Auteur</th> */}
                   <th className='min-w-200px'>Title</th>
                   <th className='min-w-125px'>Date de Post</th>
                   <th className='min-w-100px text-end rounded-end pe-5'>Action</th>
@@ -255,21 +255,20 @@ const BlogList: FC = () => {
                         </div>
                       </td>
 
-                      <td>
+                      {/* <td>
                         <span className='text-dark  text-primary d-block mb-1 fs-6'>
                           {item.postedBy}
+                        </span>
+                      </td> */}
+                      <td>
+                        <span className='text-dark  text-primary d-block mb-1 fs-6'>
+                          {item.title}
                         </span>
                       </td>
 
                       <td>
                         <span className='text-dark  text-primary d-block mb-1 fs-6'>
                           {formatDate(item.createdAt)}
-                        </span>
-                      </td>
-
-                      <td>
-                        <span className='text-dark  text-primary d-block mb-1 fs-6'>
-                          {item.title}
                         </span>
                       </td>
 

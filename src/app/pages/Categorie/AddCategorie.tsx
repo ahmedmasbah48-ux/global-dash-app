@@ -18,20 +18,20 @@ const AddCategorie: React.FC = () => {
   const checkImageAndPostData = async (formData: FormData) => {
     try {
       setIsLoading(true)
-      if (!formik.values.parent) {
-        if (formik.values.image) {
-          await compressAndAppendImage(
-            formik.values.image as unknown as File,
-            formData,
-            'imageFile',
-            0.4
-          )
-        } else {
-          errorNotify('Selecionner une image')
-          setIsLoading(false)
-          return
-        }
-      }
+      // if (!formik.values.parent) {
+      //   if (formik.values.image) {
+      //     await compressAndAppendImage(
+      //       formik.values.image as unknown as File,
+      //       formData,
+      //       'imageFile',
+      //       0.4
+      //     )
+      //   } else {
+      //     errorNotify('Selecionner une image')
+      //     setIsLoading(false)
+      //     return
+      //   }
+      // }
 
       const response = await apiRequest({
         route: `${apiUrl}/categories`,
@@ -161,7 +161,7 @@ const AddCategorie: React.FC = () => {
 
   return (
     <div className='card mb-5 mb-xl-10'>
-      <CardHeader target='category' label='Ajouter Unne Categorie' />
+      <CardHeader target='category' label='Ajouter Une Categorie' />
 
       <div id='category' className='collapse show'>
         <form onSubmit={formik.handleSubmit} noValidate className='form'>
@@ -224,8 +224,8 @@ const AddCategorie: React.FC = () => {
                       onChange={(e: ChangeEvent<HTMLInputElement>) => {
 
                         if (e.target.files && e.target.files[0]) {
-                          // setFile(URL.createObjectURL(e.target.files[0]))
-                          // setImage(e.target.files[0])
+                          setFile(URL.createObjectURL(e.target.files[0]))
+                          setImage(e.target.files[0])
                           formik.setFieldValue('image', e.target.files[0])
                         }
                       }} />

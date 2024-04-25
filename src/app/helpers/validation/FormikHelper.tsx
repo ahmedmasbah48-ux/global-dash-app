@@ -29,8 +29,8 @@ export const initVariant = {
 export const initBlog = {
     title: "",
     image: "",
-    videoUrl: "",
-    postedBy: "",
+    // videoUrl: "",
+    // postedBy: "",
 }
 
 
@@ -38,7 +38,6 @@ export const initCategory = {
     title: "",
     description: "",
     parent: "",
-    image: "",
 }
 
 export const initSubcategory = {
@@ -86,10 +85,10 @@ export const initCategoryWeight = {
 export const initPack = {
     title: '',
     image: '',
-    description: '',
-    sellingPrice: '',
-    dateDebut: '',
-    dateFin: '',
+    // description: '',
+    // sellingPrice: '',
+    // dateDebut: '',
+    // dateFin: '',
 }
 
 export const initPromotion = {

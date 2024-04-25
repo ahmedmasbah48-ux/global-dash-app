@@ -45,8 +45,8 @@ const UpdateBlog: React.FC = () => {
         setValues({
           image: response.data.image,
           title: response.data.title,
-          postedBy: response.data.postedBy,
-          videoUrl: response.data.videoUrl,
+          // postedBy: response.data.postedBy,
+          // videoUrl: response.data.videoUrl,
         })
 
         setBlogs(response.data)
@@ -115,10 +115,10 @@ const UpdateBlog: React.FC = () => {
       // ------- End Images Proccesing
 
       formData.append('title', values.title)
-      formData.append('postedBy', values.postedBy)
+      // formData.append('postedBy', values.postedBy)
       formData.append('slug', slugGenerator(values.title))
       formData.append('description', encodeHtmlTags(description))
-      formData.append('videoUrl', values.videoUrl)
+      // formData.append('videoUrl', values.videoUrl)
 
       try {
         const response = await apiRequest({
@@ -229,7 +229,7 @@ const UpdateBlog: React.FC = () => {
           :
           <>
             <div className='card mb-5 mb-xl-10'>
-              <CardHeader target='blog' label='Modifier Un Produit' />
+              <CardHeader target='blog' label='Modifier Un Actus' />
 
               <div id='blog' className='collapse show'>
                 <form onSubmit={handleSubmit} noValidate className='form'>
@@ -254,7 +254,7 @@ const UpdateBlog: React.FC = () => {
                         )}
                       </div>
 
-                      <div className='col-lg-6 col-md-6 fv-row'>
+                      {/* <div className='col-lg-6 col-md-6 fv-row'>
                         <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Posté par</label>
 
                         <input
@@ -271,7 +271,7 @@ const UpdateBlog: React.FC = () => {
                             <div className='fv-help-block'>{errors.postedBy}</div>
                           </div>
                         )}
-                      </div>
+                      </div> */}
                     </div>
 
 
@@ -287,7 +287,7 @@ const UpdateBlog: React.FC = () => {
                     </div>
 
                     <div className='row mb-6'>
-                      <div className='col-lg-4 col-md-4 fv-row'>
+                      {/* <div className='col-lg-4 col-md-4 fv-row'>
                         <label className='col-lg-9 col-md-9 col-form-label fw-bold fs-6'>Autre Images</label>
 
                         <input
@@ -304,7 +304,7 @@ const UpdateBlog: React.FC = () => {
                           className='form-control form-control-lg form-control-solid'
                           multiple
                         />
-                      </div>
+                      </div> */}
 
                       <div className='col-lg-4 col-md-4 fv-row'>
                         <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Nouveau Image</label>
@@ -329,7 +329,7 @@ const UpdateBlog: React.FC = () => {
 
                       </div>
 
-                      <div className='col-lg-4 col-md-4 fv-row'>
+                      {/* <div className='col-lg-4 col-md-4 fv-row'>
                         <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Video</label>
 
                         <input
@@ -346,7 +346,7 @@ const UpdateBlog: React.FC = () => {
                             <div className='fv-help-block'>{errors.videoUrl}</div>
                           </div>
                         )}
-                      </div>
+                      </div> */}
 
                     </div>
 
