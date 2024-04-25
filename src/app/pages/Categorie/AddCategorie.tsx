@@ -161,7 +161,7 @@ const AddCategorie: React.FC = () => {
 
   return (
     <div className='card mb-5 mb-xl-10'>
-      <CardHeader target='category' label='Ajouter Unne Categorie' />
+      <CardHeader target='category' label='Ajouter Une Categorie' />
 
       <div id='category' className='collapse show'>
         <form onSubmit={formik.handleSubmit} noValidate className='form'>

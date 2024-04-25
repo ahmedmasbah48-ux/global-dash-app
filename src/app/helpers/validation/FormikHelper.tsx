@@ -85,10 +85,10 @@ export const initMarque = {
 export const initPack = {
     title: '',
     image: '',
-    description: '',
-    sellingPrice: '',
-    dateDebut: '',
-    dateFin: '',
+    // description: '',
+    // sellingPrice: '',
+    // dateDebut: '',
+    // dateFin: '',
 }
 
 export const initPromotion = {

@@ -75,14 +75,14 @@ export function AsideMenuMain() {
       {/*----------- Product End */}
 
       {/*----------- variant Start */}
-      <AsideMenuItemWithSub
+      {/* <AsideMenuItemWithSub
         to='/pages/Variant'
         title='Variantes'
         reactIcon={<BiCategory className='react-icon' />}
       >
         <AsideMenuItem to='/variant/add-variant' title='Ajouter Variante' hasBullet={true} />
         <AsideMenuItem to='/variant/variant-list' title='Liste Des Variantes' hasBullet={true} />
-      </AsideMenuItemWithSub>
+      </AsideMenuItemWithSub> */}
       {/*----------- variant End */}
 
       {/*----------- Pack Start */}
@@ -120,35 +120,35 @@ export function AsideMenuMain() {
 
 
       {/*----------- Code Promo Start */}
-      <AsideMenuItemWithSub
+      {/* <AsideMenuItemWithSub
         to='/pages/CodePromo'
         title='Codes Promo'
         reactIcon={<BiCategory className='react-icon' />}
       >
         <AsideMenuItem to='/codepromo/add-codepromo' title='Ajouter Code Promo' hasBullet={true} />
         <AsideMenuItem to='/codepromo/codepromo-list' title='Liste Des Codes Promo' hasBullet={true} />
-      </AsideMenuItemWithSub>
+      </AsideMenuItemWithSub> */}
       {/*----------- Code Promo End */}
 
       {/*----------- Promotion Start */}
-      <AsideMenuItemWithSub
+      {/* <AsideMenuItemWithSub
         to='/pages/Promotion'
         title='Promotions'
         reactIcon={<BiCategory className='react-icon' />}
       >
         <AsideMenuItem to='/promotion/add-promotion' title='Ajouter Promotion' hasBullet={true} />
         <AsideMenuItem to='/promotion/promotion-list' title='Liste Des Promotions' hasBullet={true} />
-      </AsideMenuItemWithSub>
+      </AsideMenuItemWithSub> */}
       {/*----------- Promotion End */}
 
       {/*----------- Blog Start */}
       <AsideMenuItemWithSub
         to='/pages/Blog'
-        title='Blogs'
+        title='Actus'
         reactIcon={<BiCategory className='react-icon' />}
       >
-        <AsideMenuItem to='/blog/add-blog' title='Ajouter Blog' hasBullet={true} />
-        <AsideMenuItem to='/blog/blog-list' title='Liste Des Blogs' hasBullet={true} />
+        <AsideMenuItem to='/blog/add-blog' title='Ajouter Actus' hasBullet={true} />
+        <AsideMenuItem to='/blog/blog-list' title='Liste Des Actus' hasBullet={true} />
       </AsideMenuItemWithSub>
       {/* ----------- Blog End */}
 

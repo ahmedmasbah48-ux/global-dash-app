@@ -98,7 +98,7 @@ const AddBlog: FC = () => {
 
   return (
     <div className='card mb-5 mb-xl-10'>
-      <CardHeader label='Ajouter Un Nouveauté' target='addblog' />
+      <CardHeader label='Ajouter Un Actus' target='addblog' />
 
       <div id='blog' className='collapse show'>
         <form onSubmit={formik.handleSubmit} noValidate className='form'>

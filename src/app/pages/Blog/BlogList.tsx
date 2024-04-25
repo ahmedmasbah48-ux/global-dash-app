@@ -218,12 +218,12 @@ const BlogList: FC = () => {
       <div className={`card`}>
         <div className='card-header border-0 pt-5'>
           <h3 className='card-title align-items-start flex-column'>
-            <span className='card-label fw-bold fs-3 mb-1'>Liste Des blogs</span>
+            <span className='card-label fw-bold fs-3 mb-1'>Liste Des Actus</span>
           </h3>
           <div className='card-toolbar'>
             <Link to='/blog/add-blog' className='btn btn-sm btn-light-primary'>
               <KTSVG path='/media/icons/duotune/arrows/arr075.svg' className='svg-icon-2' />
-              Nouveau blog
+              Nouveau Actus
             </Link>
           </div>
         </div>

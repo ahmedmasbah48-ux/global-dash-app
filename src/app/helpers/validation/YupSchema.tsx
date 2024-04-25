@@ -188,12 +188,12 @@ export const codePromoSchema = Yup.object().shape({
 export const packSchema = (isUpdate: boolean = false) => {
     let schema = Yup.object().shape({
         title: Yup.string().required('Ce champ est obligatoire'),
-        sellingPrice: Yup.number()
-            .required('Ce champ est obligatoire')
-            .typeError('Ce champ doit être un nombre')
-            .positive('Ce champ doit être un nombre positif'),
-        dateDebut: Yup.date().required('Ce champ est obligatoire'),
-        dateFin: Yup.date().required('Ce champ est obligatoire'),
+        // sellingPrice: Yup.number()
+        //     .required('Ce champ est obligatoire')
+        //     .typeError('Ce champ doit être un nombre')
+        //     .positive('Ce champ doit être un nombre positif'),
+        // dateDebut: Yup.date().required('Ce champ est obligatoire'),
+        // dateFin: Yup.date().required('Ce champ est obligatoire'),
     });
 
     if (!isUpdate) {

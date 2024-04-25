@@ -229,7 +229,7 @@ const UpdateBlog: React.FC = () => {
           :
           <>
             <div className='card mb-5 mb-xl-10'>
-              <CardHeader target='blog' label='Modifier Un Produit' />
+              <CardHeader target='blog' label='Modifier Un Actus' />
 
               <div id='blog' className='collapse show'>
                 <form onSubmit={handleSubmit} noValidate className='form'>

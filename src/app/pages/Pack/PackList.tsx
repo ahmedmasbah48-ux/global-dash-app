@@ -66,13 +66,13 @@ const PackList: React.FC = () => {
         itemsPerPage: 10
       }
 
-      if (dateDebut) {
-        params.dateDebut = dateDebut
-      }
+      // if (dateDebut) {
+      //   params.dateDebut = dateDebut
+      // }
 
-      if (dateFin) {
-        params.dateFin = dateFin
-      }
+      // if (dateFin) {
+      //   params.dateFin = dateFin
+      // }
 
       const response = await axios.get(`${apiUrl}/packs.jsonld`, {
         params: params,
@@ -105,9 +105,9 @@ const PackList: React.FC = () => {
 
   const resetFilter = () => {
     setPackTitle('')
-    setStatus(null)
-    setDateDebut('')
-    setDateFin('')
+    // setStatus(null)
+    // setDateDebut('')
+    // setDateFin('')
     setIsFilter(false)
     setInputFilter(false)
     setCurrentPage(1)
@@ -144,10 +144,10 @@ const PackList: React.FC = () => {
   }, [filterCurrentPage])
 
   useEffect(() => {
-    if (packTitle !== '' || status !== null || dateDebut !== '' || dateFin !== '') {
+    if (packTitle !== '') {
       setInputFilter(true)
     }
-  }, [packTitle, dateDebut, dateFin, status])
+  }, [packTitle])
 
 
   return (
@@ -177,7 +177,7 @@ const PackList: React.FC = () => {
               {/* End Pack Name */}
 
               {/* Start Date Debut */}
-              <div className="col-md-6 col-lg-6 col-xl-3 col-12">
+              {/* <div className="col-md-6 col-lg-6 col-xl-3 col-12">
                 <label className='col-lg-8 col-md-8 col-form-label fw-bold fs-6'>
                   Date Debut
                 </label>
@@ -189,11 +189,11 @@ const PackList: React.FC = () => {
                   onChange={(e) => setDateDebut(e.target.value)}
                   value={dateDebut}
                 />
-              </div>
+              </div> */}
               {/* End Date Debut */}
 
               {/* Start Date Fin */}
-              <div className="col-md-6 col-lg-6 col-xl-3 col-12">
+              {/* <div className="col-md-6 col-lg-6 col-xl-3 col-12">
                 <label className='col-lg-8 col-md-8 col-form-label fw-bold fs-6'>
                   Date Fin
                 </label>
@@ -205,17 +205,17 @@ const PackList: React.FC = () => {
                   onChange={(e) => setDateFin(e.target.value)}
                   value={dateFin}
                 />
-              </div>
+              </div> */}
               {/* End Date Fin */}
 
               {/* Start Status */}
-              <div className="col-md-6 col-lg-6 col-xl-3 col-12">
+              {/* <div className="col-md-6 col-lg-6 col-xl-3 col-12">
                 <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>
                   Statut
                 </label>
                 <div className='form-check form-check-custom form-check-solid form-check-info'>
 
-                  {/* active */}
+                  
 
                   <input
                     type='checkbox'
@@ -230,7 +230,7 @@ const PackList: React.FC = () => {
                     Active
                   </label>
 
-                  {/* desactive */}
+                  
 
                   <input
                     type='checkbox'
@@ -248,7 +248,7 @@ const PackList: React.FC = () => {
 
 
                 </div>
-              </div>
+              </div> */}
               {/* End Status */}
 
               <div className="row">
@@ -309,11 +309,11 @@ const PackList: React.FC = () => {
                 <tr className='fw-bold text-muted bg-light'>
                   <th className='ps-4 min-w-125px rounded-start'>Image</th>
                   <th className='min-w-250px'>Title</th>
-                  <th className='min-w-125px'>Prix</th>
+                  {/* <th className='min-w-125px'>Prix</th>
                   <th className='min-w-150px'>Nombre Des Articles</th>
                   <th className='min-w-125px'>Date Debut</th>
                   <th className='min-w-125px'>Date Fin</th>
-                  <th className='min-w-125px'>Status</th>
+                  <th className='min-w-125px'>Status</th> */}
                   <th className='min-w-100px text-end rounded-end pe-5'>Action</th>
                 </tr>
               </thead>
@@ -338,7 +338,7 @@ const PackList: React.FC = () => {
                         </span>
                       </td>
 
-                      <td>
+                      {/* <td>
                         <span className='text-info  text-primary d-block mb-1 fs-6'>
                           {item.sellingPrice} DH
                         </span>
@@ -374,7 +374,7 @@ const PackList: React.FC = () => {
 
                           }
                         </span>
-                      </td>
+                      </td> */}
                       <td className='text-end'>
                         <Link to={`/pack/update-pack/${item.id}`} className='btn btn-icon btn-light-primary btn-sm me-3'>
                           <i className='bi bi-pen-fill fs-4'></i>
