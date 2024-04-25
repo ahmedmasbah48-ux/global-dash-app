@@ -48,12 +48,12 @@ const SpecialOffersList: React.FC = () => {
       <div className={`card`}>
         <div className='card-header border-0 pt-5'>
           <h3 className='card-title align-items-start flex-column'>
-            <span className='card-label fw-bold fs-3 mb-1'>Liste Des Offres spéciales</span>
+            <span className='card-label fw-bold fs-3 mb-1'>Liste Des Blog Image</span>
           </h3>
           <div className='card-toolbar'>
-            <Link to='/special-offer/add-special-offer' className='btn btn-sm btn-light-primary'>
+            <Link to='/blog/add-blog' className='btn btn-sm btn-light-primary'>
               <KTSVG path='/media/icons/duotune/arrows/arr075.svg' className='svg-icon-2' />
-              Nouveau Special Offers
+              Nouveau Special Blog
             </Link>
           </div>
         </div>
@@ -64,7 +64,6 @@ const SpecialOffersList: React.FC = () => {
                 <tr className='fw-bold text-muted bg-light'>
                   <th className='ps-4 min-w-125px rounded-start'>Image</th>
                   <th className='ps-4 min-w-125px'>Title</th>
-                  <th className='min-w-200px'>Produit</th>
                   <th className='min-w-100px text-end rounded-end pe-5'>Action</th>
                 </tr>
               </thead>
@@ -89,13 +88,8 @@ const SpecialOffersList: React.FC = () => {
                           {item.title}
                         </span>
                       </td>
-                      <td>
-                        <span className='text-dark  text-primary d-block mb-1 fs-6'>
-                          {item.product.title}
-                        </span>
-                      </td>
                       <td className='text-end'>
-                        <Link to={`/special-offer/update-special-offer/${item.id}`} className='btn btn-icon btn-light-primary btn-sm me-3'>
+                        <Link to={`/blog/update-blog/${item.id}`} className='btn btn-icon btn-light-primary btn-sm me-3'>
                           <i className='bi bi-pen-fill fs-4'></i>
                         </Link>
                         <button onClick={() => DeleteOffer(item.id)} className='btn btn-icon btn-light-danger btn-sm'>

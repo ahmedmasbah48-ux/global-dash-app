@@ -245,17 +245,17 @@ const PrivateRoutes = () => {
 
         {/* SpecialOffer */}
         <Route
-          path="/special-offer/add-special-offer"
+          path="/blog/add-blog"
           element={<AddSpecialOffer />}
         />
 
         <Route
-          path="/special-offer/special-offer-list"
+          path="/blog/blog-list"
           element={<SpecialOffersList />}
         />
 
         <Route
-          path="/special-offer/update-special-offer/:id"
+          path="/blog/update-blog/:id"
           element={<UpdateSpecialOffer />}
         />
 
@@ -303,19 +303,19 @@ const PrivateRoutes = () => {
           element={<EmailResponse />}
         />
 
-        {/* blog */}
+        {/* actus */}
         <Route
-          path="/blog/add-blog"
+          path="/actus/add-actus"
           element={<AddBlog />}
         />
 
         <Route
-          path="/blog/blog-list"
+          path="/actus/actus-list"
           element={<BlogList />}
         />
 
         <Route
-          path="/blog/update-blog/:id"
+          path="/actus/update-actus/:id"
           element={<UpdateBlog />}
         />
 

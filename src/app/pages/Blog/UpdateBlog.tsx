@@ -45,8 +45,7 @@ const UpdateBlog: React.FC = () => {
         setValues({
           image: response.data.image,
           title: response.data.title,
-          // postedBy: response.data.postedBy,
-          // videoUrl: response.data.videoUrl,
+
         })
 
         setBlogs(response.data)
@@ -254,24 +253,7 @@ const UpdateBlog: React.FC = () => {
                         )}
                       </div>
 
-                      {/* <div className='col-lg-6 col-md-6 fv-row'>
-                        <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Posté par</label>
 
-                        <input
-                          type='text'
-                          className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                          placeholder='Posté par'
-                          name='postedBy'
-                          onChange={handleChange}
-                          onBlur={handleBlur}
-                          value={values.postedBy}
-                        />
-                        {touched.postedBy && errors.postedBy && (
-                          <div className='fv-plugins-message-container'>
-                            <div className='fv-help-block'>{errors.postedBy}</div>
-                          </div>
-                        )}
-                      </div> */}
                     </div>
 
 
@@ -287,24 +269,7 @@ const UpdateBlog: React.FC = () => {
                     </div>
 
                     <div className='row mb-6'>
-                      {/* <div className='col-lg-4 col-md-4 fv-row'>
-                        <label className='col-lg-9 col-md-9 col-form-label fw-bold fs-6'>Autre Images</label>
 
-                        <input
-                          ref={fileInputRef}
-                          onChange={(e: ChangeEvent<HTMLInputElement>) => {
-                            const { files } = e.target
-                            if (files) {
-                              setFiles(Array.from(files))
-                            }
-                          }}
-                          type="file"
-                          name="blogImages"
-                          accept=".png, .jpg, .jpeg, .webp"
-                          className='form-control form-control-lg form-control-solid'
-                          multiple
-                        />
-                      </div> */}
 
                       <div className='col-lg-4 col-md-4 fv-row'>
                         <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Nouveau Image</label>
@@ -329,24 +294,7 @@ const UpdateBlog: React.FC = () => {
 
                       </div>
 
-                      {/* <div className='col-lg-4 col-md-4 fv-row'>
-                        <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Video</label>
 
-                        <input
-                          type='text'
-                          className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                          placeholder='Video'
-                          name='videoUrl'
-                          onChange={handleChange}
-                          onBlur={handleBlur}
-                          value={values.videoUrl}
-                        />
-                        {touched.videoUrl && errors.videoUrl && (
-                          <div className='fv-plugins-message-container'>
-                            <div className='fv-help-block'>{errors.videoUrl}</div>
-                          </div>
-                        )}
-                      </div> */}
 
                     </div>
 
