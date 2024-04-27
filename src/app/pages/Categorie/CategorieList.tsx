@@ -72,17 +72,7 @@ const CategorieList: React.FC = () => {
               {categories.map((item) => {
                 return (
                   <tr key={item.id}>
-                    {/* <td>
-                      <div className='d-flex align-items-center'>
-                        <div className='symbol symbol-70px'>
-                          <img
-                            src={`${categorieImgUrl}/${item.image}`}
-                            className='w-100'
-                            alt=''
-                          />
-                        </div>
-                      </div>
-                    </td> */}
+
 
                     <td>
                       <span className='text-dark fw-bold d-block mb-1 fs-6'>

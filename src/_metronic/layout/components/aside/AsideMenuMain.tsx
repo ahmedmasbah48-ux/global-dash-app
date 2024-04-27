@@ -110,11 +110,11 @@ export function AsideMenuMain() {
       {/*----------- specialoffer Start */}
       <AsideMenuItemWithSub
         to='/pages/SpecialOffer'
-        title='Offres Spéciales'
+        title='Blog Image'
         reactIcon={<BiCategory className='react-icon' />}
       >
-        <AsideMenuItem to='/special-offer/add-special-offer' title='Ajouter Offre spéciale' hasBullet={true} />
-        <AsideMenuItem to='/special-offer/special-offer-list' title='Liste Des Offres spéciales' hasBullet={true} />
+        <AsideMenuItem to='/blog/add-blog' title='Ajouter Blog Image' hasBullet={true} />
+        <AsideMenuItem to='/blog/blog-list' title='Liste Des Blog Image' hasBullet={true} />
       </AsideMenuItemWithSub>
       {/*----------- slider End */}
 
@@ -147,8 +147,8 @@ export function AsideMenuMain() {
         title='Actus'
         reactIcon={<BiCategory className='react-icon' />}
       >
-        <AsideMenuItem to='/blog/add-blog' title='Ajouter Actus' hasBullet={true} />
-        <AsideMenuItem to='/blog/blog-list' title='Liste Des Actus' hasBullet={true} />
+        <AsideMenuItem to='/actus/add-actus' title='Ajouter Actus' hasBullet={true} />
+        <AsideMenuItem to='/actus/actus-list' title='Liste Des Actus' hasBullet={true} />
       </AsideMenuItemWithSub>
       {/* ----------- Blog End */}
 

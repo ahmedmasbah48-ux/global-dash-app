@@ -27,7 +27,6 @@ const BlogList: FC = () => {
 
   // Filter state
   const [blogTitle, setBlogTitle] = useState('')
-  const [postedBy, setPostedBy] = useState('')
   const [inputFilter, setInputFilter] = useState(false)
 
   const stored = localStorage.getItem('storedPage')
@@ -69,7 +68,6 @@ const BlogList: FC = () => {
       const response = await axios.get(`${apiUrl}/blogs.jsonld`, {
         params: {
           title: blogTitle || '',
-          // postedBy: blogTitle || '',
           page: filterCurrentPage,
           itemsPerPage: 10
         },
@@ -155,20 +153,6 @@ const BlogList: FC = () => {
           <div className="container">
             <div className="row justify-content-start align-items-center">
 
-              {/* <div className="col-md-6 col-lg-6 col-xl-2 col-12">
-                <label className='col-lg-8 col-md-8 col-form-label fw-bold fs-6'>
-                  Auteur
-                </label>
-                <input
-                  className="form-control "
-                  type="text"
-                  aria-label="Search"
-                  placeholder='Auteur'
-                  value={postedBy}
-                  onChange={(e) => setPostedBy(e.target.value)} />
-
-              </div> */}
-
               <div className="col-md-6 col-lg-6 col-xl-3 col-12">
                 <label className='col-lg-8 col-md-8 col-form-label fw-bold fs-6'>
                   Title
@@ -221,7 +205,7 @@ const BlogList: FC = () => {
             <span className='card-label fw-bold fs-3 mb-1'>Liste Des Actus</span>
           </h3>
           <div className='card-toolbar'>
-            <Link to='/blog/add-blog' className='btn btn-sm btn-light-primary'>
+            <Link to='/actus/add-actus' className='btn btn-sm btn-light-primary'>
               <KTSVG path='/media/icons/duotune/arrows/arr075.svg' className='svg-icon-2' />
               Nouveau Actus
             </Link>
@@ -255,11 +239,6 @@ const BlogList: FC = () => {
                         </div>
                       </td>
 
-                      {/* <td>
-                        <span className='text-dark  text-primary d-block mb-1 fs-6'>
-                          {item.postedBy}
-                        </span>
-                      </td> */}
                       <td>
                         <span className='text-dark  text-primary d-block mb-1 fs-6'>
                           {item.title}
@@ -273,7 +252,7 @@ const BlogList: FC = () => {
                       </td>
 
                       <td className='text-end'>
-                        <Link to={`/blog/update-blog/${item.id}`} className='btn btn-icon btn-light-primary btn-sm me-3'>
+                        <Link to={`/actus/update-actus/${item.id}`} className='btn btn-icon btn-light-primary btn-sm me-3'>
                           <i className='bi bi-pen-fill fs-4'></i>
                         </Link>
                         <button onClick={() => DeleteBlog(item.id)} className='btn btn-icon btn-light-danger btn-sm'>

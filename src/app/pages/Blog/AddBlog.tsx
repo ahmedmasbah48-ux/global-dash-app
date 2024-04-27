@@ -121,21 +121,6 @@ const AddBlog: FC = () => {
                 )}
               </div>
 
-              {/* <div className='col-lg-6 col-md-6 fv-row'>
-                <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>Posté par</label>
-
-                <input
-                  type='text'
-                  className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                  placeholder='Posté par'
-                  {...formik.getFieldProps('postedBy')}
-                />
-                {formik.touched.postedBy && formik.errors.postedBy && (
-                  <div className='fv-plugins-message-container'>
-                    <div className='fv-help-block'>{formik.errors.postedBy}</div>
-                  </div>
-                )}
-              </div> */}
             </div>
 
             <div className="row mb-6">
@@ -170,40 +155,6 @@ const AddBlog: FC = () => {
                   </div>
                 )}
               </div>
-              {/* <div className='col-lg-4 col-md-4 fv-row'>
-                <label className='col-lg-10 col-md-10 col-form-label fw-bold fs-6'>Autre Images</label>
-
-                <input
-                  ref={fileInputRef}
-                  onChange={(e: ChangeEvent<HTMLInputElement>) => {
-                    const { files } = e.target
-                    if (files) {
-                      setFiles(Array.from(files))
-                    }
-                  }}
-                  type="file"
-                  name="blogImages"
-                  accept=".png, .jpg, .jpeg, .webp"
-                  className='form-control form-control-lg form-control-solid'
-                  multiple
-                />
-              </div> */}
-
-              {/* <div className='col-lg-4 col-md-4 fv-row d-non'>
-                <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Lien de Video</label>
-
-                <input
-                  type='text'
-                  className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                  placeholder='Lien du Video'
-                  {...formik.getFieldProps('videoUrl')}
-                />
-                {formik.touched.videoUrl && formik.errors.videoUrl && (
-                  <div className='fv-plugins-message-container'>
-                    <div className='fv-help-block'>{formik.errors.videoUrl}</div>
-                  </div>
-                )}
-              </div> */}
             </div>
 
           </div>

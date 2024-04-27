@@ -316,26 +316,6 @@ const UpdateCategorie: React.FC = () => {
                   ></textarea>
                 </div>
 
-                {/* <div className='col-lg-6 col-md-6 fv-row'>
-                  <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Nouveau Image</label>
-                  <input
-                    type="file"
-                    name="image"
-                    accept=".png, .jpg, .jpeg, .webp"
-                    className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                    onChange={handleImageChange} />
-
-                  {newImage ? (
-                    <div className='d-flex align-items-center'>
-                      <div className='symbol symbol-70px'>
-                        <img src={URL.createObjectURL(newImage)} alt='' className='w-100 shadow mt-2' />
-                      </div>
-                    </div>
-                  ) : (
-                    ''
-                  )}
-
-                </div> */}
               </div>
 
             </div>
@@ -370,8 +350,6 @@ const UpdateCategorie: React.FC = () => {
                 <table className='table align-middle gs-0 gy-4'>
                   <thead>
                     <tr className='fw-bold text-muted bg-light'>
-                      {/* <th className='ps-4 min-w-125px'>Image</th> */}
-                      {/* <th className='ps-4 min-w-100px'>Nouveau Image</th> */}
                       <th className='ps-4 min-w-150px'>Sous Categorie</th>
                       <th className='min-w-300px'>Description</th>
                       <th className='ps-4 min-w-125px'>Parent</th>
@@ -428,27 +406,6 @@ const UpdateCategorie: React.FC = () => {
                         </div>
                       )}
                     </div>
-{/* 
-                    <div className='col-lg-6 col-md-6 fv-row'>
-                      <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>Image</label>
-
-                      <input
-                        type="file"
-                        name="image"
-                        accept=".png, .jpg, .jpeg, .webp"
-                        className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                        onChange={(e: ChangeEvent<HTMLInputElement>) => {
-                          if (e.target.files && e.target.files[0]) {
-                            subFormik.setFieldValue('image', e.target.files[0])
-                          }
-                        }} />
-                      {subFormik.touched.image && subFormik.errors.image && (
-                        <div className='fv-plugins-message-container'>
-                          <div className='fv-help-block'>{subFormik.errors.image}</div>
-                        </div>
-                      )}
-
-                    </div> */}
 
                   </div>
                 </div>

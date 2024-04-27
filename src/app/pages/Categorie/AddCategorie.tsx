@@ -18,20 +18,7 @@ const AddCategorie: React.FC = () => {
   const checkImageAndPostData = async (formData: FormData) => {
     try {
       setIsLoading(true)
-      // if (!formik.values.parent) {
-      //   if (formik.values.image) {
-      //     await compressAndAppendImage(
-      //       formik.values.image as unknown as File,
-      //       formData,
-      //       'imageFile',
-      //       0.4
-      //     )
-      //   } else {
-      //     errorNotify('Selecionner une image')
-      //     setIsLoading(false)
-      //     return
-      //   }
-      // }
+
 
       const response = await apiRequest({
         route: `${apiUrl}/categories`,
@@ -213,30 +200,7 @@ const AddCategorie: React.FC = () => {
                     )}
                   </div>
 
-                  {/* <div className='col-lg-6 col-md-6 fv-row'>
-                    <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>Image</label>
 
-                    <input
-                      type="file"
-                      name="image"
-                      accept=".png, .jpg, .jpeg, .webp"
-                      className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                      onChange={(e: ChangeEvent<HTMLInputElement>) => {
-
-                        if (e.target.files && e.target.files[0]) {
-                          setFile(URL.createObjectURL(e.target.files[0]))
-                          setImage(e.target.files[0])
-                          formik.setFieldValue('image', e.target.files[0])
-                        }
-                      }} />
-                    {formik.touched.image && formik.errors.image && (
-                      <div className='fv-plugins-message-container'>
-                        <div className='fv-help-block'>{formik.errors.image}</div>
-                      </div>
-                    )}
-
-
-                  </div> */}
                 </div>
               </div>
             </div>
