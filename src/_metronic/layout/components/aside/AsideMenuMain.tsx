@@ -173,7 +173,7 @@ export function AsideMenuMain() {
       </AsideMenuItemWithSub>
       {/*----------- user End */}
 
-      {/*----------- Email Start */}
+      {/*----------- Email Start */ }
       <AsideMenuItemWithSub
         to='/pages/Email'
         title='Emails'
