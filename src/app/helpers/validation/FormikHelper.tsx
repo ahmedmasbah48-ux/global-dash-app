@@ -1,16 +1,13 @@
 export const initProduct = {
-    title: "nom du produit",
-    subtitle: " sous titre du produit",
-    subdescription: "sous description du produit",
-    reference: "AZERTY",
-    packing: "6",
-    barcode: "09080706",
+    title: "",
+    subtitle: "",
+    label: "",
+    subdescription: "",
     categorie: "",
     subcategorie: "",
-    marque: "",
-    sellingPrice: "999",
-    purchasePriceHT: "999",
-    purchasePriceTTC: "999",
+    categoryweight: "",
+    sellingPrice: "",
+    purchasePriceHT: "",
     image: "",
 }
 

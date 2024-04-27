@@ -9,7 +9,7 @@ import { HiOutlineRefresh } from 'react-icons/hi'
 import { apiUrl, productImgUrl } from '../../helpers/Helpers'
 import { Pagination } from '@mui/material'
 import { FaFilter } from 'react-icons/fa'
-import { useCategoryWeightContext } from '../../context/MarquesContext'
+import { useCategoryWeightsContext } from '../../context/CategoryWeightContext'
 import axios, { AxiosRequestConfig, AxiosResponse } from 'axios'
 import LoadingScreen from '../../components/Loading/LoadingScreen'
 import useApiRequest from '@mbs-dev/api-request'
@@ -22,7 +22,7 @@ const ProductList: React.FC = () => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false)
   const [isLoadingData, setIsLoadingData] = useState(false)
   const { categories } = useCategoriesContext()
-  const { CategoryWeight } = useCategoryWeightContext()
+  const { categoryWeights } = useCategoryWeightsContext()
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const storedUrl = localStorage.getItem('lastProdResponseUrl')
@@ -374,18 +374,18 @@ const ProductList: React.FC = () => {
               </div>
 
               <div className="col-md-6 col-lg-6 col-xl-2 col-12">
-                <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Marque</label>
+                <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Poid de Produit (2)</label>
                 <select
                   name="marque"
                   className="form-select"
                   value={productMarque}
                   onChange={(e) => setProductMarque(e.target.value)}
                 >
-                  <option value="">Marque</option>
-                  {CategoryWeight.map((marque: any, index) => {
+                  <option value="">Poid (2)</option>
+                  {categoryWeights.map((catweight: any, index) => {
                     return (
-                      <option key={index} value={marque.id}>
-                        {marque.title}
+                      <option key={index} value={catweight.id}>
+                        {catweight.title}
                       </option>
                     )
                   })}
@@ -623,9 +623,9 @@ const ProductList: React.FC = () => {
                           </td>
 
                           <td>
-                            <span className='text-dark  text-primary d-block mb-1 fs-6'>
+                            {/* <span className='text-dark  text-primary d-block mb-1 fs-6'>
                               {item.reference}
-                            </span>
+                            </span> */}
                           </td>
 
                           <td>
@@ -642,7 +642,7 @@ const ProductList: React.FC = () => {
 
                           <td>
                             <span className='text-info fw-bold text-primary d-block mb-1 fs-6'>
-                              {item.sellingPrice} DH
+                              {item.sellingPrice} &euro;
                             </span>
                           </td>
 

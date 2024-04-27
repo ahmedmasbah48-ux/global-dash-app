@@ -41,15 +41,13 @@ export interface VariantProps {
 export interface ProductProps {
     id: number,
     title: string,
-    reference: string,
-    packing: string,
-    barcode: string,
+    subtitle: string,
+    label:string,
+    subdescription:string,
     description: string,
     howToUse: string,
-    ingredients: string,
-    stock: number,
+    composition: string,
     image: string,
-    poids_kg: number,
     longueur_cm: number,
     largeur_cm: number,
     hauteur_cm: number,
@@ -60,13 +58,9 @@ export interface ProductProps {
     latest: string,
     sellingPrice: number,
     purchasePriceHT: number,
-    purchasePriceTTC: number,
-    video_url: string,
-    // marque: MarqueProps,
     categoryweight: CategoryWeightProps,
     productImages: Array<MultiImagesProps>,
-    variant: Array<VariantProps> | null,
-    categorie: Array<CategoriyProps>
+    categorie: Array<CategoriyProps>,
 }
 
 export interface TotaleProductsProps {

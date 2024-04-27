@@ -97,14 +97,14 @@ export function AsideMenuMain() {
       {/*----------- Pack End */}
 
       {/*----------- slider Start */}
-      <AsideMenuItemWithSub
+      {/* <AsideMenuItemWithSub
         to='/pages/Slider'
         title='Sliders'
         reactIcon={<BiCategory className='react-icon' />}
       >
         <AsideMenuItem to='/slider/add-slider' title='Ajouter Slider' hasBullet={true} />
         <AsideMenuItem to='/slider/slider-list' title='Liste Des Sliders' hasBullet={true} />
-      </AsideMenuItemWithSub>
+      </AsideMenuItemWithSub> */}
       {/*----------- slider End */}
 
       {/*----------- specialoffer Start */}

@@ -30,6 +30,7 @@ const ProductDetails: React.FC = () => {
       })
 
       if (response.status === 200) {
+        
         setProduct(response.data)
         if (response.data.description !== undefined) {
           setDescription(decodeHtmlTags(response.data.description))
@@ -65,7 +66,6 @@ const ProductDetails: React.FC = () => {
     fetchProductData()
   }, [])
 
-
   return (
     <>
       {
@@ -93,29 +93,16 @@ const ProductDetails: React.FC = () => {
                         />
                       </div>
 
-                      <div className='col-lg-3 col-md-3 fv-row'>
-                        <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Reference</label>
+                      <div className='col-lg-6 col-md-3 fv-row'>
+                        <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Label</label>
 
                         <input
                           disabled
                           type='text'
                           className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                          placeholder='Reference'
-                          name='reference'
-                          value={product?.reference}
-                        />
-                      </div>
-
-                      <div className='col-lg-3 col-md-3 fv-row'>
-                        <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Code Barre</label>
-
-                        <input
-                          disabled
-                          type='text'
-                          className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                          placeholder='Code Barre'
-                          name='barcode'
-                          value={product?.barcode}
+                          placeholder='label '
+                          name='label'
+                          value={product?.label}
                         />
                       </div>
 
@@ -136,7 +123,7 @@ const ProductDetails: React.FC = () => {
                       </div>
 
                       <div className='col-lg-3 col-md-6 fv-row'>
-                        <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Prix d'achat HT</label>
+                        <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Prix par kg</label>
                         <input
                           disabled
                           type='text'
@@ -147,21 +134,6 @@ const ProductDetails: React.FC = () => {
                         />
                       </div>
 
-                      <div className='col-lg-3 col-md-6 fv-row'>
-                        <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Prix d'achat TTC</label>
-                        <input
-                          disabled
-                          type='text'
-                          className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                          placeholder="Prix d'achat TTC"
-                          name='purchasePriceTTC'
-                          value={product?.purchasePriceTTC}
-                        />
-                      </div>
-
-                    </div>
-
-                    <div className="row mb-6">
                       <div className='col-lg-3 col-md-6 fv-row'>
                         <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>
                           Disponibilite
@@ -242,6 +214,40 @@ const ProductDetails: React.FC = () => {
 
                         </div>
                       </div>
+
+                    </div>
+
+                    <div className="row mb-6">
+                      
+                    <div className='col-lg-6 col-md-6 fv-row'>
+                      <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
+                        le sous-titre de produit
+                      </label>
+
+                      <textarea
+                        className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
+                        placeholder='Le sous-description de produit'
+                        name='subtitle'
+                        value={product?.subtitle}
+                        rows={5}
+                        style={{resize: 'none'}}
+                      ></textarea>  
+                    </div>
+                    <div className='col-lg-6 col-md-6 fv-row'>
+                      <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
+                        Le sous-description de produit
+                      </label>
+
+                      <textarea
+                        className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
+                        placeholder='Le sous-description de produit'
+                        name='subdescription'
+                        value={product?.subdescription}
+                        rows={5}
+                        style={{resize: 'none'}}
+                      ></textarea>  
+                    </div>
+
                     </div>
 
                     <div className="row mb-6">
@@ -276,17 +282,17 @@ const ProductDetails: React.FC = () => {
 
                     <div className='row mb-6'>
 
-                      {/* <div className='col-lg-4 col-md-4 fv-row'>
-                        <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Marque</label>
+                      <div className='col-lg-4 col-md-4 fv-row'>
+                        <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Poid (g)</label>
                         <input
                           disabled
                           type='text'
                           className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                          placeholder="Marque"
-                          name='purchasePriceTTC'
-                          value={product?.marque.title}
+                          placeholder="categoryweight"
+                          name='categoryweight'
+                          // value={product?.categoryweights[0].title}
                         />
-                      </div> */}
+                      </div>
 
                       <div className='col-lg-4 col-md-4 fv-row'>
                         <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Categorie</label>
@@ -294,7 +300,7 @@ const ProductDetails: React.FC = () => {
                           disabled
                           type='text'
                           className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                          placeholder="Prix d'achat TTC"
+                          placeholder="Categorie"
                           name='Categorie'
                           value={product?.categorie[0].title}
                         />
@@ -308,7 +314,7 @@ const ProductDetails: React.FC = () => {
                           disabled
                           type='text'
                           className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                          placeholder="Prix d'achat TTC"
+                          placeholder="Sous Categorie"
                           name='Categorie'
                           value={product?.categorie[1].title}
                         />
@@ -350,7 +356,7 @@ const ProductDetails: React.FC = () => {
                         product?.productImages.map((item, index) => {
                           return (
                             <div key={item.id}>
-                              <div className="img-card shadow rounded mx-2 mb-5" >
+                              <div className="img-card shadow rounded mx-2 mb-5" style={{height: 'auto'}}>
                                 <div className="edit-parent d-flex justify-content-between">
                                 </div>
                                 <div className="h-100 w-100">
@@ -359,7 +365,8 @@ const ProductDetails: React.FC = () => {
                                       key={item.id}
                                       src={`${PMultiImgUrl}/${item.image}`}
                                       alt={`img-${item.id}`}
-                                      className='w-100 details-multi-img rounded'
+                                      className='w-100 img-fluid'
+                                      // details-multi-img rounded img-fluid
                                     />
                                   }
 

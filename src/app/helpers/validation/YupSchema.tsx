@@ -28,17 +28,9 @@ export const VariantSchema = Yup.object().shape({
     icon: Yup.string().required('Ce champ est obligatoire'),
 })
 
-export const ProductSchema = (categories: CategorieProps[], subCategories: CategorieProps[]) => Yup.object().shape({
+export const ProductSchema = (categories: CategorieProps[], subCategories: CategorieProps[], categoryWeights: CategoryWeightProps[]) => Yup.object().shape({
     title: Yup.string().required('Ce champ est obligatoire'),
-    subtitle: Yup.string().required('Ce champ est obligatoire'),
-    subdescription: Yup.string().required('Ce champ est obligatoire'),
-    reference: Yup.string()
-        .matches(/^[a-zA-Z0-9]+$/, 'Ce champ doit contenir uniquement des lettres et des chiffres'),
-    barcode: Yup.string()
-        .matches(/^[a-zA-Z0-9]+$/, 'Ce champ doit contenir uniquement des lettres et des chiffres'),
-    packing: Yup.number()
-        .typeError('Ce champ doit être un nombre')
-        .positive('Ce champ doit être un nombre positif'),
+    
     categorie: Yup.string()
         .required('Ce champ est obligatoire')
         .oneOf(
@@ -51,11 +43,11 @@ export const ProductSchema = (categories: CategorieProps[], subCategories: Categ
             subCategories.map((subCategory) => subCategory.id.toString()),
             'Sélectionnez une sous-catégorie valide'
         ),
-    // marque: Yup.string()
+    // categoryweight: Yup.string()
     //     .required('Ce champ est obligatoire')
     //     .oneOf(
-    //         marques.map((marque) => marque.id.toString()),
-    //         'Sélectionnez une marque valide'
+    //         categoryWeights.map((cateweight) => cateweight.id.toString()),
+    //         'Sélectionnez une poid valide'
     //     ),
     sellingPrice: Yup.number()
         .required('Ce champ est obligatoire')
@@ -65,10 +57,7 @@ export const ProductSchema = (categories: CategorieProps[], subCategories: Categ
         // .required('Ce champ est obligatoire')
         .typeError('Ce champ doit être un nombre')
         .positive('Ce champ doit être un nombre positif'),
-    purchasePriceTTC: Yup.number()
-        // .required('Ce champ est obligatoire')
-        .typeError('Ce champ doit être un nombre')
-        .positive('Ce champ doit être un nombre positif'),
+   
     image: Yup.string().required('Ce champ est obligatoire'),
 })
 
