@@ -8,7 +8,7 @@ import { CategoriesProvider } from './context/CategoriesContext'
 import './App.css'
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer } from '@mbs-dev/react-helpers'
-import { MarquesProvider } from './context/MarquesContext'
+import { CategoryWeightsProvider } from './context/CategoryWeightContext'
 
 const App = () => {
   return (
@@ -16,13 +16,13 @@ const App = () => {
       <I18nProvider>
         <LayoutProvider>
           <CategoriesProvider>
-            <MarquesProvider>
+            <CategoryWeightsProvider>
               <AuthInit>
                 <ToastContainer />
                 <Outlet />
                 <MasterInit />
               </AuthInit>
-            </MarquesProvider>
+            </CategoryWeightsProvider>
           </CategoriesProvider>
         </LayoutProvider>
       </I18nProvider>

@@ -1,14 +1,13 @@
 export const initProduct = {
-    title: "AZERTY",
-    reference: "AZERTY",
-    packing: "6",
-    barcode: "09080706",
+    title: "",
+    subtitle: "",
+    label: "",
+    subdescription: "",
     categorie: "",
     subcategorie: "",
-    marque: "",
-    sellingPrice: "999",
-    purchasePriceHT: "999",
-    purchasePriceTTC: "999",
+    categoryweight: "",
+    sellingPrice: "",
+    purchasePriceHT: "",
     image: "",
 }
 
@@ -75,11 +74,9 @@ export const initCodePromo = {
     dateFin: '',
 }
 
-export const initMarque = {
+export const initCategoryWeight = {
     title: "",
-    logo: "",
-    image: "",
-    description: "",
+    priceweight: "",
 }
 
 export const initPack = {

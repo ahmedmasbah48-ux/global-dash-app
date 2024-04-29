@@ -8,9 +8,9 @@ import { getCSSVariableValue } from '../../_metronic/assets/ts/_utils'
 import { WithChildren } from '../../_metronic/helpers'
 import BuilderPageWrapper from '../pages/layout-builder/BuilderPageWrapper'
 import AddCategorie from '../pages/Categorie/AddCategorie'
-import AddMarque from '../pages/Marque/AddMarque'
-import UpdateMarque from '../pages/Marque/UpdateMarque'
-import MarquesList from '../pages/Marque/MarquesList'
+import AddProductWeight from '../pages/PoidProduit/AddProductWeight'
+import UpdateProductWeight from '../pages/PoidProduit/UpdateProductWeight'
+import ProductWeightList from '../pages/PoidProduit/ProductWeightList'
 import CategorieList from '../pages/Categorie/CategorieList'
 import AddProduct from '../pages/Product/AddProduct'
 import ProductList from '../pages/Product/ProductList'
@@ -107,18 +107,18 @@ const PrivateRoutes = () => {
 
         {/* Marque */}
         <Route
-          path="/marque/add-marque"
-          element={<AddMarque />}
+          path="/poid-produit/add-poid-produit"
+          element={<AddProductWeight />}
         />
 
         <Route
-          path="/marque/marque-list"
-          element={<MarquesList />}
+          path="/poid-produit/poids-produits-list"
+          element={<ProductWeightList />}
         />
 
         <Route
           path="/marque/update-marque/:id"
-          element={<UpdateMarque />}
+          element={<UpdateProductWeight />}
         />
 
         {/* Categorie */}

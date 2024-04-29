@@ -1,11 +1,11 @@
 import { FC, ChangeEvent, useEffect, useRef, useState, useMemo } from 'react'
 import { useFormik } from 'formik'
 import { useCategoriesContext } from '../../context/CategoriesContext'
-import { CategorieProps, MarqueProps } from '../../helpers/Props'
+import { CategorieProps, CategoryWeightProps } from '../../helpers/Props'
 import { FormLabel, apiUrl, processAndAppendImage } from '../../helpers/Helpers'
 import { ProductSchema } from '../../helpers/validation/YupSchema'
 import { initProduct } from '../../helpers/validation/FormikHelper'
-import { encodeHtmlTags, slugGenerator, getFirstWord, removeHtmlTags, notify } from '@mbs-dev/react-helpers'
+import { encodeHtmlTags, slugGenerator, removeHtmlTags, notify } from '@mbs-dev/react-helpers'
 import SubmitButton from '../../components/SubmitButton/SubmitButton'
 import useApiRequest from '@mbs-dev/api-request'
 import CardHeader from '../../components/CardHeader'
@@ -17,7 +17,7 @@ const AddProduct: FC = () => {
   const [files, setFiles] = useState<File[]>([])
   const { categories } = useCategoriesContext()
   const { apiRequest } = useApiRequest()
-  const [marques, setMarques] = useState<MarqueProps[]>([])
+  const [categoryWeights, setCategoryWeights] = useState<CategoryWeightProps[]>([])
   const [disponibiliteState, setDisponibiliteState] = useState(1)
   const [bestsellerState, setBestsellerState] = useState(0)
   const [latestState, setLatestState] = useState(0)
@@ -26,19 +26,20 @@ const AddProduct: FC = () => {
   const [isProcessing, setIsProcessing] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const [description, setDescription] = useState('')
-  const [ingredients, setIngredients] = useState('')
+  const [composition, setComposition] = useState('')
   const [howToUse, setHowToUse] = useState('')
   const editorConfig = useMemo(() => config(false), [])
+  const [checkCategory , setCkeckCategory] = useState('')
 
 
   const fetchMarqueData = async () => {
     try {
       const response = await apiRequest({
-        route: `${apiUrl}/marques.json`,
+        route: `${apiUrl}/category_weights.json`,
         method: 'GET',
       })
 
-      setMarques(response.data)
+      setCategoryWeights(response.data)
     } catch {
       notify.frCustomeErrorNotify()
     }
@@ -50,74 +51,34 @@ const AddProduct: FC = () => {
 
   const formik = useFormik({
     initialValues: initProduct,
-    validationSchema: ProductSchema(categories, subCategories, marques),
+    validationSchema: ProductSchema(categories, subCategories, categoryWeights),
     onSubmit: async (values) => {
 
       const formData = new FormData()
       setIsLoading(true)
 
       const meta = removeHtmlTags(description)
-      const metaDescription = meta.substring(0, 256)
+      // const metaDescription = meta.substring(0, 256)
       const disponibilite = disponibiliteState === 1 ? 'enstock' : 'rupture'
       const bestseller = bestsellerState === 1 ? 'enable' : 'disable'
       const latest = latestState === 1 ? 'enable' : 'disable'
 
       // ------- Start check Product Slug
-      const selectedMarque = marques.find((c) => c.id === Number(values.marque))
-      const marqueTitle = getFirstWord(selectedMarque?.title as string)
-
-      const selectedCategorie = categories.find((c) => c.id === Number(values.categorie))
-      const categorieTitle = getFirstWord(selectedCategorie?.title as string)
-
       const slugWithTitle = `${slugGenerator(values.title)}`
-      const slugWithRef = `${slugGenerator(values.title)}-${values.reference}`
-      const slugWithMarque = `${slugGenerator(values.title)}-${slugGenerator(marqueTitle as string)}`
-      const slugWithMarqueCategorie = `${slugGenerator(values.title)}-${slugGenerator(marqueTitle as string)}-${slugGenerator(categorieTitle as string)}`
-
       const checkBySlugResponse = await apiRequest({
         route: `${apiUrl}/check-product-by-slug/${slugWithTitle}`,
         method: 'GET',
       })
 
       if (checkBySlugResponse.status === 200) {
-        if (checkBySlugResponse.data.message === 'Found') {
-          const checkBySlugMarqueResponse = await apiRequest({
-            route: `${apiUrl}/check-product-by-slug-marque/${slugWithMarque}/${selectedMarque?.id}`,
-            method: 'GET',
-          })
+        if (checkBySlugResponse.data.message !== 'Found') {
 
-          if (checkBySlugMarqueResponse.status === 200) {
-            if (checkBySlugMarqueResponse.data.message === 'Found') {
-              const checkBySlugMarqueCatResponse = await apiRequest({
-                route: `${apiUrl}/check-product-by-slug-marque-categorie/${slugWithMarqueCategorie}/${selectedMarque?.id}/${selectedCategorie?.id}`,
-                method: 'GET',
-              })
+      //     } else {
+      //       notify.frCustomeErrorNotify()
+      //       setIsLoading(false)
+      //       return
+      //     }
 
-              if (checkBySlugMarqueCatResponse.status === 200) {
-                if (checkBySlugMarqueCatResponse.data.message === 'Found') {
-                  formData.append('slug', slugWithRef)
-
-                } else {
-                  formData.append('slug', slugWithMarqueCategorie)
-                }
-
-              } else {
-                notify.frCustomeErrorNotify()
-                setIsLoading(false)
-                return
-              }
-
-            } else {
-              formData.append('slug', slugWithMarque)
-            }
-
-          } else {
-            notify.frCustomeErrorNotify()
-            setIsLoading(false)
-            return
-          }
-
-        } else {
           formData.append('slug', slugWithTitle)
         }
       } else {
@@ -157,12 +118,11 @@ const AddProduct: FC = () => {
       setImageProcessingProgress(0)
 
       formData.append('title', values.title)
-      formData.append('packing', values.packing)
-      formData.append('reference', values.reference)
-      formData.append('barcode', values.barcode)
-      formData.append('meta_description', metaDescription)
+      formData.append('subtitle', values.subtitle)
+      formData.append('label', values.label)
+      formData.append('subdescription', values.subdescription)
       formData.append('description', encodeHtmlTags(description))
-      formData.append('ingredients', encodeHtmlTags(ingredients))
+      formData.append('composition', encodeHtmlTags(composition))
       formData.append('howToUse', encodeHtmlTags(howToUse))
       formData.append('disponibilite', disponibilite)
       formData.append('bestseller', String(bestseller))
@@ -170,9 +130,8 @@ const AddProduct: FC = () => {
       formData.append('subcategorie', values.subcategorie)
       formData.append('sellingPrice', values.sellingPrice)
       formData.append('purchasePriceHT', values.purchasePriceHT)
-      formData.append('purchasePriceTTC', values.purchasePriceTTC)
       formData.append('categorie', values.categorie)
-      formData.append('marque', values.marque)
+      formData.append('categoryweight', values.categoryweight)
 
       try {
         const response = await apiRequest({
@@ -196,7 +155,6 @@ const AddProduct: FC = () => {
       }
     },
   })
-
   return (
     <div className='card mb-5 mb-xl-10'>
       <CardHeader target='category' label='Ajouter Un Produit' />
@@ -204,10 +162,11 @@ const AddProduct: FC = () => {
       <div id='product' className='collapse show'>
         <form onSubmit={formik.handleSubmit} noValidate className='form'>
           <div className='card-body border-top p-9'>
-
             <div className='row mb-6'>
               <div className='col-lg-6 col-md-6 fv-row'>
-                <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>Nom de produit</label>
+                <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
+                  Nom de produit
+                </label>
 
                 <input
                   type='text'
@@ -221,44 +180,136 @@ const AddProduct: FC = () => {
                   </div>
                 )}
               </div>
-
-              <div className='col-lg-3 col-md-3 fv-row'>
-                <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Reference</label>
-
-                <input
-                  type='text'
-                  className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                  placeholder='Reference'
-                  {...formik.getFieldProps('reference')}
-                />
-                {formik.touched.reference && formik.errors.reference && (
-                  <div className='fv-plugins-message-container'>
-                    <div className='fv-help-block'>{formik.errors.reference}</div>
-                  </div>
-                )}
-              </div>
-
-              <div className='col-lg-3 col-md-3 fv-row'>
-                <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Code Barre</label>
+              <div className='col-lg-6 col-md-6 fv-row'>
+                <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
+                  Label
+                </label>
 
                 <input
                   type='text'
                   className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                  placeholder='Code Barre'
-                  {...formik.getFieldProps('barcode')}
+                  placeholder='Label'
+                  {...formik.getFieldProps('label')}
                 />
-                {formik.touched.barcode && formik.errors.barcode && (
+                {formik.touched.label && formik.errors.label && (
                   <div className='fv-plugins-message-container'>
-                    <div className='fv-help-block'>{formik.errors.barcode}</div>
+                    <div className='fv-help-block'>{formik.errors.label}</div>
                   </div>
                 )}
               </div>
             </div>
+            <div className='row'>
+              <div className='col-lg-6 col-md-6 fv-row'>
+                <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
+                  sous titre du produit
+                </label>
 
+                <textarea
+                  className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
+                  placeholder=' sous titre du produit'
+                  {...formik.getFieldProps('subtitle')}
+                  rows={5}
+                  style={{resize: 'none'}}
+                ></textarea>
+                {formik.touched.subtitle && formik.errors.subtitle && (
+                  <div className='fv-plugins-message-container'>
+                    <div className='fv-help-block'>{formik.errors.subtitle}</div>
+                  </div>
+                )}
+              </div>
+              <div className='col-lg-6'>
+                <div className='row'>
+                  <div className='col-lg-6 col-md-6 fv-row'>
+                    <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
+                      Sous Categorie
+                    </label>
+
+                    <select
+                      name='subcategorie'
+                      className='form-select'
+                      onChange={formik.handleChange}
+                      value={formik.values.subcategorie}
+                      onBlur={formik.handleBlur}
+                    >
+                      <option value=''>Sous Categorie</option>
+                      {subCategories.map((subCategory) => (
+                        <option key={subCategory.id} value={subCategory.id}>
+                          {subCategory.title}
+                        </option>
+                      ))}
+                    </select>
+                    {formik.touched.subcategorie && formik.errors.subcategorie && (
+                      <div className='fv-plugins-message-container'>
+                        <div className='fv-help-block'>{formik.errors.subcategorie}</div>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className='col-lg-6 col-md-6 fv-row '>
+                    <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
+                      Categorie
+                    </label>
+
+                    <select
+                      name='categorie'
+                      className='form-select'
+                      onChange={(e) => {
+                        formik.handleChange(e)
+                        const selectedCategory = e.target.value
+                        const filteredSubCategories =
+                        categories.find((category) => category.id === Number(selectedCategory))
+                            ?.subCategory || []
+                        setSubCategories(filteredSubCategories)
+                      }}
+                      value={formik.values.categorie}
+                      onBlur={formik.handleBlur}
+                    >
+                      <option value='' disabled>
+                        Categorie
+                      </option>
+                      {categories.map((categorie) => (
+                        <option key={categorie.id} value={categorie.id}>
+                          {categorie.title}
+                        </option>
+                      ))}
+                    </select>
+                    {formik.touched.categorie && formik.errors.categorie && (
+                      <div className='fv-plugins-message-container'>
+                        <div className='fv-help-block'>{formik.errors.categorie}</div>
+                      </div>
+                    )}
+                  </div>
+                </div>  
+                <div className='row '>
+                <div className='col-lg-6 col-md-3 fv-row'>
+                <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>Poid de produit </label>
+                <select
+                  className="form-select"
+                  {...formik.getFieldProps('categoryweight')}
+                >
+                  <option value="">poid (g)</option>
+                  {categoryWeights.map((categoryweight: any, index) => {
+                    return (
+                      <option key={index} value={categoryweight.id}>
+                        {categoryweight.title}
+                      </option>
+                    )
+                  })}
+                </select>
+                {formik.touched.categoryweight && formik.errors.categoryweight && (
+                  <div className='fv-plugins-message-container'>
+                    <div className='fv-help-block'>{formik.errors.categoryweight}</div>
+                  </div>
+                )}
+              </div>
+                </div>
+              </div>
+            </div>
             <div className='row mb-6'>
-
               <div className='col-lg-3 col-md-6 fv-row'>
-                <label className='col-lg-10 col-md-10 col-form-label required fw-bold fs-6'>Prix de vente</label>
+                <label className='col-lg-10 col-md-10 col-form-label required fw-bold fs-6'>
+                  Prix de vente
+                </label>
                 <input
                   type='text'
                   className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
@@ -273,11 +324,13 @@ const AddProduct: FC = () => {
               </div>
 
               <div className='col-lg-3 col-md-6 fv-row '>
-                <label className='col-lg-10 col-md-10 col-form-label fw-bold fs-6'>Prix d'achat HT</label>
+                <label className='col-lg-10 col-md-10 col-form-label fw-bold fs-6'>
+                  Prix par kg
+                </label>
                 <input
                   type='text'
                   className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                  placeholder={`Prix d'achat HT`}
+                  placeholder={`1 kg/€`}
                   {...formik.getFieldProps('purchasePriceHT')}
                 />
                 {formik.touched.purchasePriceHT && formik.errors.purchasePriceHT && (
@@ -286,131 +339,17 @@ const AddProduct: FC = () => {
                   </div>
                 )}
               </div>
-
-              <div className='col-lg-3 col-md-6 fv-row '>
-                <label className='col-lg-10 col-md-10 col-form-label fw-bold fs-6'>Prix d'achat TTC</label>
-                <input
-                  type='text'
-                  className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                  placeholder={`Prix d'achat TTC`}
-                  {...formik.getFieldProps('purchasePriceTTC')}
-                />
-                {formik.touched.purchasePriceTTC && formik.errors.purchasePriceTTC && (
-                  <div className='fv-plugins-message-container'>
-                    <div className='fv-help-block'>{formik.errors.purchasePriceTTC}</div>
-                  </div>
-                )}
-              </div>
-
-              <div className='col-lg-3 col-md-6 fv-row'>
-                <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Colisage</label>
+              <div className='col-lg-3 col-md-4 fv-row'>
+                <label className='col-lg-10 col-md-10 col-form-label fw-bold fs-6'>
+                  Miniature de produit
+                </label>
 
                 <input
-                  type='text'
-                  className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                  placeholder='Colisage'
-                  {...formik.getFieldProps('packing')}
-                />
-                {formik.touched.packing && formik.errors.packing && (
-                  <div className='fv-plugins-message-container'>
-                    <div className='fv-help-block'>{formik.errors.packing}</div>
-                  </div>
-                )}
-              </div>
-
-            </div>
-
-            <div className='row mb-6'>
-
-              <div className='col-lg-3 col-md-3 fv-row'>
-                <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>Marque</label>
-                <select
-                  className="form-select"
-                  {...formik.getFieldProps('marque')}
-                >
-                  <option value="">Marque</option>
-                  {marques.map((marque: any, index) => {
-                    return (
-                      <option key={index} value={marque.id}>
-                        {marque.title}
-                      </option>
-                    )
-                  })}
-                </select>
-                {formik.touched.marque && formik.errors.marque && (
-                  <div className='fv-plugins-message-container'>
-                    <div className='fv-help-block'>{formik.errors.marque}</div>
-                  </div>
-                )}
-              </div>
-
-              <div className='col-lg-3 col-md-3 fv-row'>
-                <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>Categorie</label>
-
-                <select
-                  name="categorie"
-                  className="form-select"
-                  onChange={(e) => {
-                    formik.handleChange(e)
-                    const selectedCategory = e.target.value
-                    const filteredSubCategories = categories.find((category) => category.id === Number(selectedCategory))?.subCategory || []
-                    setSubCategories(filteredSubCategories)
-                  }}
-                  value={formik.values.categorie}
-                  onBlur={formik.handleBlur}
-                >
-                  <option value="" disabled>
-                    Categorie
-                  </option>
-                  {categories.map((categorie) => (
-                    <option key={categorie.id} value={categorie.id}>
-                      {categorie.title}
-                    </option>
-                  ))}
-                </select>
-                {formik.touched.categorie && formik.errors.categorie && (
-                  <div className='fv-plugins-message-container'>
-                    <div className='fv-help-block'>{formik.errors.categorie}</div>
-                  </div>
-                )}
-              </div>
-
-              <div className='col-lg-3 col-md-3 fv-row'>
-                <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>Sous Categorie</label>
-
-                <select
-                  name="subcategorie"
-                  className="form-select"
-                  onChange={formik.handleChange}
-                  value={formik.values.subcategorie}
-                  onBlur={formik.handleBlur}
-                >
-                  <option value="">Sous Categorie</option>
-                  {subCategories.map((subCategory) => (
-                    <option key={subCategory.id} value={subCategory.id}>
-                      {subCategory.title}
-                    </option>
-                  ))}
-                </select>
-                {formik.touched.subcategorie && formik.errors.subcategorie && (
-                  <div className='fv-plugins-message-container'>
-                    <div className='fv-help-block'>{formik.errors.subcategorie}</div>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div className='row mb-6'>
-              <div className='col-lg-4 col-md-4 fv-row'>
-                <label className='col-lg-10 col-md-10 col-form-label fw-bold fs-6'>Miniature de produit</label>
-
-                <input
-                  type="file"
-                  accept=".png, .jpg, .jpeg, .webp"
+                  type='file'
+                  accept='.png, .jpg, .jpeg, .webp'
                   required
                   className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
                   onChange={(e: ChangeEvent<HTMLInputElement>) => {
-
                     if (e.target.files && e.target.files[0]) {
                       formik.setFieldValue('image', e.target.files[0])
                     }
@@ -422,29 +361,52 @@ const AddProduct: FC = () => {
                   </div>
                 )}
               </div>
-              <div className='col-lg-4 col-md-4 fv-row'>
-                <label className='col-lg-10 col-md-10 col-form-label fw-bold fs-6'>Autre Images</label>
+              <div className='col-lg-3 col-md-4 fv-row'>
+                <label className='col-lg-10 col-md-10 col-form-label fw-bold fs-6'>
+                  Autre Images
+                </label>
 
                 <input
                   ref={fileInputRef}
                   onChange={(e: ChangeEvent<HTMLInputElement>) => {
-                    const { files } = e.target
+                    const {files} = e.target
                     if (files) {
                       setFiles(Array.from(files))
                     }
                   }}
-                  type="file"
-                  name="productImages"
-                  accept=".png, .jpg, .jpeg, .webp"
+                  type='file'
+                  name='productImages'
+                  accept='.png, .jpg, .jpeg, .webp'
                   className='form-control form-control-lg form-control-solid'
                   multiple
                 />
               </div>
-
             </div>
 
-            <div className="row mb-6">
+            <div className='row mb-6'>
+              <div className='col-lg-6 col-md-6 fv-row'>
+                <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
+                  Le sous-description de produit
+                </label>
 
+                <textarea
+                  className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
+                  placeholder='Le sous-description de produit'
+                  {...formik.getFieldProps('subdescription')}
+                  rows={5}
+                  style={{resize: 'none'}}
+                ></textarea>
+                {formik.touched.subdescription && formik.errors.subdescription && (
+                  <div className='fv-plugins-message-container'>
+                    <div className='fv-help-block'>{formik.errors.subdescription}</div>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className='row mb-6'></div>
+
+            <div className='row mb-6'>
               <div className='col-lg-3 col-md-4 fv-row'>
                 <label className='col-lg-10 col-md-10 col-form-label required fw-bold fs-6'>
                   Disponibilite
@@ -477,7 +439,6 @@ const AddProduct: FC = () => {
                   <label htmlFor='rupture' className='fs-5 ms-2 col-form-label fw-bold'>
                     Rupture
                   </label>
-
                 </div>
               </div>
 
@@ -496,7 +457,10 @@ const AddProduct: FC = () => {
                     onBlur={formik.handleBlur}
                     value={1}
                   />
-                  <label htmlFor='enablebestseller' className='fs-5 ms-2 me-4 col-form-label fw-bold'>
+                  <label
+                    htmlFor='enablebestseller'
+                    className='fs-5 ms-2 me-4 col-form-label fw-bold'
+                  >
                     Active
                   </label>
 
@@ -513,7 +477,6 @@ const AddProduct: FC = () => {
                   <label htmlFor='disablebestseller' className='fs-5 ms-2 col-form-label fw-bold'>
                     Disactive
                   </label>
-
                 </div>
               </div>
 
@@ -549,13 +512,12 @@ const AddProduct: FC = () => {
                   <label htmlFor='disablelatest' className='fs-5 ms-2 col-form-label fw-bold'>
                     Disactive
                   </label>
-
                 </div>
               </div>
             </div>
 
-            <div className="row mb-6">
-              <div className="col-lg-12 col-md-12 fv-row">
+            <div className='row mb-6'>
+              <div className='col-lg-12 col-md-12 fv-row'>
                 <FormLabel value='Description' isRequired={false} />
                 <ReactEditor
                   config={editorConfig}
@@ -565,8 +527,8 @@ const AddProduct: FC = () => {
               </div>
             </div>
 
-            <div className="row mb-6">
-              <div className="col-lg-12 col-md-12 fv-row">
+            <div className='row mb-6'>
+              <div className='col-lg-12 col-md-12 fv-row'>
                 <FormLabel value={`Conseils d'Utilisation`} isRequired={false} />
                 <ReactEditor
                   config={editorConfig}
@@ -575,33 +537,36 @@ const AddProduct: FC = () => {
                 />
               </div>
             </div>
-            <div className="row mb-6">
-              <div className="col-lg-12 col-md-12 fv-row">
-                <FormLabel value={`Ingrédients`} isRequired={false} />
+            <div className='row mb-6'>
+              <div className='col-lg-12 col-md-12 fv-row'>
+                <FormLabel value={`Compositions`} isRequired={false} />
                 <ReactEditor
                   config={editorConfig}
-                  value={ingredients}
-                  onChange={(ingr: any) => setIngredients(ingr)}
+                  value={composition}
+                  onChange={(comp: any) => setComposition(comp)}
                 />
               </div>
             </div>
-
           </div>
 
           <div className='card-footer d-flex justify-content-between py-6 px-9'>
-            <div className="row w-100">
-              <div className="col-8 text-start">
-                {
-                  isProcessing ?
-                    <>
-                      <h5 className='text-info '>Images processing... {Math.floor(imageProcessingProgress)} %</h5>
-                      <div className="processing">
-                        <div className="process i-process" style={{ width: `${imageProcessingProgress}%` }}></div>
-                      </div>
-                    </>
-                    :
-                    ''
-                }
+            <div className='row w-100'>
+              <div className='col-8 text-start'>
+                {isProcessing ? (
+                  <>
+                    <h5 className='text-info '>
+                      Images processing... {Math.floor(imageProcessingProgress)} %
+                    </h5>
+                    <div className='processing'>
+                      <div
+                        className='process i-process'
+                        style={{width: `${imageProcessingProgress}%`}}
+                      ></div>
+                    </div>
+                  </>
+                ) : (
+                  ''
+                )}
 
                 {/* {
                   isPost && axiosProgress.percentage > 0 ?
@@ -614,9 +579,8 @@ const AddProduct: FC = () => {
                     :
                     ''
                 } */}
-
               </div>
-              <div className="col-4 text-end">
+              <div className='col-4 text-end'>
                 <SubmitButton isLoading={isloading} buttonLabel='Enregistrer les modifications' />
               </div>
             </div>

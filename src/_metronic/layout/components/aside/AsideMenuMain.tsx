@@ -42,14 +42,14 @@ export function AsideMenuMain() {
       {/*----------- Offline End */}
 
       {/*----------- Marque Start */}
-      {/* <AsideMenuItemWithSub
-        to='/pages/Marque'
-        title='Marques'
+      <AsideMenuItemWithSub
+        to='/pages/Poid-produit'
+        title='Poids Produits'
         reactIcon={<BiCategory className='react-icon' />}
       >
-        <AsideMenuItem to='/marque/add-marque' title='Ajouter Marque' hasBullet={true} />
-        <AsideMenuItem to='/marque/marque-list' title='Liste Des Marques' hasBullet={true} />
-      </AsideMenuItemWithSub> */}
+        <AsideMenuItem to='/poid-produit/add-poid-produit' title='Ajouter Poid Produit' hasBullet={true} />
+        <AsideMenuItem to='/poid-produit/poids-produits-list' title='Liste Des poids Produits' hasBullet={true} />
+      </AsideMenuItemWithSub>
       {/*----------- Marque End */}
 
       {/*----------- Categorie Start */}
@@ -97,14 +97,14 @@ export function AsideMenuMain() {
       {/*----------- Pack End */}
 
       {/*----------- slider Start */}
-      <AsideMenuItemWithSub
+      {/* <AsideMenuItemWithSub
         to='/pages/Slider'
         title='Sliders'
         reactIcon={<BiCategory className='react-icon' />}
       >
         <AsideMenuItem to='/slider/add-slider' title='Ajouter Slider' hasBullet={true} />
         <AsideMenuItem to='/slider/slider-list' title='Liste Des Sliders' hasBullet={true} />
-      </AsideMenuItemWithSub>
+      </AsideMenuItemWithSub> */}
       {/*----------- slider End */}
 
       {/*----------- specialoffer Start */}
@@ -173,7 +173,7 @@ export function AsideMenuMain() {
       </AsideMenuItemWithSub>
       {/*----------- user End */}
 
-      {/*----------- Email Start */}
+      {/*----------- Email Start */ }
       <AsideMenuItemWithSub
         to='/pages/Email'
         title='Emails'

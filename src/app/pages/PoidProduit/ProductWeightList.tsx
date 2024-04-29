@@ -2,23 +2,23 @@ import { useEffect, useState } from 'react'
 import { KTSVG } from '../../../_metronic/helpers'
 import { Link } from 'react-router-dom'
 import { deleteNotify, frCustomeErrorNotify } from '@mbs-dev/react-helpers'
-import { MarqueProps } from '../../helpers/Props'
+import { CategoryWeightProps } from '../../helpers/Props'
 import { apiUrl, marqueLogoUrl } from '../../helpers/Helpers'
 import useApiRequest from '@mbs-dev/api-request'
 
-const MarquesList: React.FC = () => {
+const ProductWeightList: React.FC = () => {
 
   const { apiRequest } = useApiRequest()
-  const [marques, setMarques] = useState<MarqueProps[]>([])
+  const [categoryWeight, setCategoryWeight] = useState<CategoryWeightProps[]>([])
 
   const fetchData = async () => {
     try {
       const response = await apiRequest({
-        route: `${apiUrl}/marques.json`,
+        route: `${apiUrl}/category_weights.json`,
         method: 'GET',
       })
 
-      setMarques(response.data)
+      setCategoryWeight(response.data)
     } catch {
       frCustomeErrorNotify()
     }
@@ -28,10 +28,10 @@ const MarquesList: React.FC = () => {
   }, [])
 
 
-  const DeleteMarque = async (marqueId: number) => {
+  const DeleteMarque = async (categoryWeightId: number) => {
     try {
       const response = await apiRequest({
-        route: `${apiUrl}/marques/${marqueId}`,
+        route: `${apiUrl}/category_weights/${categoryWeightId}`,
         method: 'DELETE',
       })
 
@@ -49,10 +49,10 @@ const MarquesList: React.FC = () => {
     <div className={`card`}>
       <div className='card-header border-0 pt-5'>
         <h3 className='card-title align-items-start flex-column'>
-          <span className='card-label fw-bold fs-3 mb-1'>Liste Des marque</span>
+          <span className='card-label fw-bold fs-3 mb-1'>Liste poid des produits</span>
         </h3>
         <div className='card-toolbar'>
-          <Link to='/marque/add-marque' className='btn btn-sm btn-light-primary'>
+          <Link to='/poid-produit/add-poid-produit' className='btn btn-sm btn-light-primary'>
             <KTSVG path='/media/icons/duotune/arrows/arr075.svg' className='svg-icon-2' />
             Nouveau Marque
           </Link>
@@ -63,36 +63,24 @@ const MarquesList: React.FC = () => {
           <table className='table align-middle gs-0 gy-4'>
             <thead>
               <tr className='fw-bold text-muted bg-light'>
-                <th className='ps-4 min-w-300px rounded-start'>Logo</th>
                 <th className='ps-4 min-w-200px'>Nom de marque</th>
-                <th className='min-w-200px'>Description</th>
+                <th className='min-w-200px'>Prix poid</th>
                 <th className='min-w-100px text-end rounded-end pe-5'>Action</th>
               </tr>
             </thead>
             <tbody>
-              {marques.map((item) => {
+              {categoryWeight.map((item) => {
                 return (
                   <tr key={item.id}>
-                    <td>
-                      <div className='d-flex align-items-center'>
-                        <div className='symbol symbol-50px'>
-                          <img
-                            src={`${marqueLogoUrl}/${item.logo}`}
-                            className='w-100'
-                            alt=''
-                          />
-                        </div>
-                      </div>
-                    </td>
-
                     <td>
                       <span className='text-dark fw-bold  d-block mb-1 fs-6'>
                         {item.title}
                       </span>
                     </td>
+
                     <td>
                       <span className='text-dark fw-bold  d-block mb-1 fs-6'>
-                        {item.description ? item.description : 'Aucune Description'}
+                        {item.priceweight}&nbsp;€
                       </span>
                     </td>
                     <td className='text-end'>
@@ -114,4 +102,4 @@ const MarquesList: React.FC = () => {
   )
 }
 
-export default MarquesList
+export default ProductWeightList
