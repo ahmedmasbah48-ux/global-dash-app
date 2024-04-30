@@ -18,6 +18,8 @@ export interface CategoryWeightProps {
     priceweight: number,
 }
 
+
+
 export interface VariantProps {
     id: number,
     label: string,
@@ -58,7 +60,7 @@ export interface ProductProps {
     latest: string,
     sellingPrice: number,
     purchasePriceHT: number,
-    categoryweight: CategoryWeightProps,
+    categoryWeights: CategoryWeightProps[],
     productImages: Array<MultiImagesProps>,
     categorie: Array<CategoriyProps>,
 }
@@ -221,7 +223,7 @@ export interface UrlParamsProps {
     disponibilite: string
     bestseller: string
     reference: string
-    marque: string
+    categoryweight: string
     categorie: string
     page: number
     itemsPerPage: number

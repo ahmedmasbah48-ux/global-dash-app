@@ -1,5 +1,6 @@
 import {ChangeEvent, useEffect, useMemo, useRef, useState} from 'react'
 import {useFormik} from 'formik'
+import { useNavigate } from 'react-router-dom'
 import {useCategoriesContext} from '../../context/CategoriesContext'
 import {
   decodeHtmlTags,
@@ -24,6 +25,7 @@ import ReactEditor, {config} from '@mbs-dev/react-editor'
 
 const UpdateProduct: React.FC = () => {
   const editorConfig = useMemo(() => config(false), [])
+  const navigate = useNavigate();
 
   const [isLoading, setIsLoading] = useState(false)
   const [isLoadingProductData, setIsLoadingProductData] = useState(false)
@@ -49,6 +51,7 @@ const UpdateProduct: React.FC = () => {
   const [description, setDescription] = useState('')
   const {apiRequest} = useApiRequest()
   const {categoryWeights} = useCategoryWeightsContext()
+  const [checkCategory , setCkeckCategory] = useState('')
 
   const fetchProductData = async () => {
     try {
@@ -118,7 +121,7 @@ const UpdateProduct: React.FC = () => {
 
   const formik = useFormik({
     initialValues: initProduct,
-    validationSchema: ProductSchema(categories, subCategories, categoryWeights),
+    validationSchema: ProductSchema(categories, subCategories, categoryWeights , checkCategory),
     onSubmit: async (values) => {
       const formData = new FormData()
       setIsLoading(true)
@@ -227,6 +230,8 @@ const UpdateProduct: React.FC = () => {
         notify.frCustomeErrorNotify()
         setIsLoading(false)
       }
+
+      navigate('/product/product-list')
     },
   })
 
@@ -331,7 +336,7 @@ const UpdateProduct: React.FC = () => {
                       <input
                         type='text'
                         className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                        placeholder='Reference'
+                        placeholder='Label'
                         name='label'
                         onChange={handleChange}
                         onBlur={handleBlur}
@@ -343,25 +348,6 @@ const UpdateProduct: React.FC = () => {
                         </div>
                       )}
                     </div>
-
-                    {/* <div className='col-lg-3 col-md-3 fv-row'>
-                        <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Code Barre</label>
-
-                        <input
-                          type='text'
-                          className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                          placeholder='Code Barre'
-                          name='barcode'
-                          onChange={handleChange}
-                          onBlur={handleBlur}
-                          value={values.barcode}
-                        />
-                        {touched.barcode && errors.barcode && (
-                          <div className='fv-plugins-message-container'>
-                            <div className='fv-help-block'>{errors.barcode}</div>
-                          </div>
-                        )}
-                      </div> */}
                   </div>
 
                   <div className='row mb-6'>
@@ -406,6 +392,7 @@ const UpdateProduct: React.FC = () => {
                                   (category) => category.id === Number(selectedCategory)
                                 )?.subCategory || []
                               setSubCategories(filteredSubCategories)
+                              setCkeckCategory(categories.find((category) => category.id === Number(selectedCategory))?.title || '');
                             }}
                             value={values.categorie}
                             onBlur={handleBlur}
@@ -460,22 +447,25 @@ const UpdateProduct: React.FC = () => {
                         Poid de produit
                       </label>
                       <select
+                        disabled = {checkCategory === 'Coffrets' || parseInt(values.categorie) !== 1 ? true : false}
                         name='categoryweight'
                         className='form-select'
                         onChange={handleChange}
                         onBlur={handleBlur}
-                        value={values.categoryweight}
+                        value={checkCategory === 'Miel' || parseInt(values.categorie) === 1 ? values.categoryweight : 'null'}
+                        
                       >
-                        <option value='' disabled>
-                          
-                        </option>
-                        {categoryWeights.map((categoryweight: any, index) => {
-                          return (
-                            <option key={index} value={categoryweight.id}>
-                              {categoryweight.title}
-                            </option>
-                          )
-                        })}
+                        {checkCategory === 'Miel' || parseInt(values.categorie) === 1 ?
+                              categoryWeights.map((categoryweight: any, index) => {
+                                return (
+                                  <option key={index} value={categoryweight.id}>
+                                    {categoryweight.title}
+                                  </option>
+                                )
+                              })
+                            :
+                            <option value='' disabled></option>
+                            }
                       </select>
 
                       {touched.categoryweight && errors.categoryweight && (
@@ -495,12 +485,13 @@ const UpdateProduct: React.FC = () => {
                       </label>
                       <input
                         type='text'
+                        disabled={checkCategory === 'Miel'  || parseInt(values.categorie) === 1 ? true : false}
                         className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
                         placeholder='Prix de vente'
                         name='sellingPrice'
                         onChange={handleChange}
                         onBlur={handleBlur}
-                        value={values.sellingPrice}
+                        value={checkCategory === 'Miel' || parseInt(values.categorie) === 1 ? 0 : values.sellingPrice}
                       />
                       {touched.sellingPrice && errors.sellingPrice && (
                         <div className='fv-plugins-message-container'>
@@ -514,13 +505,15 @@ const UpdateProduct: React.FC = () => {
                         Prix par kg
                       </label>
                       <input
+                        disabled={checkCategory === 'Coffrets'  || parseInt(values.categorie) !== 1 ? true : false}
                         type='text'
                         className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
                         placeholder="Prix par kg"
                         name='purchasePriceHT'
                         onChange={handleChange}
                         onBlur={handleBlur}
-                        value={values.purchasePriceHT}
+                        value={checkCategory === 'Miel' || parseInt(values.categorie) === 1 ? values.purchasePriceHT : 0}
+                        
                       />
                       {touched.purchasePriceHT && errors.purchasePriceHT && (
                         <div className='fv-plugins-message-container'>

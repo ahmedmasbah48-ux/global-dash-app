@@ -51,7 +51,7 @@ const AddProduct: FC = () => {
 
   const formik = useFormik({
     initialValues: initProduct,
-    validationSchema: ProductSchema(categories, subCategories, categoryWeights),
+    validationSchema: ProductSchema(categories, subCategories, categoryWeights , checkCategory),
     onSubmit: async (values) => {
 
       const formData = new FormData()
@@ -62,6 +62,8 @@ const AddProduct: FC = () => {
       const disponibilite = disponibiliteState === 1 ? 'enstock' : 'rupture'
       const bestseller = bestsellerState === 1 ? 'enable' : 'disable'
       const latest = latestState === 1 ? 'enable' : 'disable'
+      const sellingPrice = checkCategory === 'Miel' ? 0 : values.sellingPrice
+      const priceweight = checkCategory === 'Miel' ? values.purchasePriceHT : 0
 
       // ------- Start check Product Slug
       const slugWithTitle = `${slugGenerator(values.title)}`
@@ -116,6 +118,7 @@ const AddProduct: FC = () => {
 
       setIsProcessing(false)
       setImageProcessingProgress(0)
+      
 
       formData.append('title', values.title)
       formData.append('subtitle', values.subtitle)
@@ -128,8 +131,8 @@ const AddProduct: FC = () => {
       formData.append('bestseller', String(bestseller))
       formData.append('latest', String(latest))
       formData.append('subcategorie', values.subcategorie)
-      formData.append('sellingPrice', values.sellingPrice)
-      formData.append('purchasePriceHT', values.purchasePriceHT)
+      formData.append('sellingPrice', sellingPrice.toString())
+      formData.append('purchasePriceHT', priceweight.toString())
       formData.append('categorie', values.categorie)
       formData.append('categoryweight', values.categoryweight)
 
@@ -219,6 +222,42 @@ const AddProduct: FC = () => {
               </div>
               <div className='col-lg-6'>
                 <div className='row'>
+                  
+                  <div className='col-lg-6 col-md-6 fv-row '>
+                    <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
+                      Categorie
+                    </label>
+
+                    <select
+                      name='categorie'
+                      className='form-select'
+                      onChange={(e) => {
+                        formik.handleChange(e)
+                        const selectedCategory = e.target.value
+                        const filteredSubCategories =
+                        categories.find((category) => category.id === Number(selectedCategory))
+                            ?.subCategory || []
+                        setSubCategories(filteredSubCategories);
+                        setCkeckCategory(categories.find((category) => category.id === Number(selectedCategory))?.title || '');
+                      }}
+                      value={formik.values.categorie}
+                      onBlur={formik.handleBlur}
+                    >
+                      <option value='' disabled>
+                        Categorie
+                      </option>
+                      {categories.map((categorie) => (
+                        <option key={categorie.id} value={categorie.id}>
+                          {categorie.title}
+                        </option>
+                      ))}
+                    </select>
+                    {formik.touched.categorie && formik.errors.categorie && (
+                      <div className='fv-plugins-message-container'>
+                        <div className='fv-help-block'>{formik.errors.categorie}</div>
+                      </div>
+                    )}
+                  </div>
                   <div className='col-lg-6 col-md-6 fv-row'>
                     <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
                       Sous Categorie
@@ -244,46 +283,13 @@ const AddProduct: FC = () => {
                       </div>
                     )}
                   </div>
-
-                  <div className='col-lg-6 col-md-6 fv-row '>
-                    <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
-                      Categorie
-                    </label>
-
-                    <select
-                      name='categorie'
-                      className='form-select'
-                      onChange={(e) => {
-                        formik.handleChange(e)
-                        const selectedCategory = e.target.value
-                        const filteredSubCategories =
-                        categories.find((category) => category.id === Number(selectedCategory))
-                            ?.subCategory || []
-                        setSubCategories(filteredSubCategories)
-                      }}
-                      value={formik.values.categorie}
-                      onBlur={formik.handleBlur}
-                    >
-                      <option value='' disabled>
-                        Categorie
-                      </option>
-                      {categories.map((categorie) => (
-                        <option key={categorie.id} value={categorie.id}>
-                          {categorie.title}
-                        </option>
-                      ))}
-                    </select>
-                    {formik.touched.categorie && formik.errors.categorie && (
-                      <div className='fv-plugins-message-container'>
-                        <div className='fv-help-block'>{formik.errors.categorie}</div>
-                      </div>
-                    )}
-                  </div>
                 </div>  
                 <div className='row '>
                 <div className='col-lg-6 col-md-3 fv-row'>
                 <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>Poid de produit </label>
                 <select
+                  
+                  disabled={checkCategory === 'Coffrets' ? true : false}
                   className="form-select"
                   {...formik.getFieldProps('categoryweight')}
                 >
@@ -312,6 +318,7 @@ const AddProduct: FC = () => {
                 </label>
                 <input
                   type='text'
+                  disabled={checkCategory === 'Miel' ? true : false}
                   className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
                   placeholder='Prix de vente'
                   {...formik.getFieldProps('sellingPrice')}
@@ -329,6 +336,7 @@ const AddProduct: FC = () => {
                 </label>
                 <input
                   type='text'
+                  disabled={checkCategory === 'Coffrets' ? true : false}
                   className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
                   placeholder={`1 kg/€`}
                   {...formik.getFieldProps('purchasePriceHT')}

@@ -22,7 +22,7 @@ const OrderFacture: React.FC<Order> = (({ order }) => {
 
             <div className="row bh-m-row">
               <div className="bh-col-1 col-6 bh-logo-container">
-                <img src={toAbsoluteUrl('/media/logos/global-dash-logo.png')} alt='' className='bh-logo' />
+                <img src={toAbsoluteUrl('/media/logos/miel-montet-logo.png')} alt='' className='bh-logo' />
               </div>
               <div className={`col-6 d-flex bh-justify-content-end align-items-`}>
                 <div className="bh-order-info">

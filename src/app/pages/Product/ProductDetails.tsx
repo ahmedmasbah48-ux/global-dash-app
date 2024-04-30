@@ -290,7 +290,7 @@ const ProductDetails: React.FC = () => {
                           className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
                           placeholder="categoryweight"
                           name='categoryweight'
-                          // value={product?.categoryweights[0].title}
+                          value={product?.categoryWeights[0].title}
                         />
                       </div>
 
