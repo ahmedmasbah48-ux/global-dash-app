@@ -137,18 +137,14 @@ export const subCategorySchema = Yup.object().shape({
   description: Yup.string(),
 })
 
-export const sliderSchema = (isUpdate: boolean = false) => {
-  let schema = Yup.object().shape({
+export const sliderSchema = () => {
+  return Yup.object().shape({
     title: Yup.string().required('Le titre est obligatoire'),
+    pricelivery: Yup.number()
+      .required('Le prix de livraison est obligatoire')
+      .typeError('Le prix de livraison doit être un nombre')
+      .positive('Le prix de livraison doit être un nombre positif'),
   })
-
-  if (!isUpdate) {
-    schema = schema.shape({
-      image: Yup.string().required("L'image est obligatoire"),
-    })
-  }
-
-  return schema
 }
 
 export const adminInfoSchema = Yup.object().shape({

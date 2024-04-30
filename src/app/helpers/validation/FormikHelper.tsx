@@ -45,7 +45,7 @@ export const initSubcategory = {
 
 export const initSlider = {
     title: "",
-    image: "",
+    pricelivery: "",
 }
 
 export const initUpdateAdminInfo = {

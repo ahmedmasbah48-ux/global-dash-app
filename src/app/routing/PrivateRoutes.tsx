@@ -229,17 +229,17 @@ const PrivateRoutes = () => {
 
         {/* slider */}
         <Route
-          path="/slider/add-slider"
+          path="/delivery/add-delivery"
           element={<AddSlider />}
         />
 
         <Route
-          path="/slider/slider-list"
+          path="/delivery/delivery-list"
           element={<SlidersList />}
         />
 
         <Route
-          path="/slider/update-slider/:id"
+          path="/delivery/update-delivery/:id"
           element={<UpdateSlider />}
         />
 

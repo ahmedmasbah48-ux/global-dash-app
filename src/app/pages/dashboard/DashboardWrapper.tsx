@@ -38,7 +38,7 @@ const DashboardPage = () => {
         route: `${apiUrl}/today-products-sold`,
         method: 'GET',
       })
-
+console.log(ordersResponse.data)
       setTodaySalles(todayResponse.data.totalSalles)
       setAnnualSalles(annualResponse.data.totalSalles)
       setTotalOrders(ordersResponse.data.totalOrders)
