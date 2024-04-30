@@ -97,14 +97,14 @@ export function AsideMenuMain() {
       {/*----------- Pack End */}
 
       {/*----------- slider Start */}
-      {/* <AsideMenuItemWithSub
+      <AsideMenuItemWithSub
         to='/pages/Slider'
-        title='Sliders'
+        title='Laivraison'
         reactIcon={<BiCategory className='react-icon' />}
       >
-        <AsideMenuItem to='/slider/add-slider' title='Ajouter Slider' hasBullet={true} />
-        <AsideMenuItem to='/slider/slider-list' title='Liste Des Sliders' hasBullet={true} />
-      </AsideMenuItemWithSub> */}
+        <AsideMenuItem to='/delivery/add-delivery' title='Ajouter Laivraison' hasBullet={true} />
+        <AsideMenuItem to='/delivery/delivery-list' title='Liste Des Laivraison' hasBullet={true} />
+      </AsideMenuItemWithSub>
       {/*----------- slider End */}
 
       {/*----------- specialoffer Start */}

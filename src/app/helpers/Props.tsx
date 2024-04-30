@@ -190,11 +190,10 @@ export interface CategorieProps {
     subCategory: Array<CategorieProps>,
 }
 
-export interface SliderProps {
+export interface DeliveryProps {
     id: number,
     title: string,
-    product: ProductProps,
-    image: string,
+    pricelivery: number,
 }
 
 export interface SpecialOffersProps {

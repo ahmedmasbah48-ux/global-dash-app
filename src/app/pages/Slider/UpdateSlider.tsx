@@ -1,167 +1,99 @@
-import { useState, useEffect } from 'react'
-import { useFormik } from 'formik'
-import { useNavigate, useParams } from 'react-router-dom'
-import { frCustomeErrorNotify, updateNotify } from '@mbs-dev/react-helpers'
-import { ProductProps, DefaultOptionProps } from '../../helpers/Props'
-import { sliderSchema } from '../../helpers/validation/YupSchema'
-import { apiUrl, sliderImgUrl } from '../../helpers/Helpers'
-import { compressAndAppendImage } from '@mbs-dev/react-image-compressor';
-import { initSlider } from '../../helpers/validation/FormikHelper'
-import SubmitButton from '../../components/SubmitButton/SubmitButton'
-import Select from 'react-select'
-import makeAnimated from 'react-select/animated'
-import CardHeader from '../../components/CardHeader'
-import useApiRequest from '@mbs-dev/api-request'
+import React, { useState, useEffect } from 'react';
+import { useFormik } from 'formik';
+import { useNavigate, useParams } from 'react-router-dom';
+import { frCustomeErrorNotify, updateNotify } from '@mbs-dev/react-helpers';
+import { apiUrl } from '../../helpers/Helpers';
+import SubmitButton from '../../components/SubmitButton/SubmitButton';
+import CardHeader from '../../components/CardHeader';
+import useApiRequest from '@mbs-dev/api-request';
+import { sliderSchema } from '../../helpers/validation/YupSchema';
 
 const UpdateSlider: React.FC = () => {
-
-  const { id } = useParams()
-  const { apiRequest } = useApiRequest()
-  const [newImage, setNewImage] = useState<File | null>(null)
-  const [isloading, setIsLoading] = useState(false)
-  const [isloadingProduct, setIsLoadingProduct] = useState(false)
-  const navigate = useNavigate()
-  const animatedComponents = makeAnimated()
-  const [products, setProducts] = useState<ProductProps[]>([])
-  const [defaultOption, setDefaultOption] = useState<DefaultOptionProps>()
-  const [selectedProduct, setSelectedProduct] = useState<any>()
-  const [isChange, setIsChange] = useState(false)
-
-  // ---------- Get Products Start
-  const fetchProductsData = async () => {
-    try {
-      const response = await apiRequest({
-        route: `${apiUrl}/products-all`,
-        method: 'GET',
-      })
-
-      if (response.status === 200) {
-        setProducts(response.data)
-      }
-    } catch {
-      frCustomeErrorNotify()
-    }
-  }
-
-  useEffect(() => {
-    fetchProductsData()
-  }, [])
-  // ---------- Get Products End
+  const { id } = useParams();
+  const { apiRequest } = useApiRequest();
+  const [isLoading, setIsLoading] = useState(false);
+  const navigate = useNavigate();
+  const [initialValues, setInitialValues] = useState({ title: '', pricelivery: '' });
 
   const fetchData = async () => {
     try {
-      setIsLoadingProduct(true)
       const response = await apiRequest({
-        route: `${apiUrl}/sliders/${id}.json`,
+        route: `${apiUrl}/deliveries/${id}.json`,
         method: 'GET',
-      })
+      });
 
       if (response.status === 200) {
-        await setValues({
+        setInitialValues({
           title: response.data.title,
-          image: response.data.image
-        })
-
-        const product = response.data.product
-        const item = ({
-          value: `api/products/${product.id}`,
-          label: `${product.title}`,
-        })
-        setDefaultOption(item)
-        setIsLoadingProduct(false)
-
+          pricelivery: response.data.pricelivery.toString(), // Convert to string
+        });
       } else {
-        frCustomeErrorNotify()
-        setIsLoadingProduct(false)
+        frCustomeErrorNotify();
       }
-
     } catch {
-      frCustomeErrorNotify()
-      setIsLoadingProduct(false)
+      frCustomeErrorNotify();
     }
-  }
+  };
 
   useEffect(() => {
-    fetchData()
-  }, [])
-
-  const options = products.map((product: any) => ({
-    value: product.id,
-    label: `${product.title}`,
-  }))
-
-  const handleChangeSelect = (selectedOption: any) => {
-    const selectedValue = selectedOption ? selectedOption.value : null
-    setSelectedProduct(selectedValue)
-    setIsChange(true)
-  }
-
+    fetchData();
+  }, []);
 
   const formik = useFormik({
-    initialValues: initSlider,
-    validationSchema: sliderSchema(true),
+    initialValues,
+    validationSchema: sliderSchema(),
     onSubmit: async (values) => {
-
       try {
-        setIsLoading(true)
-        const formData = new FormData()
-        formData.append('title', values.title)
-        if (isChange) {
-          formData.append('product', selectedProduct)
-        }
-
-        if (newImage) {
-          console.log(true);
-
-          await compressAndAppendImage(newImage, formData, 'imageFile', 0.4)
-        }
-
+        setIsLoading(true);
+    
+        // Create an updatedValues object with the updated fields and updatedAt
+        const updatedValues = {
+          ...values,
+          pricelivery: parseFloat(values.pricelivery),
+          updatedAt: new Date().toISOString(), // Set updatedAt here
+        };
+    
+        const jsonData = JSON.stringify(updatedValues);
+    
         const response = await apiRequest({
-          route: `${apiUrl}/update-slider/${id}`,
-          method: 'POST',
-          data: formData,
-        })
-
+          route: `${apiUrl}/deliveries/${id}`,
+          method: 'PUT',
+          data: jsonData,
+          headers: {
+            'Content-Type': 'application/json',
+          },
+        });
+    
         if (response.status === 200) {
-          setIsLoading(false)
-          navigate('/slider/slider-list')
-          updateNotify('Slider')
+          setIsLoading(false);
+          navigate('/delivery/delivery-list');
+          updateNotify('Slider');
         }
-
       } catch {
-        frCustomeErrorNotify()
-        setIsLoading(false)
+        frCustomeErrorNotify();
+        setIsLoading(false);
       }
-
     },
-  })
+  });
 
-  const {
-    values,
-    handleChange,
-    handleBlur,
-    handleSubmit,
-    setValues
-  } = formik
-
-  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files && e.target.files.length > 0) {
-      setNewImage(e.target.files[0])
+  useEffect(() => {
+    if (initialValues.title !== '' && initialValues.pricelivery !== '') {
+      formik.setValues(initialValues);
     }
-  }
+  }, [initialValues]);
 
+  const { handleChange, handleBlur, handleSubmit, values } = formik;
 
   return (
     <div className='card mb-5 mb-xl-10'>
-      <CardHeader target='slider' label='Modifier Un Slider' />
+      <CardHeader target='slider' label='Modifier Un Livraison' />
 
       <div id='slider' className='collapse show'>
         <form onSubmit={handleSubmit} noValidate className='form'>
           <div className='card-body border-top p-9'>
-
             <div className='row mb-6'>
               <div className='col-lg-6 col-md-6 fv-row'>
-                <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Title</label>
+                <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>Title</label>
                 <input
                   type='text'
                   name='title'
@@ -171,88 +103,32 @@ const UpdateSlider: React.FC = () => {
                   onBlur={handleBlur}
                   value={values.title}
                 />
-                {formik.touched.title && formik.errors.title && (
-                  <div className='fv-plugins-message-container'>
-                    <div className='fv-help-block'>{formik.errors.title}</div>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div className="row mb-6">
-              <div className='col-lg-6 col-md-6 fv-row'>
-                <label className='col-lg-8 col-md-8 col-form-label fw-bold fs-6'>
-                  Produit
-                </label>
-                {
-                  isloadingProduct
-                    ?
-                    <span className='indicator-progress fs-4 fw-bold text-primary' style={{ display: 'block' }}>
-                      Chargement Des Produits...{' '}
-                      <span className='spinner-border spinner-border-sm align-middle ms-2'></span>
-                    </span>
-                    :
-                    <Select
-                      closeMenuOnSelect
-                      components={animatedComponents}
-                      isMulti={false}
-                      defaultValue={defaultOption}
-                      options={options}
-                      onChange={handleChangeSelect}
-                    />
-                }
               </div>
             </div>
 
             <div className='row mb-6'>
               <div className='col-lg-6 col-md-6 fv-row'>
-                <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Nouveau Image</label>
+                <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>Prix livraison</label>
                 <input
-                  type="file"
-                  name="image"
-                  accept=".png, .jpg, .jpeg, .webp"
+                  type='number'
+                  name='pricelivery'
                   className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                  onChange={handleImageChange} />
-
-                {newImage ? (
-                  <div className='d-flex align-items-center'>
-                    <div className='symbol symbol-70px'>
-                      <img src={URL.createObjectURL(newImage)} alt='' className='w-100 shadow mt-2' />
-                    </div>
-                  </div>
-                ) : (
-                  ''
-                )}
-
+                  placeholder='Prix'
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  value={values.pricelivery}
+                />
               </div>
             </div>
-
-            <div className="row mb-6">
-              <div className='col-lg-6 col-md-6 fv-row'>
-                <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Ancienne image</label>
-
-                <div className='d-flex align-items-center'>
-                  <div className='symbol symbol-70px'>
-                    <img
-                      src={`${sliderImgUrl}/${values.image}`}
-                      className='w-100 shadow'
-                      alt=''
-                    />
-                  </div>
-                </div>
-
-              </div>
-            </div>
-
           </div>
 
           <div className='card-footer d-flex justify-content-end py-6 px-9'>
-            <SubmitButton isLoading={isloading} buttonLabel='Enregistrer les modifications' />
+            <SubmitButton isLoading={isLoading} buttonLabel='Enregistrer les modifications' />
           </div>
         </form>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default UpdateSlider
+export default UpdateSlider;
