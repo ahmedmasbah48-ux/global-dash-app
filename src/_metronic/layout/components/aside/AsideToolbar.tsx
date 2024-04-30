@@ -29,7 +29,7 @@ const AsideToolbar = () => {
               {/*end::Username*/}
 
               {/*begin::Description*/}
-              <span className='text-gray-600 fw-bold d-block fs-8 mb-1'>Global Dash</span>
+              <span className='text-gray-600 fw-bold d-block fs-8 mb-1'>Miel Montet Dash</span>
               {/*end::Description*/}
 
               {/*begin::Label*/}

@@ -15,7 +15,7 @@ export function AsideMenuMain() {
       />
       <div className='menu-item'>
         <div className='menu-content pt-8 pb-2'>
-          <span className='menu-section text-muted text-uppercase fs-8 ls-1'>Global Dashboard</span>
+          <span className='menu-section text-muted text-uppercase fs-8 ls-1'>Miel Montet Dashboard</span>
         </div>
       </div>
 

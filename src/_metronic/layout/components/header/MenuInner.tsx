@@ -12,7 +12,7 @@ export function MenuInner() {
       <MenuItem title='Layout Builder' to='/builder' />
       <MenuItem title='Layout Builder' to='/builder' />
       <MenuInnerWithSub
-        title='Global Dashboard'
+        title='Miel Montet Dashboard'
         to=''
         menuPlacement='bottom-start'
         menuTrigger='click'
