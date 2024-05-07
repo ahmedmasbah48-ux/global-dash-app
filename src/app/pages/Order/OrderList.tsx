@@ -48,6 +48,8 @@ const OrderList: React.FC = () => {
   }))
   const [ordersWithLoading, setOrdersWithLoading] = useState(initialOrderState)
 
+  console.log(ordersWithLoading)
+
   const fetchData = async () => {
     try {
       const response = await axios.get(`${apiUrl}/orders.jsonld`, {
@@ -446,6 +448,7 @@ const OrderList: React.FC = () => {
                   <th className='min-w-100px'>Date De Commande</th>
                   <th className='min-w-100px'>Nombre Des Articles</th>
                   <th className='ps-4 min-w-125px'>Prix Total</th>
+                  <th className='min-w-125px'>type livraison</th>
                   <th className='min-w-125px'>Status</th>
                   <th className='min-w-100px'>Payment Status</th>
                   <th className='min-w-300px text-center rounded-end pe-5'>Action</th>
@@ -481,7 +484,13 @@ const OrderList: React.FC = () => {
 
                       <td>
                         <span className='text-dark fw-bold  d-block mb-1 fs-6'>
-                          <span className="text-info">{item.totalPrice}</span> DH
+                          <span className="text-info">{item.totalPrice}</span> &euro;
+                        </span>
+                      </td>
+
+                      <td>
+                        <span className='text-dark fw-bold  d-block mb-1 fs-6'>
+                          <span className="text-info">{item.delivery.title}</span>
                         </span>
                       </td>
 

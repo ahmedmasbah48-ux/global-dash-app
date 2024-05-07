@@ -164,6 +164,7 @@ export interface OrderProps {
     product?: ProductProps
     pack?: PackProps
     orderItems: OrderItemsProps[]
+    delivery: DeliveryProps
 }
 
 // export interface MarqueProps {

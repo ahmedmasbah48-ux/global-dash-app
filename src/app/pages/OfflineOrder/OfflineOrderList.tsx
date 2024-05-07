@@ -439,6 +439,7 @@ const OfflineOrderList: React.FC = () => {
                   <th className='min-w-100px'>Date De Commande</th>
                   <th className='min-w-100px'>Nombre Des Articles</th>
                   <th className='ps-4 min-w-125px'>Prix Total</th>
+                  <th className='ps-4 min-w-125px'>Type livraison</th>
                   <th className='min-w-125px'>Status</th>
                   <th className='min-w-300px text-center rounded-end pe-5'>Action</th>
                 </tr>
@@ -473,7 +474,7 @@ const OfflineOrderList: React.FC = () => {
 
                       <td>
                         <span className='text-dark fw-bold  d-block mb-1 fs-6'>
-                          <span className="text-info">{item.totalPrice}</span> DH
+                          <span className="text-info">{item.totalPrice}</span> &euro;
                         </span>
                       </td>
 
