@@ -31,14 +31,14 @@ export function AsideMenuMain() {
       {/*----------- Order End */}
 
       {/*----------- Offline Start */}
-      <AsideMenuItemWithSub
+      {/* <AsideMenuItemWithSub
         to='/pages/OfflineOrder'
         title='Commandes Offline'
         reactIcon={<BiCategory className='react-icon' />}
-      >
+      > */}
         {/*----------- <AsideMenuItem to='/order/add-order' title='Ajouter order' hasBullet={true} /> */}
-        <AsideMenuItem to='/admin/offlne-order/order-list' title='Liste Des Commandes' hasBullet={true} />
-      </AsideMenuItemWithSub>
+        {/* <AsideMenuItem to='/admin/offlne-order/order-list' title='Liste Des Commandes' hasBullet={true} /> */}
+      {/* </AsideMenuItemWithSub> */}
       {/*----------- Offline End */}
 
       {/*----------- Marque Start */}
