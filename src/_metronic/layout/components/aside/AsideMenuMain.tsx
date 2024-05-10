@@ -99,11 +99,11 @@ export function AsideMenuMain() {
       {/*----------- slider Start */}
       <AsideMenuItemWithSub
         to='/pages/Slider'
-        title='Laivraison'
+        title='Livraisons'
         reactIcon={<BiCategory className='react-icon' />}
       >
-        <AsideMenuItem to='/delivery/add-delivery' title='Ajouter Laivraison' hasBullet={true} />
-        <AsideMenuItem to='/delivery/delivery-list' title='Liste Des Laivraison' hasBullet={true} />
+        <AsideMenuItem to='/delivery/add-delivery' title='Ajouter Livraison' hasBullet={true} />
+        <AsideMenuItem to='/delivery/delivery-list' title='Liste Des Livraison' hasBullet={true} />
       </AsideMenuItemWithSub>
       {/*----------- slider End */}
 
@@ -153,13 +153,13 @@ export function AsideMenuMain() {
       {/* ----------- Blog End */}
 
       {/*----------- Reviews Start */}
-      <AsideMenuItemWithSub
+      {/* <AsideMenuItemWithSub
         to='/pages/Reviews'
         title='Avis'
         reactIcon={<BiCategory className='react-icon' />}
       >
         <AsideMenuItem to='/reviews/reviews-list' title='Liste Des Avis' hasBullet={true} />
-      </AsideMenuItemWithSub>
+      </AsideMenuItemWithSub> */}
       {/*----------- Reviews End */}
 
       {/*----------- user Start */}
