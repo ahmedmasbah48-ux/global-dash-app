@@ -66,7 +66,7 @@ const UpdateProduct: React.FC = () => {
           title: response.data.title,
           subtitle: response.data.subtitle,
           label: response.data.label,
-          subdescription: response.data.title,
+          subdescription: response.data.subdescription,
           categorie: response.data.categorie[0].id,
           subcategorie: response.data.categorie[1] ? response.data.categorie[1].id : '',
           categoryweight: response.data.categoryWeight,
@@ -380,7 +380,7 @@ const UpdateProduct: React.FC = () => {
                       <textarea
                         className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
                         placeholder='Le sous-description de produit'
-                        {...formik.getFieldProps('subdescription')}
+                        value={values.subdescription}
                         rows={5}
                         style={{resize: 'none'}}
                       ></textarea>
@@ -484,7 +484,7 @@ const UpdateProduct: React.FC = () => {
                             }
                           >
                             {checkCategory === 'Miel' || parseInt(values.categorie) === 1 ? (
-                              categoryWeights.map((categoryweight: any, index) => {
+                              categoryWeights.map((categoryweight: any, index: number) => {
                                 return (
                                   <option key={index} value={categoryweight.id}>
                                     {categoryweight.title}
