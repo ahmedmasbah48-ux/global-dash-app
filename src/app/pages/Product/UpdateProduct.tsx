@@ -1,6 +1,6 @@
 import {ChangeEvent, useEffect, useMemo, useRef, useState} from 'react'
 import {useFormik} from 'formik'
-import { useNavigate } from 'react-router-dom'
+import {useNavigate} from 'react-router-dom'
 import {useCategoriesContext} from '../../context/CategoriesContext'
 import {
   decodeHtmlTags,
@@ -25,7 +25,7 @@ import ReactEditor, {config} from '@mbs-dev/react-editor'
 
 const UpdateProduct: React.FC = () => {
   const editorConfig = useMemo(() => config(false), [])
-  const navigate = useNavigate();
+  const navigate = useNavigate()
 
   const [isLoading, setIsLoading] = useState(false)
   const [isLoadingProductData, setIsLoadingProductData] = useState(false)
@@ -51,7 +51,7 @@ const UpdateProduct: React.FC = () => {
   const [description, setDescription] = useState('')
   const {apiRequest} = useApiRequest()
   const {categoryWeights} = useCategoryWeightsContext()
-  const [checkCategory , setCkeckCategory] = useState('')
+  const [checkCategory, setCkeckCategory] = useState('')
 
   const fetchProductData = async () => {
     try {
@@ -63,7 +63,6 @@ const UpdateProduct: React.FC = () => {
 
       if (response.status === 200) {
         setValues({
-
           title: response.data.title,
           subtitle: response.data.subtitle,
           label: response.data.label,
@@ -73,28 +72,25 @@ const UpdateProduct: React.FC = () => {
           categoryweight: response.data.categoryWeight,
           sellingPrice: response.data.sellingPrice,
           purchasePriceHT: response.data.purchasePriceHT,
-          image: response.data.image
-        });
+          image: response.data.image,
+        })
 
         setProducts(response.data)
         if (response.data.description !== undefined) {
           setDescription(decodeHtmlTags(response.data.description))
-        }
-        else {
+        } else {
           setDescription('')
         }
 
         if (response.data.howToUse !== undefined) {
           setHowToUse(decodeHtmlTags(response.data.howToUse))
-        }
-        else {
+        } else {
           setHowToUse('')
         }
 
         if (response.data.composition !== undefined) {
           setComposition(decodeHtmlTags(response.data.composition))
-        }
-        else {
+        } else {
           setComposition('')
         }
 
@@ -102,7 +98,9 @@ const UpdateProduct: React.FC = () => {
         setBestsellerState(response.data.bestseller === 'enable' ? 1 : 0)
         setLatestState(response.data.latest === 'enable' ? 1 : 0)
 
-        const filteredSubCategories = categories.find((category) => category.id === Number(response.data.categorie[0].id))?.subCategory || []
+        const filteredSubCategories =
+          categories.find((category) => category.id === Number(response.data.categorie[0].id))
+            ?.subCategory || []
         setSubCategories(filteredSubCategories)
         setIsLoadingProductData(false)
       } else {
@@ -121,7 +119,7 @@ const UpdateProduct: React.FC = () => {
 
   const formik = useFormik({
     initialValues: initProduct,
-    validationSchema: ProductSchema(categories, subCategories, categoryWeights , checkCategory),
+    validationSchema: ProductSchema(categories, subCategories, categoryWeights, checkCategory),
     onSubmit: async (values) => {
       const formData = new FormData()
       setIsLoading(true)
@@ -374,6 +372,25 @@ const UpdateProduct: React.FC = () => {
                       )}
                     </div>
 
+                    <div className='col-lg-6 col-md-6 fv-row'>
+                      <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
+                        Le sous-description de produit
+                      </label>
+
+                      <textarea
+                        className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
+                        placeholder='Le sous-description de produit'
+                        {...formik.getFieldProps('subdescription')}
+                        rows={5}
+                        style={{resize: 'none'}}
+                      ></textarea>
+                      {formik.touched.subdescription && formik.errors.subdescription && (
+                        <div className='fv-plugins-message-container'>
+                          <div className='fv-help-block'>{formik.errors.subdescription}</div>
+                        </div>
+                      )}
+                    </div>
+
                     <div className='col-lg-6'>
                       <div className='row'>
                         <div className='col-lg-6 col-md-4 fv-row'>
@@ -392,7 +409,11 @@ const UpdateProduct: React.FC = () => {
                                   (category) => category.id === Number(selectedCategory)
                                 )?.subCategory || []
                               setSubCategories(filteredSubCategories)
-                              setCkeckCategory(categories.find((category) => category.id === Number(selectedCategory))?.title || '');
+                              setCkeckCategory(
+                                categories.find(
+                                  (category) => category.id === Number(selectedCategory)
+                                )?.title || ''
+                              )
                             }}
                             value={values.categorie}
                             onBlur={handleBlur}
@@ -441,21 +462,28 @@ const UpdateProduct: React.FC = () => {
                           )}
                         </div>
                       </div>
-                      <div className="row">
-                      <div className='col-lg-6 col-md-4 fv-row'>
-                      <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
-                        Poid de produit
-                      </label>
-                      <select
-                        disabled = {checkCategory === 'Coffrets' || parseInt(values.categorie) !== 1 ? true : false}
-                        name='categoryweight'
-                        className='form-select'
-                        onChange={handleChange}
-                        onBlur={handleBlur}
-                        value={checkCategory === 'Miel' || parseInt(values.categorie) === 1 ? values.categoryweight : 'null'}
-                        
-                      >
-                        {checkCategory === 'Miel' || parseInt(values.categorie) === 1 ?
+                      <div className='row'>
+                        <div className='col-lg-6 col-md-4 fv-row'>
+                          <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
+                            Poid de produit
+                          </label>
+                          <select
+                            disabled={
+                              checkCategory === 'Coffrets' || parseInt(values.categorie) !== 1
+                                ? true
+                                : false
+                            }
+                            name='categoryweight'
+                            className='form-select'
+                            onChange={handleChange}
+                            onBlur={handleBlur}
+                            value={
+                              checkCategory === 'Miel' || parseInt(values.categorie) === 1
+                                ? values.categoryweight
+                                : 'null'
+                            }
+                          >
+                            {checkCategory === 'Miel' || parseInt(values.categorie) === 1 ? (
                               categoryWeights.map((categoryweight: any, index) => {
                                 return (
                                   <option key={index} value={categoryweight.id}>
@@ -463,17 +491,17 @@ const UpdateProduct: React.FC = () => {
                                   </option>
                                 )
                               })
-                            :
-                            <option value='' disabled></option>
-                            }
-                      </select>
+                            ) : (
+                              <option value='' disabled></option>
+                            )}
+                          </select>
 
-                      {touched.categoryweight && errors.categoryweight && (
-                        <div className='fv-plugins-message-container'>
-                          <div className='fv-help-block'>{errors.categoryweight}</div>
+                          {touched.categoryweight && errors.categoryweight && (
+                            <div className='fv-plugins-message-container'>
+                              <div className='fv-help-block'>{errors.categoryweight}</div>
+                            </div>
+                          )}
                         </div>
-                      )}
-                    </div>
                       </div>
                     </div>
                   </div>
@@ -485,13 +513,21 @@ const UpdateProduct: React.FC = () => {
                       </label>
                       <input
                         type='text'
-                        disabled={checkCategory === 'Miel'  || parseInt(values.categorie) === 1 ? true : false}
+                        disabled={
+                          checkCategory === 'Miel' || parseInt(values.categorie) === 1
+                            ? true
+                            : false
+                        }
                         className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
                         placeholder='Prix de vente'
                         name='sellingPrice'
                         onChange={handleChange}
                         onBlur={handleBlur}
-                        value={checkCategory === 'Miel' || parseInt(values.categorie) === 1 ? 0 : values.sellingPrice}
+                        value={
+                          checkCategory === 'Miel' || parseInt(values.categorie) === 1
+                            ? 0
+                            : values.sellingPrice
+                        }
                       />
                       {touched.sellingPrice && errors.sellingPrice && (
                         <div className='fv-plugins-message-container'>
@@ -505,15 +541,22 @@ const UpdateProduct: React.FC = () => {
                         Prix par kg
                       </label>
                       <input
-                        disabled={checkCategory === 'Coffrets'  || parseInt(values.categorie) !== 1 ? true : false}
+                        disabled={
+                          checkCategory === 'Coffrets' || parseInt(values.categorie) !== 1
+                            ? true
+                            : false
+                        }
                         type='text'
                         className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                        placeholder="Prix par kg"
+                        placeholder='Prix par kg'
                         name='purchasePriceHT'
                         onChange={handleChange}
                         onBlur={handleBlur}
-                        value={checkCategory === 'Miel' || parseInt(values.categorie) === 1 ? values.purchasePriceHT : 0}
-                        
+                        value={
+                          checkCategory === 'Miel' || parseInt(values.categorie) === 1
+                            ? values.purchasePriceHT
+                            : 0
+                        }
                       />
                       {touched.purchasePriceHT && errors.purchasePriceHT && (
                         <div className='fv-plugins-message-container'>
@@ -521,7 +564,6 @@ const UpdateProduct: React.FC = () => {
                         </div>
                       )}
                     </div>
-
                   </div>
 
                   <div className='row mb-6'>
@@ -673,9 +715,7 @@ const UpdateProduct: React.FC = () => {
                     </div>
                   </div>
 
-                  <div className='row mb-6'>
-                    
-                  </div>
+                  <div className='row mb-6'></div>
 
                   <div className='row mb-6'>
                     {/* Images */}
