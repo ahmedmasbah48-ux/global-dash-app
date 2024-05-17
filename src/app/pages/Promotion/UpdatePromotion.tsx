@@ -1,298 +1,176 @@
-import { useCallback, useEffect, useState } from 'react'
-import { useFormik } from 'formik'
-import { useParams } from 'react-router-dom'
-import { apiUrl } from '../../helpers/Helpers'
-import { updateNotify, frCustomeErrorNotify, formatDate } from '@mbs-dev/react-helpers'
-import { ProductProps } from '../../helpers/Props'
-import { initPromotion } from '../../helpers/validation/FormikHelper'
-import { promotionSchema } from '../../helpers/validation/YupSchema'
-import Select from 'react-select'
-import makeAnimated from 'react-select/animated'
-import SubmitButton from '../../components/SubmitButton/SubmitButton'
-import useApiRequest from '@mbs-dev/api-request'
-import CardHeader from '../../components/CardHeader'
+import { useEffect, useState, ChangeEvent } from 'react';
+import { useFormik } from 'formik';
+import { apiUrl ,languagesImgUrl } from '../../helpers/Helpers';
+import { updateNotify, frCustomeErrorNotify } from '@mbs-dev/react-helpers';
+import { initLanguage } from '../../helpers/validation/FormikHelper';
+import { languageSchema } from '../../helpers/validation/YupSchema';
+import SubmitButton from '../../components/SubmitButton/SubmitButton';
+import useApiRequest from '@mbs-dev/api-request';
+import CardHeader from '../../components/CardHeader';
+import { useNavigate, useParams } from 'react-router-dom';
 
 const UpdatePromotion = () => {
-  const [isloading, setIsLoading] = useState(false)
-  const [isloadingProducts, setIsLoadingProducts] = useState(false)
-  const [status, setStatus] = useState(1)
-  const { apiRequest } = useApiRequest()
-  const { id } = useParams()
-  const animatedComponents = makeAnimated()
-  const [products, setProducts] = useState<ProductProps[]>([])
-  const [defaultOptions, setDefaultOptions] = useState<any[]>([])
-  const [selectedProducts, setSelectedProducts] = useState<any[]>([])
-  const [isChange, setIsChange] = useState(false)
+  interface FormValues {
+    label: string;
+    image?: File;
+  }
 
-  const formik = useFormik({
-    initialValues: initPromotion,
-    validationSchema: promotionSchema,
-    onSubmit: async (values, { resetForm }) => {
-      setIsLoading(true)
-      let data
-      if (isChange) {
-        data = { ...values, status: status, product: selectedProducts }
-      }
-      else {
-        data = { ...values, status: status }
-      }
+  const [isLoading, setIsLoading] = useState(false);
+  const { apiRequest } = useApiRequest();
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const [newImage, setNewImage] = useState<File | null>(null)
 
-      try {
-        const response = await apiRequest({
-          route: `${apiUrl}/promotions/${id}`,
-          method: 'PUT',
-          headers: {
-            "Content-Type": "application/json"
-          },
-          data: data
-        })
-
-        if (response.status === 200) {
-          updateNotify('Promotion')
-          setIsLoading(false)
-          fetchPromotionData()
-        }
-      } catch {
-        frCustomeErrorNotify()
-        setIsLoading(false)
-      }
-
-      resetForm()
-
-    },
-  })
-
-  const {
-    touched,
-    errors,
-    values,
-    handleChange,
-    handleBlur,
-    handleSubmit,
-    setValues
-  } = formik
-
-  const fetchPromotionData = useCallback(async () => {
+  const fetchData = async () => {
     try {
-      setIsLoadingProducts(true)
-
+      
       const response = await apiRequest({
-        route: `${apiUrl}/promotions/${id}.json`,
+        route: `${apiUrl}/languages/${id}.json`,
         method: 'GET',
       })
 
       if (response.status === 200) {
         await setValues({
-          discount: response.data.discount,
-          dateDebut: formatDate(response.data.dateDebut, undefined, true),
-          dateFin: formatDate(response.data.dateFin, undefined, true),
+          label: response.data.label,
+          image: response.data.image,
         })
-
-        setStatus(response.data.status)
-
-        const promotionItems = response.data.product.map((product: any) => ({
-          value: `api/products/${product.id}`,
-          label: `${product.title} | ${product.sellingPrice} DH`,
-        }))
-
-        setDefaultOptions(promotionItems)
-        setIsLoadingProducts(false)
 
       } else {
         frCustomeErrorNotify()
-      }
-
-    } catch {
-      frCustomeErrorNotify()
-    }
-  }, [id, setValues])
-
-
-
-  const fetchProductsData = async () => {
-    try {
-      const response = await apiRequest({
-        route: `${apiUrl}/products-by-price`,
-        method: 'GET',
-      })
-
-      if (response.status === 200) {
-        setProducts(response.data.products)
+       
       }
     } catch {
       frCustomeErrorNotify()
-      setIsLoadingProducts(false)
+      
     }
   }
-
 
   useEffect(() => {
-    fetchProductsData()
-    fetchPromotionData()
+    fetchData()
   }, [])
 
+  const formik = useFormik<FormValues>({
+    initialValues: initLanguage,
+    validationSchema: languageSchema,
+    onSubmit: async (values) => {
+      try {
+        setIsLoading(true);
+        const formData = new FormData();
 
-  const options = products.map((product: any) => ({
-    value: `api/products/${product.id}`,
-    label: `${product.title} | ${product.sellingPrice} DH`,
-  }))
+        formData.append('label', values.label);
+        if (newImage) {
+          formData.append('imageFile', newImage);
+        }
 
-  const handleChangeSelect = (selectedOptions: any) => {
-    const selectedValues = selectedOptions.map((option: any) => (option.value))
-    setSelectedProducts(selectedValues)
-    setIsChange(true)
-  }
+        const response = await apiRequest({
+          route: `${apiUrl}/update-language/${id}`,
+          method: 'POST',
+          data: formData,
+        });
+
+        if (response.status === 200) {
+          setIsLoading(false);
+          navigate('/language/language-list');
+          updateNotify('Language');
+        }
+      } catch (error) {
+        frCustomeErrorNotify();
+        setIsLoading(false);
+      }
+    },
+  });
+  const {values, handleChange, handleBlur, handleSubmit, setValues} = formik
+
+  const handleImageChange = (e: ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files && e.target.files.length > 0) {
+      setNewImage(e.target.files[0]);
+    }
+  };
+
+  
 
   return (
     <div className='card mb-5 mb-xl-10'>
-      <CardHeader target='promotion' label='Modifier Promotion' />
+      <CardHeader target='promotion' label='Modifier Language' />
 
       <div id='promotion' className='collapse show'>
         <form onSubmit={handleSubmit} noValidate className='form'>
           <div className='card-body border-top p-9'>
             <div className='row mb-6'>
-
-              <div className='col-lg-4 col-md-4 fv-row'>
-                <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>
-                  Remise
-                </label>
+              <div className='col-lg-6 col-md-6 fv-row'>
+                <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Label</label>
                 <input
-                  type='number'
-                  name='discount'
+                  type='text'
+                  name='label'
                   className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                  placeholder='Remise discount'
+                  placeholder='label'
                   onChange={handleChange}
                   onBlur={handleBlur}
-                  value={values.discount}
+                  value={values.label}
                 />
-                {touched.discount && errors.discount && (
+                {formik.touched.label && formik.errors.label && (
                   <div className='fv-plugins-message-container'>
-                    <div className='fv-help-block'>{errors.discount}</div>
+                    <div className='fv-help-block'>{formik.errors.label}</div>
                   </div>
                 )}
-              </div>
-
-              <div className='col-lg-4 col-md-4 fv-row'>
-                <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>
-                  Remise status
-                </label>
-                <div className='form-check form-check-custom form-check-solid form-check-info'>
-                  <input
-                    type='radio'
-                    name='status'
-                    id='active'
-                    className='form-check-input form-check-disponibilite'
-                    checked={status === 1}
-                    onChange={() => setStatus(1)}
-                    onBlur={handleBlur}
-                    value={1}
-                  />
-                  <label htmlFor='active' className='ms-2 col-form-label fs-5 fw-bold'>
-                    Active
-                  </label>
-
-                  <input
-                    type='radio'
-                    name='status'
-                    id='desactive'
-                    className='form-check-input form-check-deactive form-check-disponibilite ms-4'
-                    checked={status === 0}
-                    onChange={() => setStatus(0)}
-                    onBlur={handleBlur}
-                    value={0}
-                  />
-                  <label htmlFor='desactive' className='ms-2 col-form-label fs-5 fw-bold'>
-                    Desactive
-                  </label>
-
-                </div>
               </div>
             </div>
 
             <div className='row mb-6'>
-              <div className='col-lg-4 col-md-4 fv-row'>
-                <label className='col-lg-8 col-md-8 col-form-label fw-bold fs-6'>
-                  Date de debut de promotion
+              <div className='col-lg-6 col-md-6 fv-row'>
+                <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>
+                  Nouveau Image
                 </label>
                 <input
-                  type='date'
-                  name='dateDebut'
-                  className='form-control form-control-lg form-control-solid'
-                  placeholder='Date de debut de promotion'
-                  min={new Date().toISOString().split('T')[0]}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  value={values.dateDebut}
+                  type='file'
+                  name='image'
+                  accept='.png, .jpg, .jpeg, .webp'
+                  className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
+                  onChange={handleImageChange}
                 />
-                {touched.dateDebut && errors.dateDebut && (
-                  <div className='fv-plugins-message-container'>
-                    <div className='fv-help-block'>{errors.dateDebut}</div>
+
+                {newImage ? (
+                  <div className='d-flex align-items-center'>
+                    <div className='symbol symbol-70px'>
+                      <img
+                        src={URL.createObjectURL(newImage)}
+                        alt=''
+                        className='w-100 shadow mt-2'
+                      />
+                    </div>
                   </div>
+                ) : (
+                  ''
                 )}
               </div>
-
-              <div className='col-lg-4 col-md-4 fv-row'>
-                <label className='col-lg-8 col-md-8 col-form-label fw-bold fs-6'>
-                  Date de fin de promotion
-                </label>
-                <input
-                  type='date'
-                  name='dateFin'
-                  className='form-control form-control-lg form-control-solid'
-                  placeholder='Date de fin de promotion'
-                  min={values.dateDebut}
-                  onChange={handleChange}
-                  onBlur={handleBlur}
-                  value={values.dateFin}
-                  disabled={!values.dateDebut}
-
-                />
-                {touched.dateFin && errors.dateFin && (
-                  <div className='fv-plugins-message-container'>
-                    <div className='fv-help-block'>{errors.dateFin}</div>
-                  </div>
-                )}
-              </div>
-
             </div>
 
-            <div className="row mb-6">
-              <div className='col-lg-8 col-md-8 fv-row'>
-                <label className='col-lg-8 col-md-8 col-form-label fw-bold fs-6'>
-                  Produits
+            <div className='row mb-6'>
+              <div className='col-lg-6 col-md-6 fv-row'>
+                <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>
+                  Ancienne image
                 </label>
 
-                {
-                  isloadingProducts
-                    ?
-                    <span className='indicator-progress fs-4 fw-bold text-primary' style={{ display: 'block' }}>
-                      Chargement Des Produits...{' '}
-                      <span className='spinner-border spinner-border-sm align-middle ms-2'></span>
-                    </span>
-                    :
-                    <Select
-                      closeMenuOnSelect={false}
-                      components={animatedComponents}
-                      isMulti
-                      defaultValue={defaultOptions}
-                      options={options}
-                      onChange={handleChangeSelect}
+                <div className='d-flex align-items-center'>
+                  <div className='symbol symbol-70px'>
+                    <img
+                      src={`${languagesImgUrl}/${values.image}`}
+                      className='w-100 shadow'
+                      alt=''
                     />
-                }
-
+                  </div>
+                </div>
               </div>
             </div>
-
           </div>
 
           <div className='card-footer d-flex justify-content-end py-6 px-9'>
-            <SubmitButton isLoading={isloading} buttonLabel='Enregistrer les modifications' />
+            <SubmitButton isLoading={isLoading} buttonLabel='Enregistrer les modifications' />
           </div>
         </form>
       </div>
     </div>
+  );
+};
 
-  )
-}
-
-export default UpdatePromotion
+export default UpdatePromotion;

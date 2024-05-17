@@ -94,15 +94,19 @@ export const BlogSchema = Yup.object().shape({
   // videoUrl: Yup.string(),
 })
 
-export const promotionSchema = Yup.object().shape({
-  discount: Yup.number()
-    .min(1, "La remise doit être d'au moins 1%")
-    .max(100, 'La remise ne peut pas dépasser 100%')
-    .required('Ce champ est obligatoire')
-    .typeError('Veuillez entrer un nombre valide'),
-  dateDebut: Yup.date().required('Ce champ est obligatoire'),
-  dateFin: Yup.date().required('Ce champ est obligatoire'),
-})
+export const languageSchema = (isUpdate: boolean = false) => {
+  let schema = Yup.object().shape({
+    label: Yup.string().required('Le label est obligatoire'),
+  });
+
+  if (!isUpdate) {
+    schema = schema.shape({
+      image: Yup.string().required("L'image est obligatoire"),
+    });
+  }
+
+  return schema;
+};
 
 export const categoryWeightSchema = (isUpdate: boolean = false) => {
   let schema = Yup.object().shape({

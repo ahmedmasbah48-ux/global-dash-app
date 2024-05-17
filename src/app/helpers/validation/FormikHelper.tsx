@@ -88,10 +88,9 @@ export const initPack = {
     // dateFin: '',
 }
 
-export const initPromotion = {
-    discount: '',
-    dateDebut: '',
-    dateFin: '',
+export const initLanguage = {
+    label: '',
+
 }
 
 export const initSpecialOffer = {

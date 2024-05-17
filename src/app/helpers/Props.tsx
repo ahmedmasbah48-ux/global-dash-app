@@ -17,6 +17,11 @@ export interface CategoryWeightProps {
     title: string,
     priceweight: number,
 }
+export interface LanguageProps {
+    id: number,
+    label: string,
+    image: number,
+}
 
 
 

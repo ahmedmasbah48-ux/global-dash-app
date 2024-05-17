@@ -131,14 +131,14 @@ export function AsideMenuMain() {
       {/*----------- Code Promo End */}
 
       {/*----------- Promotion Start */}
-      {/* <AsideMenuItemWithSub
-        to='/pages/Promotion'
-        title='Promotions'
+      <AsideMenuItemWithSub
+        to='/pages/Language'
+        title='Language'
         reactIcon={<BiCategory className='react-icon' />}
       >
-        <AsideMenuItem to='/promotion/add-promotion' title='Ajouter Promotion' hasBullet={true} />
-        <AsideMenuItem to='/promotion/promotion-list' title='Liste Des Promotions' hasBullet={true} />
-      </AsideMenuItemWithSub> */}
+        <AsideMenuItem to='/language/add-language' title='Ajouter Language' hasBullet={true} />
+        <AsideMenuItem to='/language/language-list' title='Liste Des Languages' hasBullet={true} />
+      </AsideMenuItemWithSub>
       {/*----------- Promotion End */}
 
       {/*----------- Blog Start */}

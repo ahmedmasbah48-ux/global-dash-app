@@ -155,17 +155,17 @@ const PrivateRoutes = () => {
 
         {/* Promotion */}
         <Route
-          path="/promotion/add-promotion"
+          path="/language/add-language"
           element={<AddPromotion />}
         />
 
         <Route
-          path="/promotion/promotion-list"
+          path="/language/language-list"
           element={< PromotionList />}
         />
 
         <Route
-          path="/promotion/update-promotion/:id"
+          path="/language/update-language/:id"
           element={<UpdatePromotion />}
         />
 

@@ -33,3 +33,4 @@ export const specialOffersImgUrl = `${uploadUrl}/offer_images`
 export const blogImgUrl = `${uploadUrl}/blog_images`
 export const blogMultiImgUrl = `${uploadUrl}/blog_multi_images`
 export const blogPostImgUrl = `${uploadUrl}/blog_post_images`
+export const languagesImgUrl = `${uploadUrl}/language_images`
