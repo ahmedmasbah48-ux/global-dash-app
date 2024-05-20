@@ -12,15 +12,12 @@ export const initProduct = {
 }
 
 export const initVariant = {
-    label: "",
-    reference: "",
-    barcode: "",
-    packing: "",
-    sellingPrice: "",
-    purchasePriceHT: "",
-    purchasePriceTTC: "",
-    image: "",
-    icon: "",
+    title : "",
+    description : "",
+    supdescription  : "",
+    composition : "",
+    label : "",
+    conseil : "",
 }
 
 export const initBlog = {

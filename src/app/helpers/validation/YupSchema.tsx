@@ -3,30 +3,8 @@ import {CategorieProps, CategoryWeightProps} from '../Props'
 
 export const VariantSchema = Yup.object().shape({
   label: Yup.string().required('Ce champ est obligatoire'),
-  reference: Yup.string()
-    .required('Ce champ est obligatoire')
-    .matches(/^[a-zA-Z0-9]+$/, 'Ce champ doit contenir uniquement des lettres et des chiffres'),
-  barcode: Yup.string()
-    .required('Ce champ est obligatoire')
-    .matches(/^[a-zA-Z0-9]+$/, 'Ce champ doit contenir uniquement des lettres et des chiffres'),
-  sellingPrice: Yup.number()
-    .required('Ce champ est obligatoire')
-    .typeError('Ce champ doit être un nombre')
-    .positive('Ce champ doit être un nombre positif'),
-  packing: Yup.number()
-    .typeError('Ce champ doit être un nombre')
-    .positive('Ce champ doit être un nombre positif'),
-  purchasePriceHT: Yup.number()
-    // .required('Ce champ est obligatoire')
-    .typeError('Ce champ doit être un nombre')
-    .positive('Ce champ doit être un nombre positif'),
-  purchasePriceTTC: Yup.number()
-    // .required('Ce champ est obligatoire')
-    .typeError('Ce champ doit être un nombre')
-    .positive('Ce champ doit être un nombre positif'),
-  image: Yup.string().required('Ce champ est obligatoire'),
-  icon: Yup.string().required('Ce champ est obligatoire'),
-})
+  description: Yup.string()
+});
 
 
 export const ProductSchema = (

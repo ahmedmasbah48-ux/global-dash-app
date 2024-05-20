@@ -54,6 +54,7 @@ export interface ProductProps {
     description: string,
     howToUse: string,
     composition: string,
+    conseil: string,
     image: string,
     longueur_cm: number,
     largeur_cm: number,
