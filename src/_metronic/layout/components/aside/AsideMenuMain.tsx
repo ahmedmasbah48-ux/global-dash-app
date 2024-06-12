@@ -42,14 +42,14 @@ export function AsideMenuMain() {
       {/*----------- Offline End */}
 
       {/*----------- Marque Start */}
-      <AsideMenuItemWithSub
+      {/* <AsideMenuItemWithSub
         to='/pages/Poid-produit'
         title='Poids Produits'
         reactIcon={<BiCategory className='react-icon' />}
       >
         <AsideMenuItem to='/poid-produit/add-poid-produit' title='Ajouter Poid Produit' hasBullet={true} />
         <AsideMenuItem to='/poid-produit/poids-produits-list' title='Liste Des poids Produits' hasBullet={true} />
-      </AsideMenuItemWithSub>
+      </AsideMenuItemWithSub> */}
       {/*----------- Marque End */}
 
       {/*----------- Categorie Start */}
@@ -75,14 +75,16 @@ export function AsideMenuMain() {
       {/*----------- Product End */}
 
       {/*----------- variant Start */}
-      {/* <AsideMenuItemWithSub
-        to='/pages/Variant'
-        title='Variantes'
+      <AsideMenuItemWithSub
+        to='/pages/Translate'
+        title='Translate'
         reactIcon={<BiCategory className='react-icon' />}
       >
-        <AsideMenuItem to='/variant/add-variant' title='Ajouter Variante' hasBullet={true} />
-        <AsideMenuItem to='/variant/variant-list' title='Liste Des Variantes' hasBullet={true} />
-      </AsideMenuItemWithSub> */}
+        <AsideMenuItem to='/translate/add-translate' title='Ajouter Translate' hasBullet={true} />
+        <AsideMenuItem to='/translate/translate-list' title='Liste Des Translates' hasBullet={true} />
+      </AsideMenuItemWithSub>
+
+
       {/*----------- variant End */}
 
       {/*----------- Pack Start */}
@@ -120,15 +122,15 @@ export function AsideMenuMain() {
 
 
       {/*----------- Code Promo Start */}
-      {/* <AsideMenuItemWithSub
-        to='/pages/CodePromo'
-        title='Codes Promo'
+      <AsideMenuItemWithSub
+        to='/pages/Variant'
+        title='Variant'
         reactIcon={<BiCategory className='react-icon' />}
       >
-        <AsideMenuItem to='/codepromo/add-codepromo' title='Ajouter Code Promo' hasBullet={true} />
-        <AsideMenuItem to='/codepromo/codepromo-list' title='Liste Des Codes Promo' hasBullet={true} />
-      </AsideMenuItemWithSub> */}
-      {/*----------- Code Promo End */}
+        <AsideMenuItem to='/variant/add-variant' title='Ajouter Variant' hasBullet={true} />
+        <AsideMenuItem to='/variant/variant-list' title='Liste Des Varaints' hasBullet={true} />
+      </AsideMenuItemWithSub>
+      {/*----------- Code Promo End
 
       {/*----------- Promotion Start */}
       <AsideMenuItemWithSub

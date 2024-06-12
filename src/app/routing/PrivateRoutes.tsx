@@ -106,7 +106,7 @@ const PrivateRoutes = () => {
         />
 
         {/* Marque */}
-        <Route
+        {/* <Route
           path="/poid-produit/add-poid-produit"
           element={<AddProductWeight />}
         />
@@ -119,7 +119,7 @@ const PrivateRoutes = () => {
         <Route
           path="/marque/update-marque/:id"
           element={<UpdateProductWeight />}
-        />
+        /> */}
 
         {/* Categorie */}
         <Route
@@ -139,17 +139,17 @@ const PrivateRoutes = () => {
 
         {/* codepromo */}
         <Route
-          path="/codepromo/add-codepromo"
+          path="/variant/add-variant"
           element={<AddCodePromo />}
         />
 
         <Route
-          path="/codepromo/codepromo-list"
+          path="/variant/variant-list"
           element={<CodePromoList />}
         />
 
         <Route
-          path="/codepromo/update-codepromo/:id"
+          path="/variant/update-variant/:id"
           element={<UpdateCodePromo />}
         />
 
@@ -208,22 +208,22 @@ const PrivateRoutes = () => {
 
         {/* variant */}
         <Route
-          path="/variant/add-variant"
+          path="/translate/add-translate"
           element={<AddVariant />}
         />
 
         <Route
-          path="/variant/add-variant/:id"
+          path="/translate/add-translate/:id"
           element={<AddVariant />}
         />
 
         <Route
-          path="/variant/variant-list"
+          path="/translate/translate-list"
           element={<VariantList />}
         />
 
         <Route
-          path="/variant/update-variant/:id"
+          path="/translate/update-translate/:id"
           element={<UpdateVariant />}
         />
 

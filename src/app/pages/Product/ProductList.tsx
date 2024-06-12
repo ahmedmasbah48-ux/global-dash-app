@@ -2,7 +2,7 @@ import {useEffect, useState} from 'react'
 import {KTSVG} from '../../../_metronic/helpers'
 import {Link} from 'react-router-dom'
 import {deleteNotify, frCustomeErrorNotify, successNotify} from '@mbs-dev/react-helpers'
-import {ProductProps, UrlParamsProps} from '../../helpers/Props'
+import {ProductProps, CategoriyProps, UrlParamsProps} from '../../helpers/Props'
 import {Loading} from '../../components/Loading/Loading'
 import {useCategoriesContext} from '../../context/CategoriesContext'
 import {HiOutlineRefresh} from 'react-icons/hi'
@@ -352,19 +352,7 @@ const ProductList: React.FC = () => {
                 openFilter ? '' : 'd-none'
               }`}
             >
-              <div className='col-md-6 col-lg-6 col-xl-2 col-12'>
-                <label className='col-lg-8 col-md-8 col-form-label fw-bold fs-6'>Reference</label>
-                <input
-                  className='form-control '
-                  type='text'
-                  aria-label='Search'
-                  placeholder='Reference'
-                  value={productReference}
-                  onChange={(e) => setProductReference(e.target.value)}
-                />
-              </div>
-
-              <div className='col-md-6 col-lg-6 col-xl-3 col-12'>
+              <div className='col-md-12 col-lg-6 col-xl-6 col-12'>
                 <label className='col-lg-8 col-md-8 col-form-label fw-bold fs-6'>
                   Nom de Produit
                 </label>
@@ -377,27 +365,7 @@ const ProductList: React.FC = () => {
                   onChange={(e) => setProductTitle(e.target.value)}
                 />
               </div>
-
-              <div className='col-md-6 col-lg-6 col-xl-2 col-12'>
-                <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Poid (g)</label>
-                <select
-                  name='categoryweights'
-                  className='form-select'
-                  value={productWeight}
-                  onChange={(e) => setProductWeight(e.target.value)}
-                >
-                  <option value=''>Poid (g)</option>
-                  {categoryWeights.map((catweight: any, index) => {
-                    return (
-                      <option key={index} value={catweight.id}>
-                        {catweight.title}
-                      </option>
-                    )
-                  })}
-                </select>
-              </div>
-
-              <div className='col-md-6 col-lg-6 col-xl-2 col-12'>
+              <div className='col-md-6 col-lg-6 col-xl-3 col-12'>
                 <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Categorie</label>
                 <select
                   name='categorie'
@@ -418,7 +386,7 @@ const ProductList: React.FC = () => {
                 </select>
               </div>
 
-              <div className='col-md-6 col-lg-6 col-xl-2 col-12'>
+              <div className='col-md-6 col-lg-6 col-xl-3 col-12'>
                 <label className='col-lg-10 col-md-10 col-form-label fw-bold fs-6'>
                   Sous Categorie
                 </label>
@@ -608,10 +576,9 @@ const ProductList: React.FC = () => {
                 <thead>
                   <tr className='fw-bold text-muted bg-light'>
                     <th className='min-w-100px ps-4 rounded-start'>Image</th>
-                    {/* <th className='min-w-100px'>Reference</th> */}
                     <th className='min-w-200px'>Article</th>
-                    <th className='min-w-150px'>Poid (g)</th>
-                    <th className='min-w-100px'>Prix</th>
+                    <th className='min-w-100px'>Categorie</th>
+                    <th className='min-w-100px'>Tx TVA</th>
                     <th className='min-w-150px'>Disponibilite</th>
                     <th className='min-w-150px'>Best Seller</th>
                     <th className='min-w-125px text-end rounded-end pe-5'>Action</th>
@@ -638,32 +605,12 @@ const ProductList: React.FC = () => {
                             {item.title}
                           </span>
                         </td>
-
+                        <span className='text-dark text-primary d-block mb-1 fs-6'>
+                        {item.categorie.map((cat) => cat.title).join(', ')}                            </span>
                         <td>
-                          {item.categoryWeights.length > 0 ? (
-                            <span className='text-dark  text-primary d-block mb-1 fs-6'>
-                              {item.categoryWeights[0].title}
-                            </span>
-                          ) : (
-                            <span className='text-dark  text-primary d-block mb-1 fs-6'>
-                              inconnu poid
-                            </span>
-                          )}
-                        </td>
-                        <td>
-                          {item.categoryWeights.length > 0 ? (
-                            <span className='text-dark  text-primary d-block mb-1 fs-6'>
-                              {item.categoryWeights[0].priceweight + '€'}
-                            </span>
-                          ) : item.sellingPrice ? (
-                            <span className='text-dark  text-primary d-block mb-1 fs-6'>
-                              {item.sellingPrice + '€'}
-                            </span>
-                          ) : (
-                            <span className='text-dark  text-primary d-block mb-1 fs-6'>
-                              Prix inconnu
-                            </span>
-                          )}
+                          <span className='text-info fw-bold d-block mb-1 fs-6'>
+                            {item.sellingPrice + '%'}
+                          </span>
                         </td>
                         <td className=''>
                           {item.disponibilite === 'enstock' ? (

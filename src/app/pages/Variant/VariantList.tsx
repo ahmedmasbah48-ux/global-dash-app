@@ -47,7 +47,7 @@ const VariantList: React.FC = () => {
   const [inputFilter, setInputFilter] = useState(false)
   const [productTitle, setProductTitle] = useState('')
 
-  const filterConditions = variantMarque !== '' || variantLabel !== '' || productTitle !== '' || variantReference !== '' || variantDisponibilite !== '' || selectedCategory !== ''
+  const filterConditions =   productTitle !== '' 
 
   const stored = localStorage.getItem('storedVarPage')
   useEffect(() => {
@@ -56,29 +56,11 @@ const VariantList: React.FC = () => {
     }
   }, [])
 
-  const fetchMarquesData = async () => {
-    try {
-      const response = await apiRequest({
-        route: `${apiUrl}/marques.json`,
-        method: 'GET',
-      })
-
-      // setMarques(response.data)
-    } catch {
-      notify.frCustomeErrorNotify()
-    }
-  }
-
-  const handleCategoryChange = (event: { target: { value: React.SetStateAction<string> } }) => {
-    setSelectedCategory(event.target.value)
-  }
-
-  const subCategories = categories.find(category => category.id === Number(selectedCategory))?.subCategory || []
 
   const fetchData = async () => {
     try {
       setIsLoadingData(true)
-      const response = await axios.get(`${apiUrl}/variants.jsonld`, {
+      const response = await axios.get(`${apiUrl}/translates.jsonld`, {
         params: {
           page: currentPage,
           itemsPerPage: 10
@@ -107,14 +89,9 @@ const VariantList: React.FC = () => {
 
     try {
       const config: AxiosRequestConfig = {
-        url: `${apiUrl}/variants.jsonld`,
+        url: `${apiUrl}/translates.jsonld`,
         params: {
-          label: variantLabel || null,
-          disponibilite: variantDisponibilite || null,
-          reference: variantReference || null,
           'product.title': productTitle || null,
-          'product.marque': variantMarque || null,
-          'product.categorie': variantSubCategory || selectedCategory || null,
           page: filterCurrentPage,
           itemsPerPage: 10
         },
@@ -155,12 +132,12 @@ const VariantList: React.FC = () => {
   const DeleteVariant = async (variantId: number) => {
     try {
       const response = await apiRequest({
-        route: `${apiUrl}/variants/${variantId}`,
+        route: `${apiUrl}/translates/${variantId}`,
         method: 'DELETE',
       })
 
       if (response.status === 204) {
-        notify.deleteNotify('Variant')
+        notify.deleteNotify('Translate')
         if (filterConditions) {
           filterData()
         } else {
@@ -182,9 +159,6 @@ const VariantList: React.FC = () => {
     localStorage.setItem('storedVarPage', String(value))
   }
 
-  useEffect(() => {
-    fetchMarquesData()
-  }, [])
 
   useEffect(() => {
     if (!storedUrl) {
@@ -278,46 +252,6 @@ const VariantList: React.FC = () => {
     fetchData()
   }
 
-  const changeDisponibilite = async (variantId: number, disponibilite: string) => {
-    try {
-
-      const formData = new FormData()
-      formData.append('id', String(variantId))
-      formData.append('disponibilite', disponibilite)
-
-      const response = await apiRequest({
-        route: `${apiUrl}/update-variant-disponibilite`,
-        method: 'POST',
-        data: formData
-      })
-
-      if (response.status === 200) {
-        if (disponibilite === 'enstock') {
-
-
-          if (filterConditions) {
-            filterData()
-          } else {
-            fetchData()
-          }
-          notify.successNotify("La Variante a été mis en enstock ")
-        }
-        if (disponibilite === 'rupture') {
-
-
-          if (filterConditions) {
-            filterData()
-          } else {
-            fetchData()
-          }
-          notify.successNotify("La Variante a été mis en rupture")
-        }
-      }
-
-    } catch {
-      notify.frCustomeErrorNotify()
-    }
-  }
 
   return (
 
@@ -331,152 +265,17 @@ const VariantList: React.FC = () => {
 
               <div className="col-md-6 col-lg-6 col-xl-4 col-12">
                 <label className='col-lg-8 col-md-8 col-form-label fw-bold fs-6'>
-                  Reference
+                  Name Produit-en
                 </label>
                 <input
                   className="form-control "
                   type="text"
                   aria-label="Search"
-                  placeholder='Reference'
-                  value={variantReference}
-                  onChange={(e) => setVariantReference(e.target.value)} />
-
-              </div>
-
-              <div className="col-md-6 col-lg-6 col-xl-4 col-12">
-                <label className='col-lg-8 col-md-8 col-form-label fw-bold fs-6'>
-                  Nom de Variant
-                </label>
-                <input
-                  className="form-control "
-                  type="text"
-                  aria-label="Search"
-                  placeholder='Nom de Variant'
-                  value={variantLabel}
-                  onChange={(e) => setVariantLabel(e.target.value)} />
-
-              </div>
-
-              <div className="col-md-6 col-lg-6 col-xl-4 col-12">
-                <label className='col-lg-8 col-md-8 col-form-label fw-bold fs-6'>
-                  Nom de Produit
-                </label>
-                <input
-                  className="form-control "
-                  type="text"
-                  aria-label="Search"
-                  placeholder='Nom de Produit'
+                  placeholder='Nom de Produit-en'
                   value={productTitle}
                   onChange={(e) => setProductTitle(e.target.value)} />
               </div>
 
-              <div className="row justify-content-start align-items-center">
-                <div className="col-md-6 col-lg-6 col-xl-4 col-12">
-                  <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Marque</label>
-                  <select
-                    name="marque"
-                    className="form-select"
-                    value={variantMarque}
-                    onChange={(e) => setVariantMarque(e.target.value)}
-                  >
-                    <option value="">Marque</option>
-                    {/* {marques.map((marque: any, index) => {
-                      return (
-                        <option key={index} value={marque.id}>
-                          {marque.title}
-                        </option>
-                      )
-                    })} */}
-                  </select>
-                </div>
-
-                <div className="col-md-6 col-lg-6 col-xl-4 col-12">
-                  <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Categorie</label>
-                  <select
-                    name="categorie"
-                    className="form-select"
-                    onChange={handleCategoryChange}
-                    value={selectedCategory}
-                  >
-                    <option value="" disabled>Categorie</option>
-                    {categories.map((categorie: any, index) => {
-                      return (
-                        <option key={index} value={categorie.id}>
-                          {categorie.title}
-                        </option>
-                      )
-                    })}
-                  </select>
-                </div>
-
-                <div className="col-md-6 col-lg-6 col-xl-4 col-12">
-                  <label className='col-lg-10 col-md-10 col-form-label fw-bold fs-6'>Sous Categorie</label>
-                  <select
-                    className="form-select"
-                    onChange={(e) => setVariantSubCategory(e.target.value)}
-                    value={variantSubCategory}
-                  >
-                    <option value="">Sous Categorie</option>
-                    {subCategories.map((subCategory) => (
-                      <option key={subCategory.id} value={subCategory.id}>
-                        {subCategory.title}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-              </div>
-
-              {/* Start Disponibilite */}
-              <div className="row">
-                <div className="col-md-6 col-lg-6 col-xl-6 col-12">
-                  <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>
-                    Disponibilite
-                  </label>
-                  <div className='form-check form-check-custom form-check-solid form-check-info'>
-
-                    <input
-                      type='checkbox'
-                      name='disponibilite'
-                      id='all'
-                      className='form-check-input scale-1'
-                      checked={variantDisponibilite === ''}
-                      onChange={() => setVariantDisponibilite('')}
-                      value={''}
-                    />
-                    <label htmlFor='' className='ms-3 col-form-label fw-bold fs-5'>
-                      Toutes
-                    </label>
-
-                    <input
-                      type='checkbox'
-                      name='disponibilite'
-                      id='enstock'
-                      className='form-check-input ms-4 scale-1'
-                      checked={variantDisponibilite === 'enstock'}
-                      onChange={() => setVariantDisponibilite('enstock')}
-                      value={'enstock'}
-                    />
-                    <label htmlFor='enstock' className='ms-3 col-form-label fw-bold fs-5'>
-                      En Stock
-                    </label>
-
-
-                    <input
-                      type='checkbox'
-                      name='disponibilite'
-                      id='rupture'
-                      className='form-check-input ms-4 scale-1'
-                      checked={variantDisponibilite === 'rupture'}
-                      onChange={() => setVariantDisponibilite('rupture')}
-                      value={'rupture'}
-                    />
-                    <label htmlFor='rupture' className='ms-3 col-form-label fw-bold fs-5'>
-                      Rupture
-                    </label>
-
-                  </div>
-                </div>
-              </div>
               {/* End Disponibilite */}
 
               <div className="reset-filter ">
@@ -522,12 +321,12 @@ const VariantList: React.FC = () => {
         <div className={`card`}>
           <div className='card-header border-0 pt-5'>
             <h3 className='card-title align-items-start flex-column'>
-              <span className='card-label fw-bold fs-3 mb-1'>Liste Des Variantes</span>
+              <span className='card-label fw-bold fs-3 mb-1'>Liste Des Produits-en</span>
             </h3>
             <div className='card-toolbar'>
-              <Link to='/variant/add-variant' className='btn btn-sm btn-light-primary'>
+              <Link to='/translate/add-translate' className='btn btn-sm btn-light-primary'>
                 <KTSVG path='/media/icons/duotune/arrows/arr075.svg' className='svg-icon-2' />
-                Nouveau Variant
+                Nouveau Produit-en
               </Link>
             </div>
           </div>
@@ -536,13 +335,10 @@ const VariantList: React.FC = () => {
               <table className='table align-middle gs-0 gy-4'>
                 <thead>
                   <tr className='fw-bold text-muted bg-light'>
-                    <th className='ps-4 min-w-100px rounded-start'>Icon</th>
-                    <th className='ps-4 min-w-100px rounded-start'>Image</th>
-                    <th className='min-w-100px'>Reference</th>
-                    <th className='min-w-150px'>Label</th>
-                    <th className='min-w-200px'>Product</th>
-                    <th className='min-w-100px'>Prix</th>
-                    <th className='min-w-150px'>Disponibilite</th>
+                    <th className='min-w-100px'>title-en</th>
+                    <th className='min-w-150px'>label-en</th>
+                    <th className='min-w-200px'>subtitle-en</th>
+                    <th className='min-w-100px'>supdescription-en</th>
                     <th className='min-w-100px text-end rounded-end pe-5'>Action</th>
                   </tr>
                 </thead>
@@ -550,33 +346,11 @@ const VariantList: React.FC = () => {
                   {variants.map((item) => {
                     return (
                       <tr key={item.id}>
-                        <td>
-                          <div className='d-flex align-items-center'>
-                            <div className='symbol symbol-50px w-100'>
-                              <img
-                                src={`${variantIconUrl}/${item.icon}`}
-                                className='w-100 of-scale-down'
-                                alt=''
-                              />
-                            </div>
-                          </div>
-                        </td>
 
-                        <td>
-                          <div className='d-flex align-items-center'>
-                            <div className='symbol symbol-50px'>
-                              <img
-                                src={`${variantImgUrl}/${item.image}`}
-                                className='w-100'
-                                alt=''
-                              />
-                            </div>
-                          </div>
-                        </td>
 
                         <td>
                           <span className='text-dark  text-primary d-block mb-1 fs-6'>
-                            {item.reference}
+                            {item.title}
                           </span>
                         </td>
 
@@ -585,62 +359,19 @@ const VariantList: React.FC = () => {
                             {item.label}
                           </span>
                         </td>
-
                         <td>
                           <span className='text-dark  text-primary d-block mb-1 fs-6'>
-                            {<TruncateText text={item.product.title} maxLength={50} />}
+                            <TruncateText text={item.subtitle} maxLength={200} />..
                           </span>
                         </td>
-
-
                         <td>
-                          <span className='text-info fw-bold text-primary d-block mb-1 fs-6'>
-                            {item.sellingPrice} DH
+                          <span className='text-dark  text-primary d-block mb-1 fs-6'>
+                            <TruncateText text={item.supdescription} maxLength={200} />..
                           </span>
-                        </td>
-
-                        <td className=''>
-                          {item.disponibilite === 'enstock' ?
-                            <div className='form-check form-switch form-switch-sm form-check-custom form-check-success '>
-                              <input
-                                className='form-check-input form-check-input-true'
-                                type='checkbox'
-                                value='rupture'
-                                name='disponibilite'
-                                onChange={() => changeDisponibilite(item.id, 'rupture')}
-                                checked={item.disponibilite === 'enstock' ? true : false}
-                              />
-                              <label className='form-check-label fw-bold'>En Stock</label>
-                            </div>
-                            :
-                            <div className='form-check form-switch form-switch-sm form-check-custom form-check-danger'>
-                              <input
-                                className='form-check-input form-check-input-false'
-                                type='checkbox'
-                                value='enstock'
-                                name='disponibilite'
-                                onChange={() => changeDisponibilite(item.id, 'enstock')}
-                                checked={item.disponibilite === 'enstock'}
-                              />
-                              <label className='form-check-label fw-bold'>Rupture</label>
-                            </div>
-                          }
-                        </td>
-
-                        <td className='d-none'>
-                          {item.disponibilite === 'enstock' ?
-                            <span className='badge badge-light-success fs-6 fw-bold px-4 c-pointer' onClick={() => changeDisponibilite(item.id, 'rupture')}>
-                              En stock
-                            </span>
-                            :
-                            <span className='badge badge-light-danger fs-6 fw-bold px-4 c-pointer' onClick={() => changeDisponibilite(item.id, 'enstock')}>
-                              Rupture
-                            </span>
-                          }
                         </td>
 
                         <td className='text-end'>
-                          <Link to={`/variant/update-variant/${item.id}`} className='btn btn-icon btn-light-primary btn-sm me-3'>
+                          <Link to={`/translate/update-translate/${item.id}`} className='btn btn-icon btn-light-primary btn-sm me-3'>
                             <i className='bi bi-pen-fill fs-4'></i>
                           </Link>
                           <button onClick={() => DeleteVariant(item.id)} className='btn btn-icon btn-light-danger btn-sm'>

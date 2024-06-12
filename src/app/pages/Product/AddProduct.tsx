@@ -1,23 +1,22 @@
-import { FC, ChangeEvent, useEffect, useRef, useState, useMemo } from 'react'
-import { useFormik } from 'formik'
-import { useCategoriesContext } from '../../context/CategoriesContext'
-import { CategorieProps, CategoryWeightProps } from '../../helpers/Props'
-import { FormLabel, apiUrl, processAndAppendImage } from '../../helpers/Helpers'
-import { ProductSchema } from '../../helpers/validation/YupSchema'
-import { initProduct } from '../../helpers/validation/FormikHelper'
-import { encodeHtmlTags, slugGenerator, removeHtmlTags, notify } from '@mbs-dev/react-helpers'
+import {FC, ChangeEvent, useEffect, useRef, useState, useMemo} from 'react'
+import {useFormik} from 'formik'
+import {useCategoriesContext} from '../../context/CategoriesContext'
+import {CategorieProps} from '../../helpers/Props'
+import {FormLabel, apiUrl, processAndAppendImage} from '../../helpers/Helpers'
+import {ProductSchema} from '../../helpers/validation/YupSchema'
+import {initProduct} from '../../helpers/validation/FormikHelper'
+import {encodeHtmlTags, slugGenerator, removeHtmlTags, notify} from '@mbs-dev/react-helpers'
 import SubmitButton from '../../components/SubmitButton/SubmitButton'
 import useApiRequest from '@mbs-dev/api-request'
 import CardHeader from '../../components/CardHeader'
-import ReactEditor, { config } from '@mbs-dev/react-editor'
+import ReactEditor, {config} from '@mbs-dev/react-editor'
 
 const AddProduct: FC = () => {
-
   const [isloading, setIsLoading] = useState(false)
   const [files, setFiles] = useState<File[]>([])
-  const { categories } = useCategoriesContext()
-  const { apiRequest } = useApiRequest()
-  const [categoryWeights, setCategoryWeights] = useState<CategoryWeightProps[]>([])
+  const {categories} = useCategoriesContext()
+  const {apiRequest} = useApiRequest()
+  // const [categoryWeights, setCategoryWeights] = useState<CategoryWeightProps[]>([])
   const [disponibiliteState, setDisponibiliteState] = useState(1)
   const [bestsellerState, setBestsellerState] = useState(0)
   const [latestState, setLatestState] = useState(0)
@@ -29,31 +28,28 @@ const AddProduct: FC = () => {
   const [composition, setComposition] = useState('')
   const [howToUse, setHowToUse] = useState('')
   const editorConfig = useMemo(() => config(false), [])
-  const [checkCategory , setCkeckCategory] = useState('')
+  const [checkCategory, setCkeckCategory] = useState('')
 
+  // const fetchMarqueData = async () => {
+  //   try {
+  //     const response = await apiRequest({
+  //       route: `${apiUrl}/category_weights.json`,
+  //       method: 'GET',
+  //     })
 
-  const fetchMarqueData = async () => {
-    try {
-      const response = await apiRequest({
-        route: `${apiUrl}/category_weights.json`,
-        method: 'GET',
-      })
-
-      setCategoryWeights(response.data)
-    } catch {
-      notify.frCustomeErrorNotify()
-    }
-  }
-  useEffect(() => {
-    fetchMarqueData()
-  }, [])
-
+  //     setCategoryWeights(response.data)
+  //   } catch {
+  //     notify.frCustomeErrorNotify()
+  //   }
+  // }
+  // useEffect(() => {
+  //   fetchMarqueData()
+  // }, [])
 
   const formik = useFormik({
     initialValues: initProduct,
-    validationSchema: ProductSchema(categories, subCategories, categoryWeights , checkCategory),
+    validationSchema: ProductSchema(categories, subCategories),
     onSubmit: async (values) => {
-
       const formData = new FormData()
       setIsLoading(true)
 
@@ -62,7 +58,7 @@ const AddProduct: FC = () => {
       const disponibilite = disponibiliteState === 1 ? 'enstock' : 'rupture'
       const bestseller = bestsellerState === 1 ? 'enable' : 'disable'
       const latest = latestState === 1 ? 'enable' : 'disable'
-      const sellingPrice = checkCategory === 'Miel' ? 0 : values.sellingPrice
+      // const sellingPrice = checkCategory === 'Miel' ? 0 : values.sellingPrice
       const priceweight = checkCategory === 'Miel' ? values.purchasePriceHT : 0
 
       // ------- Start check Product Slug
@@ -74,12 +70,11 @@ const AddProduct: FC = () => {
 
       if (checkBySlugResponse.status === 200) {
         if (checkBySlugResponse.data.message !== 'Found') {
-
-      //     } else {
-      //       notify.frCustomeErrorNotify()
-      //       setIsLoading(false)
-      //       return
-      //     }
+          //     } else {
+          //       notify.frCustomeErrorNotify()
+          //       setIsLoading(false)
+          //       return
+          //     }
 
           formData.append('slug', slugWithTitle)
         }
@@ -102,7 +97,7 @@ const AddProduct: FC = () => {
         let completedTasks = 0
 
         const imagePromises = files.map(async (file) => {
-          const fieldName = "productImages[]"
+          const fieldName = 'productImages[]'
           await processAndAppendImage(file, formData, fieldName)
           completedTasks++
 
@@ -118,7 +113,6 @@ const AddProduct: FC = () => {
 
       setIsProcessing(false)
       setImageProcessingProgress(0)
-      
 
       formData.append('title', values.title)
       formData.append('subtitle', values.subtitle)
@@ -131,16 +125,16 @@ const AddProduct: FC = () => {
       formData.append('bestseller', String(bestseller))
       formData.append('latest', String(latest))
       formData.append('subcategorie', values.subcategorie)
-      formData.append('sellingPrice', sellingPrice.toString())
+      formData.append('sellingPrice', values.sellingPrice)
       formData.append('purchasePriceHT', priceweight.toString())
       formData.append('categorie', values.categorie)
-      formData.append('categoryweight', values.categoryweight)
+      // formData.append('categoryweight', values.categoryweight)
 
       try {
         const response = await apiRequest({
           route: `${apiUrl}/products`,
           method: 'POST',
-          data: formData
+          data: formData,
         })
 
         if (response.status === 201) {
@@ -151,7 +145,6 @@ const AddProduct: FC = () => {
           notify.postNotify('Produit')
           setIsLoading(false)
         }
-
       } catch {
         notify.frCustomeErrorNotify()
         setIsLoading(false)
@@ -211,7 +204,7 @@ const AddProduct: FC = () => {
                   className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
                   placeholder=' sous titre du produit'
                   {...formik.getFieldProps('subtitle')}
-                  rows={5}
+                  rows={10}
                   style={{resize: 'none'}}
                 ></textarea>
                 {formik.touched.subtitle && formik.errors.subtitle && (
@@ -220,10 +213,27 @@ const AddProduct: FC = () => {
                   </div>
                 )}
               </div>
-              <div className='col-lg-6'>
+              <div className='col-lg-6 col-md-6 fv-row'>
+                <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
+                  Le sous-description de produit
+                </label>
+
+                <textarea
+                  className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
+                  placeholder='Le sous-description de produit'
+                  {...formik.getFieldProps('subdescription')}
+                  rows={10}
+                  style={{resize: 'none'}}
+                ></textarea>
+                {formik.touched.subdescription && formik.errors.subdescription && (
+                  <div className='fv-plugins-message-container'>
+                    <div className='fv-help-block'>{formik.errors.subdescription}</div>
+                  </div>
+                )}
+              </div>
+              <div className='col-lg-12'>
                 <div className='row'>
-                  
-                  <div className='col-lg-6 col-md-6 fv-row '>
+                  <div className='col-lg-4 col-md-6 fv-row '>
                     <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
                       Categorie
                     </label>
@@ -235,10 +245,13 @@ const AddProduct: FC = () => {
                         formik.handleChange(e)
                         const selectedCategory = e.target.value
                         const filteredSubCategories =
-                        categories.find((category) => category.id === Number(selectedCategory))
+                          categories.find((category) => category.id === Number(selectedCategory))
                             ?.subCategory || []
-                        setSubCategories(filteredSubCategories);
-                        setCkeckCategory(categories.find((category) => category.id === Number(selectedCategory))?.title || '');
+                        setSubCategories(filteredSubCategories)
+                        setCkeckCategory(
+                          categories.find((category) => category.id === Number(selectedCategory))
+                            ?.title || ''
+                        )
                       }}
                       value={formik.values.categorie}
                       onBlur={formik.handleBlur}
@@ -258,7 +271,7 @@ const AddProduct: FC = () => {
                       </div>
                     )}
                   </div>
-                  <div className='col-lg-6 col-md-6 fv-row'>
+                  <div className='col-lg-4 col-md-6 fv-row'>
                     <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
                       Sous Categorie
                     </label>
@@ -283,71 +296,28 @@ const AddProduct: FC = () => {
                       </div>
                     )}
                   </div>
-                </div>  
-                <div className='row '>
-                <div className='col-lg-6 col-md-3 fv-row'>
-                <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>Poid de produit </label>
-                <select
-                  
-                  disabled={checkCategory === 'Coffrets' ? true : false}
-                  className="form-select"
-                  {...formik.getFieldProps('categoryweight')}
-                >
-                  <option value="">poid (g)</option>
-                  {categoryWeights.map((categoryweight: any, index) => {
-                    return (
-                      <option key={index} value={categoryweight.id}>
-                        {categoryweight.title}
-                      </option>
-                    )
-                  })}
-                </select>
-                {formik.touched.categoryweight && formik.errors.categoryweight && (
-                  <div className='fv-plugins-message-container'>
-                    <div className='fv-help-block'>{formik.errors.categoryweight}</div>
+                  <div className='col-lg-4 col-md-6 fv-row'>
+                    <label className='col-lg-10 col-md-10 col-form-label  fw-bold fs-6'>
+                       Tx TVA
+                    </label>
+                    <input
+                      type='text'
+                      // disabled={checkCategory === 'Miel' ? true : false}
+                      className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
+                      placeholder='TVA'
+                      {...formik.getFieldProps('sellingPrice')}
+                    />
+                    {formik.touched.sellingPrice && formik.errors.sellingPrice && (
+                      <div className='fv-plugins-message-container'>
+                        <div className='fv-help-block'>{formik.errors.sellingPrice}</div>
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
                 </div>
               </div>
             </div>
             <div className='row mb-6'>
-              <div className='col-lg-3 col-md-6 fv-row'>
-                <label className='col-lg-10 col-md-10 col-form-label required fw-bold fs-6'>
-                  Prix de vente
-                </label>
-                <input
-                  type='text'
-                  disabled={checkCategory === 'Miel' ? true : false}
-                  className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                  placeholder='Prix de vente'
-                  {...formik.getFieldProps('sellingPrice')}
-                />
-                {formik.touched.sellingPrice && formik.errors.sellingPrice && (
-                  <div className='fv-plugins-message-container'>
-                    <div className='fv-help-block'>{formik.errors.sellingPrice}</div>
-                  </div>
-                )}
-              </div>
-
-              <div className='col-lg-3 col-md-6 fv-row '>
-                <label className='col-lg-10 col-md-10 col-form-label fw-bold fs-6'>
-                  Prix par kg
-                </label>
-                <input
-                  type='text'
-                  disabled={checkCategory === 'Coffrets' ? true : false}
-                  className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                  placeholder={`1 kg/€`}
-                  {...formik.getFieldProps('purchasePriceHT')}
-                />
-                {formik.touched.purchasePriceHT && formik.errors.purchasePriceHT && (
-                  <div className='fv-plugins-message-container'>
-                    <div className='fv-help-block'>{formik.errors.purchasePriceHT}</div>
-                  </div>
-                )}
-              </div>
-              <div className='col-lg-3 col-md-4 fv-row'>
+              <div className='col-lg-6 col-md-4 fv-row'>
                 <label className='col-lg-10 col-md-10 col-form-label fw-bold fs-6'>
                   Miniature de produit
                 </label>
@@ -369,7 +339,7 @@ const AddProduct: FC = () => {
                   </div>
                 )}
               </div>
-              <div className='col-lg-3 col-md-4 fv-row'>
+              <div className='col-lg-6 col-md-4 fv-row'>
                 <label className='col-lg-10 col-md-10 col-form-label fw-bold fs-6'>
                   Autre Images
                 </label>
@@ -391,31 +361,10 @@ const AddProduct: FC = () => {
               </div>
             </div>
 
-            <div className='row mb-6'>
-              <div className='col-lg-6 col-md-6 fv-row'>
-                <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
-                  Le sous-description de produit
-                </label>
-
-                <textarea
-                  className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                  placeholder='Le sous-description de produit'
-                  {...formik.getFieldProps('subdescription')}
-                  rows={5}
-                  style={{resize: 'none'}}
-                ></textarea>
-                {formik.touched.subdescription && formik.errors.subdescription && (
-                  <div className='fv-plugins-message-container'>
-                    <div className='fv-help-block'>{formik.errors.subdescription}</div>
-                  </div>
-                )}
-              </div>
-            </div>
-
             <div className='row mb-6'></div>
 
             <div className='row mb-6'>
-              <div className='col-lg-3 col-md-4 fv-row'>
+              <div className='col-lg-4 col-md-4 fv-row'>
                 <label className='col-lg-10 col-md-10 col-form-label required fw-bold fs-6'>
                   Disponibilite
                 </label>
@@ -450,7 +399,7 @@ const AddProduct: FC = () => {
                 </div>
               </div>
 
-              <div className='col-lg-3 col-md-4 fv-row'>
+              <div className='col-lg-4 col-md-4 fv-row'>
                 <label className='col-lg-10 col-md-10 col-form-label required fw-bold fs-6'>
                   Best Seller
                 </label>
@@ -488,7 +437,7 @@ const AddProduct: FC = () => {
                 </div>
               </div>
 
-              <div className='col-lg-3 col-md-4 fv-row'>
+              <div className='col-lg-4 col-md-4 fv-row'>
                 <label className='col-lg-10 col-md-10 col-form-label required fw-bold fs-6'>
                   Nouveauté
                 </label>

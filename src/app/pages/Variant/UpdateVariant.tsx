@@ -12,7 +12,7 @@ import {
   variantImgUrl,
   processAndAppendImage,
 } from '../../helpers/Helpers'
-import {DefaultOptionProps, ProductProps, VariantProps} from '../../helpers/Props'
+import {DefaultOptionProps,ProductProps,VariantProps,LanguageProps} from '../../helpers/Props'
 import {
   deleteNotify,
   frCustomeErrorNotify,
@@ -59,6 +59,7 @@ const UpdateVariant: React.FC = () => {
   const [isLoading, setIsLoading] = useState(false)
   const [isLoadingProduct, setIsLoadingProduct] = useState(false)
   const [isLoadingVariant, setIsLoadingVariant] = useState(false)
+  const [isLoadingLangage, setIsLoadingLangage] = useState(false)
   const [isProcessing, setIsProcessing] = useState(false)
 
   // Product Select
@@ -67,6 +68,13 @@ const UpdateVariant: React.FC = () => {
   const [selectedProduct, setSelectedProduct] = useState<any>()
   const [isChange, setIsChange] = useState(false)
   const animatedComponents = makeAnimated()
+
+  const [langages, setLangages] = useState<LanguageProps[]>([])
+  const [defaultOptio, setDefaultOptio] = useState<DefaultOptionProps>()
+  const [selectedLangage, setSelectedLangage] = useState<any>()
+  const [isChang, setIsChang] = useState(false)
+  const animatedComponent = makeAnimated()
+
 
   // Fetch Products
   const fetchProductsData = async () => {
@@ -80,6 +88,8 @@ const UpdateVariant: React.FC = () => {
       if (response.status === 200) {
         setProducts(response.data)
       }
+
+
     } catch {
       frCustomeErrorNotify()
     } finally {
@@ -89,6 +99,28 @@ const UpdateVariant: React.FC = () => {
 
   useEffect(() => {
     fetchProductsData()
+  }, [])
+
+  
+  const fetchLangageData = async () => {
+    try {
+      setIsLoadingLangage(true)
+      const response = await apiRequest({
+        route: `${apiUrl}/languages`,
+        method: 'GET',
+      })
+
+      if (response.status === 200) {
+        setLangages(response.data)
+        setIsLoadingLangage(false)
+      }
+    } catch {
+      frCustomeErrorNotify()
+    }
+  }
+
+  useEffect(() => {
+    fetchLangageData()
   }, [])
 
   // Fetch Variant
@@ -104,8 +136,9 @@ const UpdateVariant: React.FC = () => {
       if (response.status === 200) {
         const data = response.data
         formik.setValues({
-          label: data.label,
           title: data.title,
+          subtitle: data.subtitle,
+          label: data.label,
           supdescription: data.supdescription,
           description: data.description,
           composition: data.composition,
@@ -115,11 +148,19 @@ const UpdateVariant: React.FC = () => {
         setVariants(data)
         setDisponibiliteState(data.disponibilite === 'rupture' ? 0 : 1)
 
+        //setDescription(data.description)
+
         const product = data.product
         setDefaultOption({
           value: `api/products/${product.id}`,
           label: product.title,
         })
+        const langage = data.language
+        setDefaultOptio({
+          value: `api/languages/${langage.id}`,
+          label: langage.label,
+        }) 
+
 
         setDescription(data.description ? decodeHtmlTags(data.description) : '')
         setConseil(data.conseil ? decodeHtmlTags(data.conseil) : '')
@@ -140,11 +181,20 @@ const UpdateVariant: React.FC = () => {
     value: product.id.toString(), // Convert the id to string
     label: product.title,
   }))
+  const option = langages.map((langage) => ({
+    value: langage.id.toString(), // Convert the id to string
+    label: langage.label,
+  }))
 
   const handleChangeSelect = (selectedOption: any) => {
     const selectedValue = selectedOption ? selectedOption.value : null
     setSelectedProduct(selectedValue)
     setIsChange(true)
+  }
+  const handleChangeSelectlang = (selectedOption: any) => {
+    const selectedValue = selectedOption ? selectedOption.value : null
+    setSelectedLangage(selectedValue)
+    setIsChang(true)
   }
 
   const formik = useFormik({
@@ -156,6 +206,9 @@ const UpdateVariant: React.FC = () => {
 
       if (isChange) {
         formData.append('product', selectedProduct)
+      }
+      if (isChang) {
+        formData.append('language', selectedLangage)
       }
 
       // Images Processing
@@ -181,8 +234,9 @@ const UpdateVariant: React.FC = () => {
       const slug = slugGenerator(values.label)
 
       formData.append('title', values.title)
+      formData.append('subtitle', values.subtitle)
       formData.append('label', values.label)
-      formData.append('supdescription', encodeHtmlTags(supdescription))
+      formData.append('supdescription', values.supdescription)
       formData.append('description', encodeHtmlTags(description))
       formData.append('composition', encodeHtmlTags(composition))
       formData.append('conseil', encodeHtmlTags(conseil))
@@ -216,92 +270,11 @@ const UpdateVariant: React.FC = () => {
         <LoadingScreen />
       ) : (
         <div className='card mb-5 mb-xl-10'>
-          <CardHeader target='variant' label='Modifier Une Variante' />
+          <CardHeader target='variant' label='Modifier Une Produit-en' />
           <div id='variant' className='collapse show'>
             <form onSubmit={formik.handleSubmit} noValidate className='form'>
               <div className='card-body border-top p-9'>
                 <div className='row mb-6'>
-                  <div className='col-lg-3 col-md-4 fv-row'>
-                    <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
-                      Name Product
-                    </label>
-                    <input
-                      type='text'
-                      className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                      placeholder='title'
-                      name='title'
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      value={formik.values.title}
-                    />
-                    {formik.touched.title && formik.errors.title && (
-                      <div className='fv-plugins-message-container'>
-                        <div className='fv-help-block'>{formik.errors.title}</div>
-                      </div>
-                    )}
-                  </div>
-                  <div className='col-lg-3 col-md-4 fv-row'>
-                    <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
-                      Label
-                    </label>
-                    <input
-                      type='text'
-                      className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                      placeholder='Label'
-                      name='label'
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      value={formik.values.label}
-                    />
-                    {formik.touched.label && formik.errors.label && (
-                      <div className='fv-plugins-message-container'>
-                        <div className='fv-help-block'>{formik.errors.label}</div>
-                      </div>
-                    )}
-                  </div>
-                  <div className='col-lg-3 col-md-3 fv-row'>
-                    <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>
-                      The product sub-description
-                    </label>
-                    <textarea
-                      className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                      placeholder='The product sub-description'
-                      name='supdescription'
-                      onChange={formik.handleChange}
-                      onBlur={formik.handleBlur}
-                      value={formik.values.supdescription}
-                    />
-                    {formik.touched.supdescription && formik.errors.supdescription && (
-                      <div className='fv-plugins-message-container'>
-                        <div className='fv-help-block'>{formik.errors.supdescription}</div>
-                      </div>
-                    )}
-                  </div>
-                </div>
-                <div className='row mb-6'>
-                  <div className='col-lg-12 col-md-12 fv-row'>
-                    <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>
-                      Description
-                    </label>
-                    <QuillEditor value={description} onChange={setDescription} />
-                  </div>
-                </div>
-                <div className='row mb-6'>
-                  <div className='col-lg-12 col-md-12 fv-row'>
-                    <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>
-                      Usage tips
-                    </label>
-                    <QuillEditor value={conseil} onChange={setConseil} />
-                  </div>
-                </div>
-                <div className='row mb-6'>
-                  <div className='col-lg-12 col-md-12 fv-row'>
-                    <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>
-                      Compositions
-                    </label>
-                    <QuillEditor value={composition} onChange={setComposition} />
-                  </div>
-                </div>
                 <div className='row mb-6'>
                   <div className='col-lg-6 col-md-6 fv-row'>
                     <label className='col-lg-8 col-md-8 col-form-label fw-bold fs-6'>Produit</label>
@@ -324,7 +297,130 @@ const UpdateVariant: React.FC = () => {
                       />
                     )}
                   </div>
+                  <div className='col-lg-6 col-md-6 fv-row'>
+                    <label className='col-lg-8 col-md-8 col-form-label fw-bold fs-6'>Langage</label>
+                    {isLoadingLangage ? (
+                      <span
+                        className='indicator-progress fs-4 fw-bold text-primary'
+                        style={{display: 'block'}}
+                      >
+                        Chargement Des Langages...{' '}
+                        <span className='spinner-border spinner-border-sm align-middle ms-2'></span>
+                      </span>
+                    ) : (
+                      <Select
+                        closeMenuOnSelect
+                        components={animatedComponent}
+                        isMulti={false}
+                        defaultValue={defaultOptio}
+                        options={option}
+                        onChange={handleChangeSelectlang}
+                      />
+                    )}
+                  </div>
                 </div>
+                  <div className='col-lg-6 col-md-4 fv-row'>
+                    <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
+                    Nom produit-en
+                    </label>
+                    <input
+                      type='text'
+                      className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
+                      placeholder='Nom de produit-en'
+                      name='title'
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      value={formik.values.title}
+                    />
+                    {formik.touched.title && formik.errors.title && (
+                      <div className='fv-plugins-message-container'>
+                        <div className='fv-help-block'>{formik.errors.title}</div>
+                      </div>
+                    )}
+                  </div>
+                  <div className='col-lg-6 col-md-4 fv-row'>
+                    <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
+                      Label-en
+                    </label>
+                    <input
+                      type='text'
+                      className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
+                      placeholder='Label-en'
+                      name='label'
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      value={formik.values.label}
+                    />
+                    {formik.touched.label && formik.errors.label && (
+                      <div className='fv-plugins-message-container'>
+                        <div className='fv-help-block'>{formik.errors.label}</div>
+                      </div>
+                    )}
+                  </div>
+
+                  <div className='col-lg-6 col-md-6 fv-row'>
+                    <label className='col-lg-6 col-md-6 col-form-label  fw-bold fs-6'>
+                      Sous titre du produit-en
+                    </label>
+
+                    <textarea
+                      className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
+                      placeholder=' sous titre du produit-en'
+                      {...formik.getFieldProps('subtitle')}
+                      rows={10}
+                      style={{resize: 'none'}}
+                    ></textarea>
+                    {formik.touched.subtitle && formik.errors.subtitle && (
+                      <div className='fv-plugins-message-container'>
+                        <div className='fv-help-block'>{formik.errors.subtitle}</div>
+                      </div>
+                    )}
+                  </div>
+                  <div className='col-lg-6 col-md-6 fv-row'>
+                    <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>
+                    Le sous-description de produit-en
+                    </label>
+                    <textarea
+                      className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
+                      placeholder='Le sous-description de produit-en'
+                      rows={10}
+                      name='supdescription'
+                      onChange={formik.handleChange}
+                      onBlur={formik.handleBlur}
+                      value={formik.values.supdescription}
+                    />
+                    {formik.touched.supdescription && formik.errors.supdescription && (
+                      <div className='fv-plugins-message-container'>
+                        <div className='fv-help-block'>{formik.errors.supdescription}</div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+                <div className='row mb-6'>
+                  <div className='col-lg-12 col-md-12 fv-row'>
+                    <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>
+                      Description-en
+                    </label>
+                    <QuillEditor value={description} onChange={setDescription} />
+                  </div>
+                </div>
+                <div className='row mb-6'>
+                  <div className='col-lg-12 col-md-12 fv-row'>
+                    <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>
+                      Conseil-en
+                    </label>
+                    <QuillEditor value={conseil} onChange={setConseil} />
+                  </div>
+                </div>
+                <div className='row mb-6'>
+                  <div className='col-lg-12 col-md-12 fv-row'>
+                    <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>
+                      Compositions-en
+                    </label>
+                    <QuillEditor value={composition} onChange={setComposition} />
+                  </div>
+                </div>
+
                 <div className='card-footer d-flex justify-content-end py-6 px-9'>
                   <SubmitButton isLoading={isLoading} buttonLabel='Enregistrer les modifications' />
                 </div>

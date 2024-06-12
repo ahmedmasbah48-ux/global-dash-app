@@ -36,6 +36,7 @@ const AddVariant: React.FC = () => {
   const [selectedLangage, setSelectedLangage] = useState<any>()
   const {id} = useParams()
   const [description, setDescription] = useState('')
+  const [subtitle, setSubtitle] = useState('')
   const [supdescription, setSupdescription] = useState('')
   const [composition, setComposition] = useState('')
   const [conseil, setConseil] = useState('')
@@ -85,7 +86,7 @@ const AddVariant: React.FC = () => {
 
   const options = products.map((product: any) => ({
     value: product.id,
-    label: `${product.title} | ${product.sellingPrice} DH`,
+    label: `${product.title}`,
   }))
 
   const option = langages.map((langage: any) => ({
@@ -117,7 +118,6 @@ const AddVariant: React.FC = () => {
         return
       }
 
-
       // ------- Start Images Proccesing
       setIsProcessing(true)
 
@@ -146,13 +146,14 @@ const AddVariant: React.FC = () => {
       const slug = `${slugGenerator(values.label)}`
 
       formData.append('title', values.title)
+      formData.append('subtitle', values.subtitle)
       formData.append('label', values.label)
-      formData.append('supdescription', encodeHtmlTags(supdescription))
+      formData.append('supdescription', values.supdescription)
       formData.append('description', encodeHtmlTags(description))
       formData.append('composition', encodeHtmlTags(composition))
       formData.append('conseil', encodeHtmlTags(conseil))
-      id ? formData.append('product', id) : formData.append('product', selectedProduct)
-      id ? formData.append('language ', id) : formData.append('language ', selectedLangage)
+      formData.append('product', selectedProduct)
+      formData.append('language', selectedLangage)
 
       try {
         const response = await apiRequest({
@@ -180,86 +181,11 @@ const AddVariant: React.FC = () => {
 
   return (
     <div className='card mb-5 mb-xl-10'>
-      <CardHeader target='variant' label='Ajouter Une Variante' />
+      <CardHeader target='variant' label='Ajouter Un Produit-en' />
 
       <div id='variant' className='collapse show'>
         <form onSubmit={formik.handleSubmit} noValidate className='form'>
           <div className='card-body border-top p-9'>
-            <div className='row mb-6'>
-              <div className='col-lg-6 col-md-6 fv-row'>
-                <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
-                  Name Product
-                </label>
-                <input
-                  type='text'
-                  className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                  placeholder='Name Product'
-                  {...formik.getFieldProps('title')}
-                />
-                {formik.touched.title && formik.errors.title && (
-                  <div className='fv-plugins-message-container'>
-                    <div className='fv-help-block'>{formik.errors.title}</div>
-                  </div>
-                )}
-              </div>
-
-              <div className='col-lg-3 col-md-3 fv-row'>
-                <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
-                  Label
-                </label>
-                <input
-                  type='text'
-                  className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                  placeholder='Label'
-                  {...formik.getFieldProps('label')}
-                />
-                {formik.touched.label && formik.errors.label && (
-                  <div className='fv-plugins-message-container'>
-                    <div className='fv-help-block'>{formik.errors.label}</div>
-                  </div>
-                )}
-              </div>
-
-              <div className='col-lg-6 col-md-6 fv-row'>
-                <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
-                  The product sub-description
-                </label>
-
-                <textarea
-                  className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                  placeholder='The product sub-description'
-                  {...formik.getFieldProps('supdescription')}
-                  rows={5}
-                  style={{resize: 'none'}}
-                ></textarea>
-                {formik.touched.supdescription && formik.errors.supdescription && (
-                  <div className='fv-plugins-message-container'>
-                    <div className='fv-help-block'>{formik.errors.supdescription}</div>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div className='row mb-6'>
-              <div className='col-lg-12 col-md-12 fv-row'>
-                <FormLabel value='Description' isRequired={false} />
-                <QuillEditor value={description} onChange={setDescription} />
-              </div>
-            </div>
-
-            <div className='row mb-6'>
-              <div className='col-lg-12 col-md-12 fv-row'>
-                <FormLabel value={`Usage tips`} isRequired={false} />
-                <QuillEditor value={conseil} onChange={setConseil} />
-              </div>
-            </div>
-            <div className='row mb-6'>
-              <div className='col-lg-12 col-md-12 fv-row'>
-                <FormLabel value={`Compositions`} isRequired={false} />
-                <QuillEditor value={composition} onChange={setComposition} />
-              </div>
-            </div>
-
             <div className='row mb-6'>
               <div className='row mb-6'>
                 {id ? null : (
@@ -274,18 +200,17 @@ const AddVariant: React.FC = () => {
                         className='indicator-progress fs-4 fw-bold text-primary'
                         style={{display: 'block'}}
                       >
-                        Chargement Des Produits...{' '}
+                        Loading Products...{' '}
                         <span className='spinner-border spinner-border-sm align-middle ms-2'></span>
                       </span>
                     )}
                   </div>
                 )}
-              </div>
-              <div className='row mb-6'>
+
                 {id ? null : (
-                  <div className='col-lg-6 col-md-6 fv-row'>
+                  <div className='col-lg- col-md-6 fv-row'>
                     <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
-                      Lanagage
+                      Langage
                     </label>
                     {!isLoadingLangage ? (
                       <ReactSelect options={option} onChange={handleChangeSelectlang} />
@@ -294,12 +219,104 @@ const AddVariant: React.FC = () => {
                         className='indicator-progress fs-4 fw-bold text-primary'
                         style={{display: 'block'}}
                       >
-                        Chargement Des Langages...{' '}
+                        Loading Languages...{' '}
                         <span className='spinner-border spinner-border-sm align-middle ms-2'></span>
                       </span>
                     )}
                   </div>
                 )}
+              </div>
+            </div>
+            <div className='row mb-6'>
+              <div className='col-lg-6 col-md-6 fv-row'>
+                <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
+                  Nom produit-en
+                </label>
+                <input
+                  type='text'
+                  className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
+                  placeholder='Nom de produit-en'
+                  {...formik.getFieldProps('title')}
+                />
+                {formik.touched.title && formik.errors.title && (
+                  <div className='fv-plugins-message-container'>
+                    <div className='fv-help-block'>{formik.errors.title}</div>
+                  </div>
+                )}
+              </div>
+
+              <div className='col-lg-6 col-md-3 fv-row'>
+                <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
+                  Label-en
+                </label>
+                <input
+                  type='text'
+                  className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
+                  placeholder='Label-en'
+                  {...formik.getFieldProps('label')}
+                />
+                {formik.touched.label && formik.errors.label && (
+                  <div className='fv-plugins-message-container'>
+                    <div className='fv-help-block'>{formik.errors.label}</div>
+                  </div>
+                )}
+              </div>
+
+              <div className='col-lg-6 col-md-6 fv-row'>
+                <label className='col-lg-6 col-md-6 col-form-label  fw-bold fs-6'>
+                  Sous titre du produit-en
+                </label>
+
+                <textarea
+                  className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
+                  placeholder='sous titre du produit-en'
+                  {...formik.getFieldProps('subtitle')}
+                  rows={10}
+                  style={{resize: 'none'}}
+                ></textarea>
+                {formik.touched.subtitle && formik.errors.subtitle && (
+                  <div className='fv-plugins-message-container'>
+                    <div className='fv-help-block'>{formik.errors.subtitle}</div>
+                  </div>
+                )}
+              </div>
+              <div className='col-lg-6 col-md-6 fv-row'>
+                <label className='col-lg-6 col-md-6 col-form-label  fw-bold fs-6'>
+                Le sous-description de produit-en
+                </label>
+
+                <textarea
+                  className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
+                  placeholder='Le sous-description de produit-en'
+                  {...formik.getFieldProps('supdescription')}
+                  rows={10}
+                  style={{resize: 'none'}}
+                ></textarea>
+                {formik.touched.supdescription && formik.errors.supdescription && (
+                  <div className='fv-plugins-message-container'>
+                    <div className='fv-help-block'>{formik.errors.supdescription}</div>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className='row mb-6'>
+              <div className='col-lg-12 col-md-12 fv-row'>
+                <FormLabel value='Description-en' isRequired={false} />
+                <QuillEditor value={description} onChange={setDescription} />
+              </div>
+            </div>
+
+            <div className='row mb-6'>
+              <div className='col-lg-12 col-md-12 fv-row'>
+                <FormLabel value={`Conseils d'Utilisation-en`} isRequired={false} />
+                <QuillEditor value={conseil} onChange={setConseil} />
+              </div>
+            </div>
+            <div className='row mb-6'>
+              <div className='col-lg-12 col-md-12 fv-row'>
+                <FormLabel value={`Compositions-en`} isRequired={false} />
+                <QuillEditor value={composition} onChange={setComposition} />
               </div>
             </div>
           </div>

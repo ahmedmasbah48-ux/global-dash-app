@@ -12,12 +12,17 @@ export const initProduct = {
 }
 
 export const initVariant = {
-    title : "",
-    description : "",
-    supdescription  : "",
-    composition : "",
-    label : "",
-    conseil : "",
+    title: "",
+    subtitle: "",
+    label: "",
+    supdescription: "",
+    description: "",
+    composition: "",
+    conseil: "",
+    // sellingPrice: "",
+    // purchasePriceHT: "",
+    // purchasePriceTTC:"",
+
 }
 
 export const initBlog = {
@@ -60,15 +65,14 @@ export const initUpdateAdminPassword = {
 
 export const initEmail = {
     email: "",
-    subject: "",
     message: "",
 }
 
 export const initCodePromo = {
-    name: '',
-    discount: '',
-    dateDebut: '',
-    dateFin: '',
+    label: "",
+    sellingPrice: "",
+    purchasePriceHT: "",
+    purchasePriceTTC: "",
 }
 
 export const initCategoryWeight = {

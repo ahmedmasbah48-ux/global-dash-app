@@ -1,17 +1,18 @@
 import * as Yup from 'yup'
-import {CategorieProps, CategoryWeightProps} from '../Props'
+import {CategorieProps} from '../Props'
 
 export const VariantSchema = Yup.object().shape({
+  title: Yup.string().required('Ce champ est obligatoire'),
   label: Yup.string().required('Ce champ est obligatoire'),
-  description: Yup.string()
+  subtitle: Yup.string().required('Ce champ est obligatoire'),
 });
 
 
 export const ProductSchema = (
   categories: CategorieProps[],
   subCategories: CategorieProps[],
-  categoryWeights: CategoryWeightProps[],
-  checkCategory: string
+  // categoryWeights: CategoryWeightProps[],
+  // checkCategory: string
 ) => {
   let schema = Yup.object().shape({
     title: Yup.string().required('Ce champ est obligatoire'),
@@ -33,34 +34,34 @@ export const ProductSchema = (
 
   // Conditionally add validation for categoryWeight if checkCategory is 'Cofferts'
 
-  if (checkCategory === 'Coffrets') {
-    schema = schema.concat(
-      Yup.object({
-        sellingPrice: Yup.number()
-        .required('Ce champ est obligatoire')
-        .typeError('Ce champ doit être un nombre')
-        .positive('Ce champ doit être un nombre positif'),
-      })
-    )
-  }
+  // if (checkCategory === 'Coffrets') {
+  //   schema = schema.concat(
+  //     Yup.object({
+  //       sellingPrice: Yup.number()
+  //       .required('Ce champ est obligatoire')
+  //       .typeError('Ce champ doit être un nombre')
+  //       .positive('Ce champ doit être un nombre positif'),
+  //     })
+  //   )
+  // }
 
   // Conditionally add validation for categoryWeight if checkCategory is 'Miel'
-  if (checkCategory === 'Miel') {
-    schema = schema.concat(
-      Yup.object({
-        categoryweight: Yup.string()
-          .required('Ce champ est obligatoire')
-          .oneOf(
-            categoryWeights.map((cateweight) => cateweight.id.toString()),
-            'Sélectionnez une poid valide'
-          ),
-        purchasePriceHT: Yup.number()
-          .required('Ce champ est obligatoire')
-          .typeError('Ce champ doit être un nombre')
-          .positive('Ce champ doit être un nombre positif'),
-      })
-    )
-  }
+  // if (checkCategory === 'Miel') {
+  //   schema = schema.concat(
+  //     Yup.object({
+  //       categoryweight: Yup.string()
+  //         .required('Ce champ est obligatoire')
+  //         .oneOf(
+  //           categoryWeights.map((cateweight) => cateweight.id.toString()),
+  //           'Sélectionnez une poid valide'
+  //         ),
+  //       purchasePriceHT: Yup.number()
+  //         .required('Ce champ est obligatoire')
+  //         .typeError('Ce champ doit être un nombre')
+  //         .positive('Ce champ doit être un nombre positif'),
+  //     })
+  //   )
+  // }
 
   return schema
 }
@@ -150,19 +151,23 @@ export const adminPasswordSchema = Yup.object({
 
 export const emailSchema = Yup.object().shape({
   email: Yup.string().required("L'email est obligatoire"),
-  subject: Yup.string().required('Sujet est obligatoire'),
   message: Yup.string().required('Message est obligatoire'),
 })
 
 export const codePromoSchema = Yup.object().shape({
-  name: Yup.string().required('Ce champ est obligatoire'),
-  discount: Yup.number()
-    .min(1, "La remise doit être d'au moins 1%")
-    .max(100, 'La remise ne peut pas dépasser 100%')
-    .required('Ce champ est obligatoire')
-    .typeError('Veuillez entrer un nombre valide'),
-  dateDebut: Yup.date().required('Ce champ est obligatoire'),
-  dateFin: Yup.date().required('Ce champ est obligatoire'),
+  label: Yup.string().required('Ce champ est obligatoire'),
+  sellingPrice: Yup.number()
+      //.required('Ce champ est obligatoire')
+      .typeError('Ce champ doit être un nombre')
+      .positive('Ce champ doit être un nombre positif'),
+  purchasePriceHT: Yup.number()
+      //.required('Ce champ est obligatoire')
+      .typeError('Ce champ doit être un nombre')
+      .positive('Ce champ doit être un nombre positif'),
+  purchasePriceTTC: Yup.number()
+      .required('Ce champ est obligatoire')
+      .typeError('Ce champ doit être un nombre')
+      .positive('Ce champ doit être un nombre positif'),
 })
 
 export const packSchema = (isUpdate: boolean = false) => {

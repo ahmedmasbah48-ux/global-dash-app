@@ -111,12 +111,12 @@ const ProductDetails: React.FC = () => {
                     <div className='row mb-6'>
 
                       <div className='col-lg-3 col-md-6 fv-row'>
-                        <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Prix de vente</label>
+                        <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Tx TVA</label>
                         <input
                           disabled
                           type='text'
                           className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                          placeholder='Prix de vente'
+                          placeholder='TVA'
                           name='sellingPrice'
                           value={product?.sellingPrice}
                         />
@@ -281,19 +281,6 @@ const ProductDetails: React.FC = () => {
                     </div>
 
                     <div className='row mb-6'>
-
-                      <div className='col-lg-4 col-md-4 fv-row'>
-                        <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Poid (g)</label>
-                        <input
-                          disabled
-                          type='text'
-                          className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
-                          placeholder="categoryweight"
-                          name='categoryweight'
-                          value={product?.categoryWeights[0].title}
-                        />
-                      </div>
-
                       <div className='col-lg-4 col-md-4 fv-row'>
                         <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>Categorie</label>
                         <input

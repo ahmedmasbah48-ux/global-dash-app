@@ -12,7 +12,7 @@
     "@mbs-dev/api-request": "^1.0.4",
     "@mbs-dev/quill-editor": "^1.0.0",
     "@mbs-dev/react-editor": "^1.0.2",
-    "@mbs-dev/react-helpers": "^1.0.5",
+    "@mbs-dev/react-helpers": "^1.0.8",
     "@mbs-dev/react-image-compressor": "^1.0.5",
     "@mui/material": "^5.14.5",
     "@popperjs/core": "2.11.6",

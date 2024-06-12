@@ -69,9 +69,9 @@ const EmailsList: React.FC = () => {
           <table className='table align-middle gs-0 gy-4'>
             <thead>
               <tr className='fw-bold text-muted bg-light'>
-                <th className='ps-4 min-w-125px rounded-start'>Client</th>
+                <th className='ps-4 min-w-125px rounded-start'>Nom</th>
+                <th className='ps-4 min-w-125px rounded-start'>Prenom</th>
                 <th className='ps-4 min-w-125px'>Adresse Email</th>
-                <th className='min-w-200px'>Sujet</th>
                 <th className='min-w-200px'>Message</th>
                 <th className='min-w-150px'>Date D'envoyé</th>
                 <th className='min-w-225px text-end rounded-end pe-5'>Action</th>
@@ -84,18 +84,17 @@ const EmailsList: React.FC = () => {
                     <tr key={item.id}>
                       <td>
                         <span className='text-dark fw-bold  d-block mb-1 fs-6'>
-                          {item.name}
+                          {item.nom}
                         </span>
                       </td>
-
+                      <td>
+                        <span className='text-dark fw-bold  d-block mb-1 fs-6'>
+                          {item.prenom}
+                        </span>
+                      </td>
                       <td>
                         <span className='text-dark fw-bold  d-block mb-1 fs-6'>
                           {item.email}
-                        </span>
-                      </td>
-                      <td>
-                        <span className='text-dark fw-bold  d-block mb-1 fs-6'>
-                          <TruncateText text={item.subject} maxLength={25} />
                         </span>
                       </td>
                       <td>

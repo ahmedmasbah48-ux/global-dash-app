@@ -92,11 +92,6 @@ const OfflineOrderFacture: React.FC<Order> = (({ order }) => {
                       </span>
                     </td>
 
-                    <td className='bh-t- bh-p-0'>
-                      <span className='text-dark d-block ml-13 fs-order'>
-                        {`${o.isvariant ? o.variant?.reference : 'auccun'}`}
-                      </span>
-                    </td>
 
                     <td className='bh-t-center bh-p-0'>
                       <span className='fw--bold text-dark d-block fs-5'>

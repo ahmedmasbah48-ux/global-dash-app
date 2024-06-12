@@ -27,29 +27,26 @@ export interface LanguageProps {
 
 export interface VariantProps {
     id: number,
+    title: string,
+    subtitle: string,
+    supdescription:string,
+    description: string,
+    composition: string,
+    conseil: string,
     label: string,
-    reference: string,
-    barcode: string,
-    stock: number,
-    image: string,
-    icon: string,
     createdAt: string,
     updatedAt: string,
-    slug: string,
-    disponibilite: string,
-    sellingPrice: number,
-    purchasePriceHT: number,
-    purchasePriceTTC: number,
-    video_url: string,
-    variantImages: Array<MultiImagesProps>,
     product: ProductProps,
+    langage: LanguageProps,
 }
+
 
 export interface ProductProps {
     id: number,
     title: string,
     subtitle: string,
     label:string,
+    supdescription:string,
     subdescription:string,
     description: string,
     howToUse: string,
@@ -66,7 +63,7 @@ export interface ProductProps {
     latest: string,
     sellingPrice: number,
     purchasePriceHT: number,
-    categoryWeights: CategoryWeightProps[],
+    // categoryWeights: CategoryWeightProps[],
     productImages: Array<MultiImagesProps>,
     categorie: Array<CategoriyProps>,
 }
@@ -87,14 +84,6 @@ export interface UserProps {
     roles: string[],
 }
 
-export interface CodePromoProps {
-    id: number,
-    name: string,
-    discount: number,
-    status: number,
-    dateDebut: string,
-    dateFin: string,
-}
 
 export interface PromotionProps {
     id: number,
@@ -214,6 +203,8 @@ export interface SpecialOffersProps {
 
 export interface EmailProps {
     id: number,
+    nom: string,
+    prenom:string,
     name: string,
     firstName: string,
     email: string,
@@ -245,6 +236,19 @@ export interface VariantUrlParamsProps {
     'product.categorie': string
     page: number
     itemsPerPage: number
+}
+
+
+export interface VariantUrlParams{
+    id: number
+    label: string,
+    sellingPrice: number,
+    purchasePriceHT: number,
+    purchasePriceTTC: number,
+    'product.title': string
+    page: number
+    itemsPerPage: number
+
 }
 
 export interface DefaultOptionProps {
@@ -332,11 +336,12 @@ export interface SubCategoryItemProps {
 
 export interface CodePromoProps {
     id: number
-    name: string,
-    discount: number,
-    status: number,
-    date_debut: string,
-    date_fin: string,
+    label: string,
+    sellingPrice: number,
+    purchasePriceHT: number,
+    purchasePriceTTC: number,
+    product: ProductProps,
+
 }
 
 export interface EmailDetailsModalProps {
