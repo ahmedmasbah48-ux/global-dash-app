@@ -3,8 +3,8 @@ import { OrderModalProps } from '../../helpers/Props'
 import OrderAdresseItem from '../../components/OrderAdresseItem/OrderAdresseItem'
 
 const OrderAdressesModal: React.FC<OrderModalProps> = ({ order, show, onHide }) => {
-  const facturation = order?.facturationAdresse
-  const livraison = order?.livraisonAdresse
+  // const facturation = order?.facturationAdresse
+  const livraison = order?.adress
 
   const GetAddress = ({ label, address }: any) => (
     <>
@@ -26,8 +26,8 @@ const OrderAdressesModal: React.FC<OrderModalProps> = ({ order, show, onHide }) 
         <Modal.Title className='fs-3'>Adresses De Commande</Modal.Title>
       </Modal.Header>
       <Modal.Body>
-        <GetAddress label='facturation' address={facturation} />
-        <hr className='hr-tag' />
+        {/* <GetAddress label='facturation' address={facturation} />
+        <hr className='hr-tag' /> */}
         <GetAddress label='livraison' address={livraison} />
       </Modal.Body>
     </Modal>

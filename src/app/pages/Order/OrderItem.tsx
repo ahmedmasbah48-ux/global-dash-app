@@ -57,7 +57,7 @@ const OrderItem: React.FC = () => {
                     </p>
                     <p className='bh-p-1'>
                       <span className='fw-bold bh-info-text'>Date Commande : </span>
-                      <span className='bh-info-value'>{formatDate(order?.createdAt)}</span>
+                      <span className='bh-info-value'>{formatDate(order?.updatedAt)}</span>
                     </p>
                     <p className='bh-p-1'>
                       <span className='fw-bold bh-info-text'>Methode de payemet : </span>
@@ -82,21 +82,21 @@ const OrderItem: React.FC = () => {
                     <span className='bh-info-value'>{order?.user.telephone}</span>
                   </p>
                   {
-                    order?.livraisonAdresse.email ?
+                    order?.adress.email ?
                       <p className='bh-p-2'>
                         <span className='fw-bold bh-info-text'>Email : </span>
-                        <span className='bh-info-value'>{order?.livraisonAdresse.email}</span>
+                        <span className='bh-info-value'>{order?.adress.email}</span>
                       </p>
                       :
                       ''
                   }
-                  <p className='bh-p-2'>
+                  {/* <p className='bh-p-2'>
                     <span className='fw-bold bh-info-text'>Adresses de facturation : </span>
                     <span className='bh-info-value'>{`${order?.facturationAdresse?.rueInfo}, ${order?.facturationAdresse?.ville}, ${order?.facturationAdresse?.region} | ${order?.facturationAdresse?.codepostal}`}</span>
-                  </p>
+                  </p> */}
                   <p className='bh-p-2'>
                     <span className='fw-bold bh-info-text'>Adresses de livraison : </span>
-                    <span className='bh-info-value'>{`${order?.livraisonAdresse?.rueInfo}, ${order?.livraisonAdresse?.ville}, ${order?.livraisonAdresse?.region} | ${order?.livraisonAdresse?.codepostal}`}</span>
+                    <span className='bh-info-value'>{`${order?.adress?.rueInfo}, ${order?.adress?.ville}, ${order?.adress?.region} | ${order?.adress?.codepostal}`}</span>
                   </p>
                 </div>
               </div>

@@ -98,7 +98,7 @@ const MixedWidget11: React.FC<Props> = ({ className, chartColor, chartHeight }) 
             <span className='fw-bold text-gray-800 d-block fs-3'>Vente</span>
             {/* <span className='text-gray-400 fw-semibold'>Oct 8 - Oct 26 2021</span> */}
           </div>
-          <div className={`fw-bold fs-3 text-${chartColor}`}>Ventes du jour: <span className='text-info'>{todaySalles === null || todaySalles === 0 ? todaySalles : parseFloat(todaySalles).toFixed(2)} DH</span></div>
+          <div className={`fw-bold fs-3 text-${chartColor}`}>Ventes du jour: <span className='text-info'>{todaySalles === null || todaySalles === 0 ? todaySalles : parseFloat(todaySalles).toFixed(2)} €</span></div>
         </div>
         {/* end::Hidden */}
 
@@ -190,7 +190,7 @@ const chartOptions = (chartColor: string, chartHeight: string, monthlySalles: an
     yaxis: {
       labels: {
         formatter: function (value: any) {
-          return value === null || value === 0 ? value : parseFloat(value).toFixed(2) + '  DH'
+          return value === null || value === 0 ? value : parseFloat(value).toFixed(2) + '  €'
         },
         style: {
           colors: labelColor,
@@ -201,7 +201,7 @@ const chartOptions = (chartColor: string, chartHeight: string, monthlySalles: an
     tooltip: {
       y: {
         formatter: function (value: any) {
-          return value === null || value === 0 ? value : parseFloat(value).toFixed(2) + '  DH'
+          return value === null || value === 0 ? value : parseFloat(value).toFixed(2) + '  €'
         },
       },
     },

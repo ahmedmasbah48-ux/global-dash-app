@@ -140,13 +140,13 @@ export interface OrderItemsProps {
     quantity: number
     price: number
     itemtype: string
-    isvariant: boolean
+    isvariant: string
 }
 
 export interface OrderProps {
     id: number,
-    facturationAdresse: AdresseProps,
-    livraisonAdresse: AdresseProps,
+    // facturationAdresse: AdresseProps,
+    adress: AdresseProps,
     totalPrice: number,
     itemsQuantity: string,
     orderNote: string,
@@ -154,6 +154,7 @@ export interface OrderProps {
     paymentStatus: string,
     orderStatus: string,
     createdAt: string,
+    updatedAt: string ,
     reference: string,
     user: UserProps,
     product?: ProductProps
@@ -295,6 +296,7 @@ export interface OfflineOrderProps {
     paymentMethod: string
     paymentStatus: string
     createdAt: string
+    updatedAt: string
     offlineOrderItems: OrderItemsProps[]
 }
 

@@ -1,4 +1,4 @@
-import {ChangeEvent, useEffect, useRef, useState} from 'react'
+import {ChangeEvent, useEffect, useRef, useState, useMemo} from 'react'
 import {useFormik} from 'formik'
 import {FormLabel, apiUrl, processAndAppendImage} from '../../helpers/Helpers'
 import {
@@ -17,6 +17,7 @@ import ReactSelect from '../../components/ReactSelect'
 import useApiRequest from '@mbs-dev/api-request'
 import QuillEditor from '@mbs-dev/quill-editor'
 import CardHeader from '../../components/CardHeader'
+import ReactEditor, {config} from '@mbs-dev/react-editor'
 
 const AddVariant: React.FC = () => {
   const [isloading, setIsLoading] = useState(false)
@@ -40,6 +41,7 @@ const AddVariant: React.FC = () => {
   const [supdescription, setSupdescription] = useState('')
   const [composition, setComposition] = useState('')
   const [conseil, setConseil] = useState('')
+  const editorConfig = useMemo(() => config(false), [])
 
   // ---------- Get Products Start
   const fetchProductsData = async () => {
@@ -230,7 +232,7 @@ const AddVariant: React.FC = () => {
             <div className='row mb-6'>
               <div className='col-lg-6 col-md-6 fv-row'>
                 <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
-                  Nom produit-en
+                  Nom produit
                 </label>
                 <input
                   type='text'
@@ -247,7 +249,7 @@ const AddVariant: React.FC = () => {
 
               <div className='col-lg-6 col-md-3 fv-row'>
                 <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
-                  Label-en
+                  Label
                 </label>
                 <input
                   type='text'
@@ -264,7 +266,7 @@ const AddVariant: React.FC = () => {
 
               <div className='col-lg-6 col-md-6 fv-row'>
                 <label className='col-lg-6 col-md-6 col-form-label  fw-bold fs-6'>
-                  Sous titre du produit-en
+                  Sous titre du produit
                 </label>
 
                 <textarea
@@ -282,7 +284,7 @@ const AddVariant: React.FC = () => {
               </div>
               <div className='col-lg-6 col-md-6 fv-row'>
                 <label className='col-lg-6 col-md-6 col-form-label  fw-bold fs-6'>
-                Le sous-description de produit-en
+                  Le sous-description de produit
                 </label>
 
                 <textarea
@@ -299,26 +301,39 @@ const AddVariant: React.FC = () => {
                 )}
               </div>
             </div>
-
             <div className='row mb-6'>
               <div className='col-lg-12 col-md-12 fv-row'>
-                <FormLabel value='Description-en' isRequired={false} />
-                <QuillEditor value={description} onChange={setDescription} />
+                <FormLabel value='Description' isRequired={false} />
+                <ReactEditor
+                  config={editorConfig}
+                  value={description}
+                  onChange={(desc: any) => setDescription(desc)}
+                />
               </div>
             </div>
 
             <div className='row mb-6'>
               <div className='col-lg-12 col-md-12 fv-row'>
-                <FormLabel value={`Conseils d'Utilisation-en`} isRequired={false} />
-                <QuillEditor value={conseil} onChange={setConseil} />
+                <FormLabel value={`Conseils d'Utilisation`} isRequired={false} />
+                <ReactEditor
+                  config={editorConfig}
+                  value={conseil}
+                  onChange={(con: any) => setConseil(con)}
+                />
               </div>
             </div>
+
             <div className='row mb-6'>
               <div className='col-lg-12 col-md-12 fv-row'>
-                <FormLabel value={`Compositions-en`} isRequired={false} />
-                <QuillEditor value={composition} onChange={setComposition} />
+                <FormLabel value={`Compositions`} isRequired={false} />
+                <ReactEditor
+                  config={editorConfig}
+                  value={composition}
+                  onChange={(com: any) => setComposition(com)}
+                />
               </div>
             </div>
+
           </div>
           <div className='card-footer d-flex justify-content-end py-6 px-9'>
             <SubmitButton isLoading={isloading} buttonLabel='Enregistrer les modifications' />

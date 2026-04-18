@@ -175,7 +175,7 @@ const OrderList: React.FC = () => {
         params.orderStatus = status
       }
       if (orderDate !== '') {
-        params.createdAt = orderDate
+        params.updatedAt = orderDate
       }
       if (reference !== '') {
         params.reference = reference
@@ -444,7 +444,7 @@ const OrderList: React.FC = () => {
               <thead>
                 <tr className='fw-bold text-muted bg-light'>
                   <th className='ps-4 min-w-200px rounded-start'>Client</th>
-                  <th className='ps-4 min-w-100px rounded-start'>N° Commande</th>
+                  {/* <th className='ps-4 min-w-100px rounded-start'>N° Commande</th> */}
                   <th className='min-w-100px'>Date De Commande</th>
                   <th className='min-w-100px'>Nombre Des Articles</th>
                   <th className='ps-4 min-w-125px'>Prix Total</th>
@@ -464,15 +464,15 @@ const OrderList: React.FC = () => {
                         </span>
                       </td>
 
-                      <td>
+                      {/* <td>
                         <span className='text-dark fw-bold  d-block mb-1 fs-6'>
                           {item.reference}
                         </span>
-                      </td>
+                      </td> */}
 
                       <td>
                         <span className='text-dark fw-bold  d-block mb-1 fs-6'>
-                          {formatDate(item.createdAt)}
+                          {formatDate(item.updatedAt)}
                         </span>
                       </td>
 

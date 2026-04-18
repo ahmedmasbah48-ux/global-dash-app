@@ -1,9 +1,10 @@
-import {ChangeEvent, useEffect, useRef, useState} from 'react'
+import {ChangeEvent, useEffect, useRef, useState, useMemo} from 'react'
 import {useFormik} from 'formik'
 import {useParams} from 'react-router-dom'
 import {AxiosRequestHeaders} from 'axios'
 import Select from 'react-select'
 import makeAnimated from 'react-select/animated'
+import ReactEditor, {config} from '@mbs-dev/react-editor'
 
 import {
   VMultiImgUrl,
@@ -12,7 +13,7 @@ import {
   variantImgUrl,
   processAndAppendImage,
 } from '../../helpers/Helpers'
-import {DefaultOptionProps,ProductProps,VariantProps,LanguageProps} from '../../helpers/Props'
+import {DefaultOptionProps, ProductProps, VariantProps, LanguageProps} from '../../helpers/Props'
 import {
   deleteNotify,
   frCustomeErrorNotify,
@@ -74,7 +75,7 @@ const UpdateVariant: React.FC = () => {
   const [selectedLangage, setSelectedLangage] = useState<any>()
   const [isChang, setIsChang] = useState(false)
   const animatedComponent = makeAnimated()
-
+  const editorConfig = useMemo(() => config(false), [])
 
   // Fetch Products
   const fetchProductsData = async () => {
@@ -88,8 +89,6 @@ const UpdateVariant: React.FC = () => {
       if (response.status === 200) {
         setProducts(response.data)
       }
-
-
     } catch {
       frCustomeErrorNotify()
     } finally {
@@ -101,7 +100,6 @@ const UpdateVariant: React.FC = () => {
     fetchProductsData()
   }, [])
 
-  
   const fetchLangageData = async () => {
     try {
       setIsLoadingLangage(true)
@@ -159,8 +157,7 @@ const UpdateVariant: React.FC = () => {
         setDefaultOptio({
           value: `api/languages/${langage.id}`,
           label: langage.label,
-        }) 
-
+        })
 
         setDescription(data.description ? decodeHtmlTags(data.description) : '')
         setConseil(data.conseil ? decodeHtmlTags(data.conseil) : '')
@@ -275,53 +272,57 @@ const UpdateVariant: React.FC = () => {
             <form onSubmit={formik.handleSubmit} noValidate className='form'>
               <div className='card-body border-top p-9'>
                 <div className='row mb-6'>
-                <div className='row mb-6'>
-                  <div className='col-lg-6 col-md-6 fv-row'>
-                    <label className='col-lg-8 col-md-8 col-form-label fw-bold fs-6'>Produit</label>
-                    {isLoadingProduct ? (
-                      <span
-                        className='indicator-progress fs-4 fw-bold text-primary'
-                        style={{display: 'block'}}
-                      >
-                        Chargement Des Produits...{' '}
-                        <span className='spinner-border spinner-border-sm align-middle ms-2'></span>
-                      </span>
-                    ) : (
-                      <Select
-                        closeMenuOnSelect
-                        components={animatedComponents}
-                        isMulti={false}
-                        defaultValue={defaultOption}
-                        options={options}
-                        onChange={handleChangeSelect}
-                      />
-                    )}
+                  <div className='row mb-6'>
+                    <div className='col-lg-6 col-md-6 fv-row'>
+                      <label className='col-lg-8 col-md-8 col-form-label fw-bold fs-6'>
+                        Produit
+                      </label>
+                      {isLoadingProduct ? (
+                        <span
+                          className='indicator-progress fs-4 fw-bold text-primary'
+                          style={{display: 'block'}}
+                        >
+                          Chargement Des Produits...{' '}
+                          <span className='spinner-border spinner-border-sm align-middle ms-2'></span>
+                        </span>
+                      ) : (
+                        <Select
+                          closeMenuOnSelect
+                          components={animatedComponents}
+                          isMulti={false}
+                          defaultValue={defaultOption}
+                          options={options}
+                          onChange={handleChangeSelect}
+                        />
+                      )}
+                    </div>
+                    <div className='col-lg-6 col-md-6 fv-row'>
+                      <label className='col-lg-8 col-md-8 col-form-label fw-bold fs-6'>
+                        Langage
+                      </label>
+                      {isLoadingLangage ? (
+                        <span
+                          className='indicator-progress fs-4 fw-bold text-primary'
+                          style={{display: 'block'}}
+                        >
+                          Chargement Des Langages...{' '}
+                          <span className='spinner-border spinner-border-sm align-middle ms-2'></span>
+                        </span>
+                      ) : (
+                        <Select
+                          closeMenuOnSelect
+                          components={animatedComponent}
+                          isMulti={false}
+                          defaultValue={defaultOptio}
+                          options={option}
+                          onChange={handleChangeSelectlang}
+                        />
+                      )}
+                    </div>
                   </div>
-                  <div className='col-lg-6 col-md-6 fv-row'>
-                    <label className='col-lg-8 col-md-8 col-form-label fw-bold fs-6'>Langage</label>
-                    {isLoadingLangage ? (
-                      <span
-                        className='indicator-progress fs-4 fw-bold text-primary'
-                        style={{display: 'block'}}
-                      >
-                        Chargement Des Langages...{' '}
-                        <span className='spinner-border spinner-border-sm align-middle ms-2'></span>
-                      </span>
-                    ) : (
-                      <Select
-                        closeMenuOnSelect
-                        components={animatedComponent}
-                        isMulti={false}
-                        defaultValue={defaultOptio}
-                        options={option}
-                        onChange={handleChangeSelectlang}
-                      />
-                    )}
-                  </div>
-                </div>
                   <div className='col-lg-6 col-md-4 fv-row'>
                     <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
-                    Nom produit-en
+                      Nom produit
                     </label>
                     <input
                       type='text'
@@ -340,7 +341,7 @@ const UpdateVariant: React.FC = () => {
                   </div>
                   <div className='col-lg-6 col-md-4 fv-row'>
                     <label className='col-lg-6 col-md-6 col-form-label required fw-bold fs-6'>
-                      Label-en
+                      Label
                     </label>
                     <input
                       type='text'
@@ -360,7 +361,7 @@ const UpdateVariant: React.FC = () => {
 
                   <div className='col-lg-6 col-md-6 fv-row'>
                     <label className='col-lg-6 col-md-6 col-form-label  fw-bold fs-6'>
-                      Sous titre du produit-en
+                      Sous titre du produit
                     </label>
 
                     <textarea
@@ -378,7 +379,7 @@ const UpdateVariant: React.FC = () => {
                   </div>
                   <div className='col-lg-6 col-md-6 fv-row'>
                     <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>
-                    Le sous-description de produit-en
+                      Le sous-description de produit
                     </label>
                     <textarea
                       className='form-control form-control-lg form-control-solid mb-3 mb-lg-0'
@@ -399,25 +400,37 @@ const UpdateVariant: React.FC = () => {
                 <div className='row mb-6'>
                   <div className='col-lg-12 col-md-12 fv-row'>
                     <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>
-                      Description-en
+                      Description
                     </label>
-                    <QuillEditor value={description} onChange={setDescription} />
+                    <ReactEditor
+                      config={editorConfig}
+                      value={description}
+                      onChange={(desc: any) => setDescription(desc)}
+                    />
                   </div>
                 </div>
                 <div className='row mb-6'>
                   <div className='col-lg-12 col-md-12 fv-row'>
                     <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>
-                      Conseil-en
+                      Conseil
                     </label>
-                    <QuillEditor value={conseil} onChange={setConseil} />
+                    <ReactEditor
+                      config={editorConfig}
+                      value={conseil}
+                      onChange={(con: any) => setConseil(con)}
+                    />
                   </div>
                 </div>
                 <div className='row mb-6'>
                   <div className='col-lg-12 col-md-12 fv-row'>
                     <label className='col-lg-6 col-md-6 col-form-label fw-bold fs-6'>
-                      Compositions-en
+                      Compositions
                     </label>
-                    <QuillEditor value={composition} onChange={setComposition} />
+                    <ReactEditor
+                      config={editorConfig}
+                      value={composition}
+                      onChange={(com: any) => setComposition(com)}
+                    />
                   </div>
                 </div>
 

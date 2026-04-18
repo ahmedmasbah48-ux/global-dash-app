@@ -48,7 +48,7 @@ const ListsWidget6: React.FC<Props> = ({ className }) => {
                 <span className='fw-bold text-gray-800 text-hover-primary fs-6'>
                   {todaySalle.title}
                 </span>
-                <span className='fw-bold text-info py-1'>{todaySalle.totalPrice === null || todaySalle.totalPrice === 0 ? todaySalle.totalPrice : parseFloat(todaySalle.totalPrice).toFixed(2)} DH</span>
+                <span className='fw-bold text-info py-1'>{todaySalle.totalPrice === null || todaySalle.totalPrice === 0 ? todaySalle.totalPrice : parseFloat(todaySalle.totalPrice).toFixed(2)} €</span>
               </div>
               <div className='progress h-8px w-100'>
                 <div

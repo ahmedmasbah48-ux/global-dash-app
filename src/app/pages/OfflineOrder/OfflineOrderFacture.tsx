@@ -27,13 +27,13 @@ const OfflineOrderFacture: React.FC<Order> = (({ order }) => {
               <div className={`col-6 d-flex bh-justify-content-end align-items-`}>
                 <div className="bh-order-info">
                   <div className={`bh-cmd-info mb-5`}>
-                    <p className='bh-p-1'>
+                    {/* <p className='bh-p-1'>
                       <span className='fw-bold bh-info-text'>Numero de commande : </span>
                       <span className='bh-info-value'>{order?.reference} </span>
-                    </p>
+                    </p> */}
                     <p className='bh-p-1'>
                       <span className='fw-bold bh-info-text'>Date Commande : </span>
-                      <span className='bh-info-value'>{formatDate(order?.createdAt)}</span>
+                      <span className='bh-info-value'>{formatDate(order?.updatedAt)}</span>
                     </p>
                   </div>
 
@@ -75,8 +75,7 @@ const OfflineOrderFacture: React.FC<Order> = (({ order }) => {
               <thead>
                 <tr className='fw-bold text-muted bg-light'>
                   <th className='ps-4  rounded-star tb-radius bh-t-dark'>Nom Produit / Pack</th>
-                  <th className='ps-4  rounded-star tb-radius bh-t-dark'>Reference</th>
-                  <th className='bh-t-center bh-t-dark'>Quantité</th>
+                  <th className='ps-4  rounded-star tb-radius bh-t-dark'>Quantité</th>
                   <th className='ps-4 bh-txt-end bh-t-dark min-with-th-pu'>Prix Unitaire</th>
                   <th className='pl-0  bh-txt-end bh-t-dark total-min-w'>Total</th>
                 </tr>

@@ -1,9 +1,8 @@
-import { Modal } from 'react-bootstrap'
-import { uploadUrl, variantIconUrl } from '../../helpers/Helpers'
-import { OfflineOrderModalProps } from '../../helpers/Props'
+import { Modal } from 'react-bootstrap';
+import { uploadUrl, variantIconUrl } from '../../helpers/Helpers';
+import { OfflineOrderModalProps } from '../../helpers/Props';
 
 const OrderDetailsModal: React.FC<OfflineOrderModalProps> = ({ order, show, onHide }) => {
-
   return (
     <Modal show={show} onHide={onHide} centered dialogClassName='order-adresse-modal'>
       <Modal.Header closeButton>
@@ -21,59 +20,63 @@ const OrderDetailsModal: React.FC<OfflineOrderModalProps> = ({ order, show, onHi
               </tr>
             </thead>
             <tbody>
-              {
-                order?.offlineOrderItems.map((o: any, index: number) => (
-                  <tr key={index}>
-                    <td>
+              {order?.offlineOrderItems.map((o: any, index: number) => (
+                <tr key={index}>
+                  <td>
+                    <div className='d-flex align-items-center'>
+                      <div className='symbol symbol-50px'>
+                        <img
+                          src={`${uploadUrl}/${
+                            o.product
+                              ? `product_images/${o.product?.image}`
+                              : `pack_images/${o.pack?.image}`
+                          }`}
+                          className='h-70px w-100px h-lg-70px of-scale'
+                          alt=''
+                        />
+                      </div>
+                    </div>
+                  </td>
+                  <td>
+                    <span className='text-dark fw-bold d-block mb-1 fs-6'>
+                      {`${o.product ? o.product?.title : o.pack?.title}`}
+                    </span>
+                    {o.isvariant ? (
                       <div className='d-flex align-items-center'>
-                        <div className='symbol symbol-50px'>
-                          <img
-                            src={`${uploadUrl}/${o.product
-                              ?
-                              `product_images/${o.product?.image}`
-                              :
-                              `pack_images/${o.pack?.image}`}`}
-                            className='h-70px w-100px h-lg-70px of-scale'
-                            alt=''
-                          />
+                        <div
+                          className={`subvariant-image-content mx-1 d-flex-center c-pointer selected-border`}
+                        >
+                          <div className='subvariant-image d-flex-center'>
+                            <img
+                              src={`${variantIconUrl}/${o.variant.icon}`}
+                              alt={o.variant.label}
+                              className='variant-img'
+                            />
+                          </div>
+                        </div>
+                        <div className='subvariant-title pt-1 text-info fw-bold'>
+                          {`${o.variant.reference} ${o.variant.label}`}
                         </div>
                       </div>
-                    </td>
-                    <td>
-                      <span className='text-dark fw-bold d-block mb-1 fs-6'>
-                        {`${o.product ? o.product?.title : o.pack?.title}`}
-                      </span>
-                      {o.isvariant ?
-                        <div className="d-flex alight-items-center">
-                          <div className={`subvariant-image-content mx-1 d-flex-center c-pointer selected-border`} >
-                            <div className="subvariant-image d-flex-center">
-                              <img src={`${variantIconUrl}/${o.variant.icon}`} alt={o.variant.label} className='variant-img' />
-                            </div>
-                          </div>
-                          <div className="subvariant-title pt-1 text-info fw-bold">
-                            {`${o.variant.reference} ${o.variant.label}`}
-                          </div>
-                        </div>
-                        :
-                        null
-                      }
-                    </td>
-
-                    <td>
-                      <span className='text-dark fw-bold d-block mb-1 fs-6'>
-                        <span className="text-info">{o.quantity}</span> {`${o.product ? 'Produit' : 'Pack'}`}
-                      </span>
-                    </td>
-
-                    <td>
-                      <span className='text-dark fw-bold d-block mb-1 fs-6'>
-                        <span className="text-info">{o.price}</span> DH
-                      </span>
-                    </td>
-
-                  </tr>
-                ))
-              }
+                    ) : null}
+                  </td>
+                  <td>
+                    <span className='text-dark fw-bold d-block mb-1 fs-6'>
+                      <span className='text-info'>{o.quantity}</span>{' '}
+                      {`${o.product ? 'Produit' : 'Pack'}`}
+                    </span>
+                  </td>
+                  <td>
+                    {o.isvariant && o.variant && (
+                      <div>
+                        <span className='text-dark fw-bold d-block mb-1 fs-6'>
+                          <span className='text-info'>{o.variant.sellingPrice}</span> €
+                        </span>
+                      </div>
+                    )}
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
@@ -82,28 +85,25 @@ const OrderDetailsModal: React.FC<OfflineOrderModalProps> = ({ order, show, onHi
 
         <h3 className='text-info mb-5'>Autre Informations :</h3>
 
-        <div className="content">
-          <p><span className='ms-5 fs-4 min-w-150px d-inline-block'>Methode de payemet :</span> <span className='fs-5 fw-bold'>{`${order?.paymentMethod === 'livraison' ? 'À la livraison' : 'Par Carte bancaire'}`}</span></p>
-          <p><span className='ms-5 fs-4 min-w-150px d-inline-block'>Reference :</span> <span className='fs-5 fw-bold'>{`${order?.reference}`}</span></p>
-          {order?.orderNote &&
-            (
-              <>
-                <p>
-                  <span className='ms-5 fs-4 min-w-150px d-inline-block'>
-                    Remarque :
-                  </span>
-                </p>
-                <p className='fs-5 fw-bold ms-5'>
-                  {`${order?.orderNote}`}
-                </p>
-              </>
-            )
-          }
+        <div className='content'>
+          <p>
+            <span className='ms-5 fs-4 min-w-150px d-inline-block'>Methode de payemet :</span>{' '}
+            <span className='fs-5 fw-bold'>{`${
+              order?.paymentMethod === 'livraison' ? 'À la livraison' : 'Par Carte bancaire'
+            }`}</span>
+          </p>
+          {order?.orderNote && (
+            <>
+              <p>
+                <span className='ms-5 fs-4 min-w-150px d-inline-block'>Remarque :</span>
+              </p>
+              <p className='fs-5 fw-bold ms-5'>{`${order?.orderNote}`}</p>
+            </>
+          )}
         </div>
-
       </Modal.Body>
     </Modal>
-  )
-}
+  );
+};
 
-export default OrderDetailsModal
+export default OrderDetailsModal;

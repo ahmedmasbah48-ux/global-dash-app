@@ -69,7 +69,7 @@ const DashboardPage = () => {
                 color='body-white'
                 iconColor='dark'
                 title='Revenus Quotidiens'
-                description={`${todaySalles === null || todaySalles === 0 ? todaySalles : parseFloat(todaySalles).toFixed(2)} DH`}
+                description={`${todaySalles === null || todaySalles === 0 ? todaySalles : parseFloat(todaySalles).toFixed(2)} €`}
                 titleColor='gray-900'
                 descriptionColor='dark'
               />
@@ -108,7 +108,7 @@ const DashboardPage = () => {
                 color='dark'
                 iconColor='gray-100'
                 title='Revenus Annuels'
-                description={`${AnnualSalles === null || AnnualSalles === 0 ? AnnualSalles : parseFloat(AnnualSalles).toFixed(2)} DH`}
+                description={`${AnnualSalles === null || AnnualSalles === 0 ? AnnualSalles : parseFloat(AnnualSalles).toFixed(2)} €`}
                 titleColor='gray-100'
                 descriptionColor='gray-100'
               />

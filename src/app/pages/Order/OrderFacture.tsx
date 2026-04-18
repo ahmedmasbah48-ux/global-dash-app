@@ -1,54 +1,59 @@
-import { toAbsoluteUrl } from '../../../_metronic/helpers'
-import { formatDate, formatPrice } from '@mbs-dev/react-helpers'
-import { OrderItemsProps, OrderProps } from '../../helpers/Props'
+import {toAbsoluteUrl} from '../../../_metronic/helpers'
+import {formatDate, formatPrice} from '@mbs-dev/react-helpers'
+import {OrderItemsProps, OrderProps} from '../../helpers/Props'
 
 import './OrderItem.css'
 interface Order {
   order: OrderProps
 }
 
-const OrderFacture: React.FC<Order> = (({ order }) => {
-
+const OrderFacture: React.FC<Order> = ({order}) => {
   return (
-    <div className="bh-container d-flexbh-justify-content-center">
+    <div className='bh-container d-flexbh-justify-content-center'>
       <div className={`card bh-card hbcontainer d-flex bh-justify-content-center `}>
-        <div className={`bh-card-header border-0 pt-5 ${order?.paymentMethod === 'carte' ? 'bh-card-header-p2' : 'bh-card-header-p1'}`}>
+        <div
+          className={`bh-card-header border-0 pt-5 ${
+            order?.paymentMethod === 'carte' ? 'bh-card-header-p2' : 'bh-card-header-p1'
+          }`}
+        >
           <span className='card-title align-items-start flex-column'>
             <span className='card-label fw-bold fs-2 mb-1'>Bon De Commmande</span>
           </span>
         </div>
         <div className='card-body py-3'>
-          <div className="hbcontainer">
-
-            <div className="row bh-m-row">
-              <div className="bh-col-1 col-6 bh-logo-container">
-                <img src={toAbsoluteUrl('/media/logos/global-dash-logo.png')} alt='' className='bh-logo' />
+          <div className='hbcontainer'>
+            <div className='row bh-m-row'>
+              <div className='bh-col-1 col-6 bh-logo-container'>
+                <img
+                  src={toAbsoluteUrl('/media/logos/global-dash-logo.png')}
+                  alt=''
+                  className='bh-logo'
+                />
               </div>
               <div className={`col-6 d-flex bh-justify-content-end align-items-`}>
-                <div className="bh-order-info">
-                  <div className={`bh-cmd-info mb-5 ${order?.paymentMethod === 'carte' ? '' : 'bh-cmd-info-p'}`}>
+                <div className='bh-order-info'>
+                  <div className={`bh-cmd-info mb-5 ${order?.paymentMethod === 'card'}`}>
                     <p className='bh-p-1'>
                       <span className='fw-bold bh-info-text'>Numero de commande : </span>
-                      <span className='bh-info-value'>{order?.reference} </span>
+                      <span className='bh-info-value'>{order?.id} </span>
                     </p>
                     <p className='bh-p-1'>
                       <span className='fw-bold bh-info-text'>Date Commande : </span>
-                      <span className='bh-info-value'>{formatDate(order?.createdAt)}</span>
+                      <span className='bh-info-value'>{formatDate(order?.updatedAt)}</span>
                     </p>
                     <p className='bh-p-1'>
                       <span className='fw-bold bh-info-text'>Methode de payemet : </span>
-                      <span className='bh-info-value'>{order?.paymentMethod === 'carte' ? 'Par Carte bancaire' : 'À la livraison'}</span>
+                      <span className='bh-info-value'>{order?.paymentMethod === 'card'}</span>
                     </p>
                   </div>
-
                 </div>
               </div>
             </div>
 
-            <div className="row row-user">
+            <div className='row row-user'>
               <hr className='hrtag' />
-              <div className="col-12  bh-m-client ">
-                <div className="bh-user-info mt-">
+              <div className='col-12  bh-m-client '>
+                <div className='bh-user-info mt-'>
                   {/* <p className='fw-bold bh-user-info-client'><span>Client :</span></p> */}
                   <p className='bh-p-2'>
                     <span className='fw-bold bh-info-text'>Nom : </span>
@@ -58,29 +63,25 @@ const OrderFacture: React.FC<Order> = (({ order }) => {
                     <span className='fw-bold bh-info-text'>Telephone : </span>
                     <span className='bh-info-value'>{order?.user.telephone}</span>
                   </p>
-                  {
-                    order?.livraisonAdresse.email ?
-                      <p className='bh-p-2'>
-                        <span className='fw-bold bh-info-text'>Email : </span>
-                        <span className='bh-info-value'>{order?.livraisonAdresse.email}</span>
-                      </p>
-                      :
-                      ''
-                  }
-                  <p className='bh-p-2'>
+                  {order?.adress.email ? (
+                    <p className='bh-p-2'>
+                      <span className='fw-bold bh-info-text'>Email : </span>
+                      <span className='bh-info-value'>{order?.adress.email}</span>
+                    </p>
+                  ) : (
+                    ''
+                  )}
+                  {/* <p className='bh-p-2'>
                     <span className='fw-bold bh-info-text'>Adresses de facturation : </span>
                     <span className='bh-info-value'>{`${order?.facturationAdresse?.rueInfo}, ${order?.facturationAdresse?.ville}, ${order?.facturationAdresse?.region} | ${order?.facturationAdresse?.codepostal}`}</span>
-                  </p>
+                  </p> */}
                   <p className='bh-p-2'>
                     <span className='fw-bold bh-info-text'>Adresses de livraison : </span>
-                    <span className='bh-info-value'>{`${order?.livraisonAdresse?.rueInfo}, ${order?.livraisonAdresse?.ville}, ${order?.livraisonAdresse?.region} | ${order?.livraisonAdresse?.codepostal}`}</span>
+                    <span className='bh-info-value'>{`${order?.adress?.rueInfo}, ${order?.adress?.pays}, ${order?.adress?.ville} | ${order?.adress?.codepostal}`}</span>
                   </p>
                 </div>
               </div>
-
             </div>
-
-
           </div>
           {/* end container */}
           {/* <hr className='hrtag' /> */}
@@ -90,7 +91,7 @@ const OrderFacture: React.FC<Order> = (({ order }) => {
                 <tr className='fw-bold text-muted bg-light'>
                   {/* <th className='ps-4  rounded-star tb-radius bh-t-dark'>Image</th> */}
                   <th className='ps-4  rounded-star tb-radius bh-t-dark'>Nom Produit / Pack</th>
-                  <th className='ps-4  rounded-star tb-radius bh-t-dark'>Reference</th>
+                  <th className='ps-4  rounded-star tb-radius bh-t-dark'>Variant</th>
                   <th className='bh-t-center bh-t-dark'>Quantité</th>
                   <th className='ps-4 bh-txt-end bh-t-dark min-with-th-pu'>Prix Unitaire</th>
                   <th className='pl-0  bh-txt-end bh-t-dark total-min-w'>Total</th>
@@ -99,24 +100,19 @@ const OrderFacture: React.FC<Order> = (({ order }) => {
               <tbody>
                 {order?.orderItems.map((o: OrderItemsProps, index: number) => (
                   <tr key={o.id} className='item-row'>
-
                     <td className={`bh-p-0`}>
                       <span className='text-dark d-block ml-13 fs-order'>
-                        {`${o.product ? o.product?.title : o.pack?.title} - `}
-                        {o.isvariant ? `${o.variant.label}` : null}
+                        {`${o.product ? o.product?.title : o.pack?.title}  `}
+                      </span>
+                    </td>
+                    <td className='bh-t-center bh-p-0'>
+                      <span className='fw--bold text-dark d-block fs-5'>
+                        {o.isvariant ? `${o.isvariant}g` : 'coffret'}
                       </span>
                     </td>
 
-                    {/* <td className='bh-t- bh-p-0'>
-                      <span className='text-dark d-block ml-13 fs-order'>
-                        {`${o.isvariant ? o.variant?.reference : 'auccun'}`}
-                      </span>
-                    </td> */}
-
                     <td className='bh-t-center bh-p-0'>
-                      <span className='fw--bold text-dark d-block fs-5'>
-                        {o.quantity}
-                      </span>
+                      <span className='fw--bold text-dark d-block fs-5'>{o.quantity}</span>
                     </td>
 
                     <td className='bh-t-end hbp-0 item-td'>
@@ -130,70 +126,59 @@ const OrderFacture: React.FC<Order> = (({ order }) => {
                         {formatPrice(String(o.price * o.quantity))}
                       </span>
                     </td>
-
                   </tr>
-                ))
-                }
+                ))}
               </tbody>
             </table>
           </div>
 
-
-          <div className="hr-container">
-            <div className="row">
+          <div className='hr-container'>
+            <div className='row'>
               <hr className='hrtag' />
 
-              <div className="col-12 d-flex bh-justify-content-end">
-                <p className='p-w'>
-                  <span className='fwbold bh-price-text'>Total : </span>
-                  <span className='bh-price-value fw-bold'>{formatPrice(String(order?.totalPrice))} MAD</span>
-                </p>
-              </div>
-
-              <div className="col-12 d-flex bh-justify-content-end">
+              <div className='col-12 d-flex bh-justify-content-end'>
                 <p className='p-w'>
                   <span className='fwbold bh-price-text'>Frait de livraison : </span>
-                  <span className='bh-price-value fw-bold'>{Number(order?.totalPrice) > 300 ? 'Gratuit' : '50 MAD'}</span>
+                  <span className='bh-price-value fw-bold'>
+                    {Number(order?.delivery.pricelivery)}€
+                  </span>
                 </p>
               </div>
 
-              <div className="col-12 d-flex bh-justify-content-end">
-                <p className='p-w bh-total-price-p'>
-                  <span className='fwbold bh-total-price'>Total à payer  : </span>
-                  <span className='bh-price-value fw-bold'>{Number(order?.totalPrice) > 300 ? formatPrice(String(order?.totalPrice)) : formatPrice(String(order?.totalPrice + 50))} MAD</span>
+              <div className='col-12 d-flex bh-justify-content-end'>
+                <p className='p-w'>
+                  <span className='fwbold bh-price-text'>Total : </span>
+                  <span className='bh-price-value fw-bold'>
+                    {formatPrice(String(order?.totalPrice))}€
+                  </span>
                 </p>
               </div>
-
-
             </div>
 
-            {order?.orderNote ?
-              <div className="row bh-mt-6">
-                <div className="col-12 d-flex bh-justify-content-start">
-                  <p className='fw-bold bh-user-info-client'><span>Remarque :</span></p>
+            {order?.orderNote ? (
+              <div className='row bh-mt-6'>
+                <div className='col-12 d-flex bh-justify-content-start'>
+                  <p className='fw-bold bh-user-info-client'>
+                    <span>Remarque :</span>
+                  </p>
                 </div>
 
-                <div className="col-12 d-flex bh-justify-content-start">
+                <div className='col-12 d-flex bh-justify-content-start'>
                   <p className='bh-line'>
                     <span className='fw-bold bh-pricetext bh-order-note'>{order?.orderNote} </span>
                   </p>
                 </div>
               </div>
-              :
-              null
-            }
-
+            ) : null}
           </div>
         </div>
-
       </div>
 
       <div className='cardfooter bh-card-footer bh-align-items-end fixedbottom d-flex cbh-justify-content-end py-6 px-9'>
-        <div className="container">
+        <div className='container'>
           <hr className='hrtag' />
-          <div className="row">
+          <div className='row'>
             <p className='bh-infotext bh-data  d-flex bh-justify-content-center bh-mb-10'>
-
               <span className='bh-data-text fw-bold'>I.C.E N° :</span>
               <span className='bh-data-value fw-bold'>009080706050403</span>
 
@@ -209,8 +194,8 @@ const OrderFacture: React.FC<Order> = (({ order }) => {
             </p>
           </div>
 
-          <div className="row">
-            <p className="bh-infotext bh-data  d-flex bh-justify-content-center">
+          <div className='row'>
+            <p className='bh-infotext bh-data  d-flex bh-justify-content-center'>
               <span className='bh-data-text fw-bold'>Email :</span>
               <span className='bh-data-value fw-bold'>global-dash@fcpo.agencya</span>
 
@@ -218,13 +203,12 @@ const OrderFacture: React.FC<Order> = (({ order }) => {
 
               <span className='bh-data-text fw-bold'>Adresse :</span>
               <span className='bh-data-value fw-bold'>Oujda, Bd.Al MaQdis </span>
-
             </p>
           </div>
         </div>
       </div>
     </div>
   )
-})
+}
 
 export default OrderFacture
